@@ -2,12 +2,20 @@
 import Layout from '../../../layouts/Layout.astro';
 import RelatedGuides from '../../../components/RelatedGuides.astro';
 
-const title = "California Privacy Policy Template (CCPA/CPRA Sample)";
-const description = "Free California website privacy policy template. Covers CCPA/CPRA thresholds, the categories table, consumer rights, Do Not Sell or Share, and CalOPPA rules.";
+const title = "CalOPPA Privacy Policy Generator & California Template";
+const description = "Generate a free CalOPPA privacy policy or copy our California template. Covers §22575 disclosures, the conspicuous-link rule, Do Not Track, and CCPA/CPRA.";
 const publishDate = "2026-11-13";
-const modifiedDate = "2026-11-13";
+const modifiedDate = "2026-11-28";
 
 const faqs = [
+  {
+    q: "Who does CalOPPA apply to?",
+    a: "Any person or business that owns a commercial website or online service, including a mobile app, and collects personally identifiable information such as a name, email address, or phone number from California residents. There is no revenue or volume threshold, and the operator does not need to be located in California."
+  },
+  {
+    q: "How can I generate a privacy policy URL?",
+    a: "Fill in the free generator on our homepage, select California under Regions, and generate the policy. You receive a permanent hosted URL you can link from your site footer or app store listing, or you can download the policy as HTML or plain text and host it on your own domain."
+  },
   {
     q: "Do I need a CCPA privacy policy on my website?",
     a: "Only if your business meets a CCPA threshold: over $26,625,000 in annual revenue, personal information of 100,000+ California consumers or households bought, sold, or shared a year, or half its revenue from selling or sharing it. Below those, CalOPPA still requires a posted policy on any commercial website collecting personal information from Californians."
@@ -50,16 +58,18 @@ const faqs = [
 <article class="page-container">
   <div class="page-card">
     <p class="breadcrumb"><a href="/">Home</a> &rsaquo; Resources</p>
-    <h1>California Website Privacy Policy Template (Free Sample)</h1>
-    <p class="last-updated">Updated November 13, 2026</p>
+    <h1>CalOPPA Privacy Policy Generator and Free California Template</h1>
+    <p class="last-updated">Updated November 28, 2026</p>
 
-    <p>A California privacy policy template is a privacy notice built around what the CCPA (as amended by the CPRA) and CalOPPA require a website to disclose: the personal information you collect, its sources, why you use it, who receives it, whether you sell or share it, how long you keep it, and how California residents use their rights. Copy the free sample below, fill in the brackets, and delete anything that doesn't describe your site.</p>
+    <p>A CalOPPA privacy policy generator builds the policy the California Online Privacy Protection Act (Business and Professions Code §22575) requires of every commercial website and app that collects personal information from California residents: the categories you collect, who you share them with, how users review their data, how you announce changes, an effective date, and how you respond to "Do Not Track" signals. You have two free routes. Answer a few questions in the <a href="/">free privacy policy generator</a> with California selected as a region and get a hosted policy URL, or copy the California template below, which also covers the CCPA (as amended by the CPRA) for businesses that meet its thresholds.</p>
 
     <p class="note">This page describes what the statutes and California Privacy Protection Agency (CPPA) regulations say. It is not legal advice.</p>
 
     <nav class="toc">
       <p class="toc-title">Contents</p>
       <ol>
+        <li><a href="#caloppa-requirements">What CalOPPA Requires Under §22575</a></li>
+        <li><a href="#generate-caloppa-policy">Generate a CalOPPA Policy in Three Steps</a></li>
         <li><a href="#who-is-covered">Which Businesses the CCPA/CPRA Covers</a></li>
         <li><a href="#categories-table">The Notice at Collection and Categories Table</a></li>
         <li><a href="#consumer-rights">Consumer Rights and the Two Request Channels</a></li>
@@ -68,6 +78,86 @@ const faqs = [
         <li><a href="#faq">FAQ</a></li>
       </ol>
     </nav>
+
+    <h2 id="caloppa-requirements">What CalOPPA Requires Under Business and Professions Code §22575</h2>
+
+    <p>CalOPPA applies to any <strong>operator</strong>: a person or business that owns a website or online service run for commercial purposes and collects personally identifiable information from California residents who use it (§22577(c)). Personally identifiable information means a first and last name, a physical address, an email address, a phone number, a Social Security number, any other identifier that allows someone to be contacted, or other data kept together with one of those (§22577(a)). There is no revenue or user-count threshold, the operator can be based anywhere, and "online service" covers mobile apps as well as websites. A company that only hosts or manages a site for its owner is not the operator.</p>
+
+    <p>Under §22575(b), the posted policy must:</p>
+
+    <ol>
+      <li><strong>Identify the categories</strong> of personally identifiable information collected and the categories of third parties it may be shared with.</li>
+      <li><strong>Describe the review process</strong>, if you offer one, for users to review and request changes to their information.</li>
+      <li><strong>Explain how you notify users</strong> of material changes to the policy.</li>
+      <li><strong>State its effective date.</strong></li>
+      <li><strong>Disclose how you respond to "Do Not Track"</strong> browser signals and similar choice mechanisms, if you collect data about users' activity over time and across other sites.</li>
+      <li><strong>Disclose whether other parties</strong>, such as analytics or ad networks, may collect data about users' activity over time and across different websites when they use your site or app.</li>
+    </ol>
+
+    <h3>The conspicuous-link rule</h3>
+
+    <p>A website must "conspicuously post" the policy (§22577(b)). That means one of the following: the policy itself sits on the homepage or first significant page; an icon on that page links to it, contains the word "privacy," and uses a color that contrasts with the background; a text link on that page links to it and includes the word "privacy," is in capital letters at least as large as the surrounding text, or otherwise stands out by size, font, color, or symbols; or any other link a reasonable person would notice. Apps and other online services can use any reasonably accessible means, such as a link in the app store listing and in the app's settings menu. A footer link labeled "Privacy Policy" on every page meets the rule for most sites.</p>
+
+    <h3>The Do Not Track disclosure</h3>
+
+    <p>Added by AB 370 in 2014, §22575(b)(5) requires you to say how your site responds to Do Not Track signals. CalOPPA does not require you to honor them. "We do not currently respond to Do Not Track signals" is a compliant statement if it is true. You can also meet the rule by linking to a page describing a choice program you follow, such as an ad-industry opt-out (§22575(b)(7)). Pair this with the separate disclosure in §22575(b)(6) on whether third parties track users across sites, which applies to almost any site running analytics or ad pixels. Note that this is different from Global Privacy Control: CCPA regulations require covered businesses that sell or share data to honor opt-out preference signals such as GPC, while CalOPPA only asks you to disclose your Do Not Track response.</p>
+
+    <h3>Enforcement</h3>
+
+    <p>An operator violates CalOPPA by failing to post a policy within 30 days of being notified of noncompliance (§22575(a)), or by failing to follow §22575 or its own posted policy either knowingly and willfully or negligently and materially (§22576). The California Attorney General enforces it through the Unfair Competition Law (§17200), which allows civil penalties of up to $2,500 per violation (§17206).</p>
+
+    <h3>How CalOPPA differs from the CCPA/CPRA</h3>
+
+    <div class="table-scroll" role="region" aria-label="CalOPPA compared with the CCPA/CPRA" tabindex="0">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">CalOPPA (§22575)</th>
+            <th scope="col">CCPA/CPRA (§1798.100 onward)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Who it covers</th>
+            <td>Any commercial website or app collecting PII from Californians</td>
+            <td>For-profit businesses meeting a revenue or data-volume threshold</td>
+          </tr>
+          <tr>
+            <th scope="row">What it requires</th>
+            <td>A posted privacy policy with six disclosures</td>
+            <td>A privacy policy, notice at collection, and working consumer-rights processes</td>
+          </tr>
+          <tr>
+            <th scope="row">Consumer rights</th>
+            <td>None beyond any review process you choose to describe</td>
+            <td>Know, delete, correct, opt out of sale or sharing, limit sensitive data</td>
+          </tr>
+          <tr>
+            <th scope="row">Tracking signals</th>
+            <td>Disclose how you respond to Do Not Track</td>
+            <td>Honor opt-out preference signals such as Global Privacy Control</td>
+          </tr>
+          <tr>
+            <th scope="row">Enforcer</th>
+            <td>Attorney General, via the Unfair Competition Law</td>
+            <td>California Privacy Protection Agency and Attorney General</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The two laws stack rather than replace each other. A business covered by the CCPA still needs the CalOPPA disclosures, and one policy can satisfy both. Most small sites and apps fall below every CCPA threshold, which is why CalOPPA is usually the California law that applies to them.</p>
+
+    <h2 id="generate-caloppa-policy">Generate a CalOPPA Policy in Three Steps</h2>
+
+    <ol>
+      <li><strong>Describe your site or app</strong> in the <a href="/">BuildPrivacyPolicy generator</a> and select <strong>California</strong> under Regions, along with any other regions you serve.</li>
+      <li><strong>List your data practices</strong>: what you collect, the SDKs and services that receive it, and whether you use analytics or advertising.</li>
+      <li><strong>Generate and publish.</strong> The generator adds CalOPPA and CCPA/CPRA clauses based on your answers. Link the free hosted URL from your site footer or app store listing, or download the policy as HTML or plain text. No signup or payment is needed.</li>
+    </ol>
+
+    <p>Before publishing, check that the Do Not Track and third-party tracking statements match the tools actually running on your site. If you would rather write the policy yourself, use the <a href="#sample-template">California template below</a>.</p>
 
     <h2 id="who-is-covered">Which Businesses the CCPA/CPRA Covers</h2>
 
@@ -81,7 +171,7 @@ const faqs = [
 
     <p>A "consumer" is any California resident (§1798.140(i)), including visitors, customers and, since January 1, 2023, employees and job applicants.</p>
 
-    <p><strong>CalOPPA has no threshold.</strong> Cal. Bus. &amp; Prof. Code §22575 requires every commercial website collecting personally identifiable information from California residents to post a policy listing the categories collected and third-party recipients, any process for reviewing that data, how policy changes are announced, an effective date, how the site responds to "Do Not Track" signals, and whether other parties track visitors across sites. Unsure which laws apply? Try the <a href="/tools/privacy-law-checker/">privacy law applicability checker</a> or read <a href="/resources/do-i-need-a-privacy-policy-for-my-website/">whether your website needs a privacy policy</a>.</p>
+    <p><strong>CalOPPA has no threshold.</strong> Even below every CCPA threshold, a commercial website or app collecting personally identifiable information from California residents needs the <a href="#caloppa-requirements">CalOPPA disclosures listed above</a>. Unsure which laws apply? Try the <a href="/tools/privacy-law-checker/">privacy law applicability checker</a> or read <a href="/resources/do-i-need-a-privacy-policy-for-my-website/">whether your website needs a privacy policy</a>.</p>
 
     <h2 id="categories-table">The Notice at Collection and Categories Table, Column by Column</h2>
 
@@ -249,7 +339,7 @@ const faqs = [
 <script type="application/ld+json" set:html={JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "California Website Privacy Policy Template (Free Sample)",
+  "headline": "CalOPPA Privacy Policy Generator and Free California Template",
   "description": description,
   "datePublished": publishDate,
   "dateModified": modifiedDate,

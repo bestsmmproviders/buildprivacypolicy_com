@@ -80,7 +80,7 @@ const modifiedDate = "2026-09-03";
     <p>Beyond the policy link, every app must complete the Data Safety section. This structured form asks you to declare each data type your app collects (name, email, location, photos, files, etc.), whether it is shared with third parties, and whether the data is encrypted in transit. The Data Safety answers appear directly on your store listing, so users see them before they tap Install. If the Data Safety form contradicts your privacy policy, expect a policy violation flag from Google.</p>
 
     <h3>Apple App Store</h3>
-    <p>Apple requires a privacy policy URL in App Store Connect under App Information for every submission and every update. The policy must cover data collected by your own code and by every third-party SDK bundled in the binary. If your app includes the Facebook SDK, for example, your policy needs to disclose the device and usage data Facebook collects through it.</p>
+    <p>Apple requires a privacy policy URL in App Store Connect under App Privacy for every submission and every update. The policy must cover data collected by your own code and by every third-party SDK bundled in the binary. If your app includes the Facebook SDK, for example, your policy needs to disclose the device and usage data Facebook collects through it.</p>
     <p>Developers also fill out App Privacy labels in App Store Connect, categorizing data types (contact info, identifiers, usage data, diagnostics, etc.) and their purpose. These labels render as the "App Privacy" card on your App Store listing page. If your app tracks users across other companies' apps or websites for advertising purposes, you must implement Apple's App Tracking Transparency (ATT) framework and display the system permission prompt before any tracking occurs. Skipping ATT when it is required is a rejection-level issue.</p>
 
     <h3>Web Apps</h3>
@@ -104,7 +104,7 @@ const modifiedDate = "2026-09-03";
 
     <p>Whichever route you pick, the same mistakes get a URL bounced at review: a Google Docs or Google Drive share link, a Notion page (often gated behind a login prompt for non-members), any URL sitting behind an account login or paywall, and a link that simply 404s because the page was moved or deleted after submission. Test the exact URL in a private or incognito browser window before you submit — that's the closest simulation of what a reviewer sees.</p>
 
-    <p>The field itself lives in a specific spot in each console. In Google Play Console, it's under <strong>App content &gt; Privacy policy</strong>. In App Store Connect, it's under <strong>App Information</strong>, in the <strong>Privacy Policy URL</strong> field — required before you can submit any version for review, including your very first one.</p>
+    <p>The field itself lives in a specific spot in each console. In Google Play Console, it's under <strong>App content &gt; Privacy policy</strong>. In App Store Connect, it's under <strong>App Privacy &gt; Privacy Policy</strong>, in the <strong>Privacy Policy URL</strong> field — required before you can submit any version for review, including your very first one.</p>
 
     <h2 id="step-by-step">Step-by-Step Writing Guide</h2>
 
@@ -115,7 +115,7 @@ const modifiedDate = "2026-09-03";
       <li><strong>Check applicable laws.</strong> Look at your analytics dashboard and your store demographics. If Google Play Console shows installs from Germany, the GDPR applies. Downloads in California trigger the CCPA. A user base in Brazil means the LGPD is relevant. Do not guess; use the geographic data your stores already give you.</li>
       <li><strong>Draft each section.</strong> Write in short sentences. Replace legal boilerplate with direct statements: instead of "We may, from time to time, collect certain categories of information," write "We collect your name and email when you create an account." Bullet lists and tables scan faster than dense paragraphs. A 600-word policy that accurately describes your app beats a 3,000-word wall of vague legalese.</li>
       <li><strong>Add contact details and effective date.</strong> Include a dedicated privacy email (privacy@yourapp.com is a common pattern) and the date the policy takes effect. If the GDPR applies, consider naming a Data Protection Officer or a point of contact for data-subject requests.</li>
-      <li><strong>Publish and link.</strong> Host the policy at a permanent, publicly accessible URL on your own domain (yourapp.com/privacy-policy). Paste that URL into Google Play Console under App content > Privacy policy, into App Store Connect under App Information, and inside your app's settings or "About" screen. Do not use a Google Doc link; Google Play explicitly rejects those.</li>
+      <li><strong>Publish and link.</strong> Host the policy at a permanent, publicly accessible URL on your own domain (yourapp.com/privacy-policy). Paste that URL into Google Play Console under App content > Privacy policy, into App Store Connect under App Privacy, and inside your app's settings or "About" screen. Do not use a Google Doc link; Google Play explicitly rejects those.</li>
       <li><strong>Review when your app changes.</strong> Every new SDK, every new permission request, and every change to how data is shared should trigger a policy review. A practical trigger: add "update privacy policy" as a checklist item in your release process, right alongside "run regression tests."</li>
     </ol>
 
@@ -331,7 +331,7 @@ const modifiedDate = "2026-09-03";
 
       <div class="faq-item">
         <h3>Where should I display my app's privacy policy?</h3>
-        <p>Your privacy policy must be accessible in at least three places: the app store listing (Google Play Console under App content, App Store Connect under App Information), inside the app itself (typically in the settings or about screen), and during any registration or data-collection flow within the app. Both Google Play and the App Store require the listing link before they will approve a submission. Google Play also requires an in-app link that users can reach without creating an account first.</p>
+        <p>Your privacy policy must be accessible in at least three places: the app store listing (Google Play Console under App content, App Store Connect under App Privacy), inside the app itself (typically in the settings or about screen), and during any registration or data-collection flow within the app. Both Google Play and the App Store require the listing link before they will approve a submission. Google Play also requires an in-app link that users can reach without creating an account first.</p>
       </div>
 
       <div class="faq-item">
@@ -434,7 +434,7 @@ const modifiedDate = "2026-09-03";
       "name": "Where should I display my app's privacy policy?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Your privacy policy must be accessible in at least three places: the app store listing (Google Play Console under App content, App Store Connect under App Information), inside the app itself (typically in the settings or about screen), and during any registration or data-collection flow. Both Google Play and the App Store require the listing link before approving a submission."
+        "text": "Your privacy policy must be accessible in at least three places: the app store listing (Google Play Console under App content, App Store Connect under App Privacy), inside the app itself (typically in the settings or about screen), and during any registration or data-collection flow. Both Google Play and the App Store require the listing link before approving a submission."
       }
     },
     {

@@ -26,9 +26,9 @@ const modifiedDate = "2026-09-10";
     <h1>Discord Bot Privacy Policy: What Discord Requires and How to Write One</h1>
     <p class="last-updated">Published August 27, 2026 &middot; Updated September 10, 2026</p>
 
-    <p>Discord requires every bot registered in the Developer Portal to have a privacy policy under its Developer Policy, and a working policy URL becomes an enforced gate once your bot needs verification -- triggered at <strong>75 servers</strong> -- or applies for the App Directory. The policy has to describe what your bot actually does: which user IDs, guild IDs, and message content it processes, which privileged intents it uses and why, and what happens to any of it after the bot leaves a server. A generic document copied from a website's terms page, one that never names the bot, is one of the fastest ways to get a verification application rejected.</p>
+    <p>Discord requires every bot registered in the Developer Portal to have a privacy policy under its Developer Policy, and a working policy URL becomes an enforced gate once your bot needs verification -- triggered at <strong>100 servers</strong> -- or applies for the App Directory. The policy has to describe what your bot actually does: which user IDs, guild IDs, and message content it processes, which privileged intents it uses and why, and what happens to any of it after the bot leaves a server. A generic document copied from a website's terms page, one that never names the bot, is one of the fastest ways to get a verification application rejected.</p>
 
-    <p>This guide covers exactly what Discord's Trust & Safety team checks during verification, the specific rejection scenarios developers run into and how to fix each one, what data your bot handles that goes undisclosed most often, how the 2026 split between bot verification and privileged intent review actually works, and what changes -- technically and legally -- once your bot crosses the 75-server line. Rather generate a policy than write one from scratch? <a href="https://buildprivacypolicy.com/">Generate a privacy policy for free</a> and host it at no cost.</p>
+    <p>This guide covers exactly what Discord's Trust & Safety team checks during verification, the specific rejection scenarios developers run into and how to fix each one, what data your bot handles that goes undisclosed most often, how the 2026 split between bot verification and privileged intent review actually works, and what changes -- technically and legally -- once your bot crosses the 100-server line. Rather generate a policy than write one from scratch? <a href="https://buildprivacypolicy.com/">Generate a privacy policy for free</a> and host it at no cost.</p>
 
     <nav class="toc">
       <p class="toc-title">Contents</p>
@@ -39,7 +39,7 @@ const modifiedDate = "2026-09-10";
         <li><a href="#what-bots-collect">What Data a Discord Bot Collects</a></li>
         <li><a href="#message-content-intent">The Message Content Intent and Privileged Intents</a></li>
         <li><a href="#required-sections">What Your Bot's Privacy Policy Must Include</a></li>
-        <li><a href="#after-75-servers">What Changes Once Your Bot Passes 75 Servers</a></li>
+        <li><a href="#after-75-servers">What Changes Once Your Bot Passes 100 Servers</a></li>
         <li><a href="#generate-policy">How to Generate a Discord Bot Privacy Policy</a></li>
         <li><a href="#sample-policy">Sample Discord Bot Privacy Policy You Can Copy</a></li>
         <li><a href="#private-team-bots">Privacy Policies for Private and Team-Only Bots</a></li>
@@ -55,7 +55,7 @@ const modifiedDate = "2026-09-10";
     <p>Three moments make the policy non-negotiable in practice:</p>
 
     <ul>
-      <li><strong>Bot verification.</strong> Required once a bot reaches <strong>75 servers</strong> (Discord lowered this threshold from 100 servers in its 2024 policy update). An unverified bot cannot accept invites to more servers past that point -- it is capped, not removed, but growth stops cold. The verification checklist requires a working privacy policy URL alongside Stripe identity verification for the team owner, a Terms of Service URL, and an accurate description of what the bot does.</li>
+      <li><strong>Bot verification.</strong> Required once a bot reaches <strong>100 servers</strong>. An unverified bot cannot accept invites to more servers past that point -- it is capped, not removed, but growth stops cold. The verification checklist requires a working privacy policy URL alongside Stripe identity verification for the team owner, a Terms of Service URL, and an accurate description of what the bot does.</li>
       <li><strong>App Directory eligibility.</strong> To be listed and discoverable in Discord's App Directory, your application must already be verified and must have a connected, publicly accessible privacy policy and terms of service URL set in <strong>General Information</strong> -- a baseline eligibility gate that the Directory review checks again independently.</li>
       <li><strong>Every other bot, technically.</strong> The Developer Policy carves out no exception for small or single-server bots. Enforcement is lighter below the verification threshold, but the obligation applies at any scale, and organizations deploying internal bots often require one regardless of what Discord enforces.</li>
     </ul>
@@ -64,7 +64,7 @@ const modifiedDate = "2026-09-10";
 
     <h2 id="what-verification-checks">What Verification Checks</h2>
 
-    <p>Bot verification is a one-time review performed by Discord's Trust & Safety team once your bot's server count reaches 75. It is separate from privileged intent review (covered below), and it is the process most developers mean when they say "getting my bot verified." The application happens from inside the Developer Portal, and Discord reviews the submission manually rather than approving it automatically.</p>
+    <p>Bot verification is a one-time review performed by Discord's Trust & Safety team once your bot's server count reaches 100. It is separate from privileged intent review (covered below), and it is the process most developers mean when they say "getting my bot verified." The application happens from inside the Developer Portal, and Discord reviews the submission manually rather than approving it automatically.</p>
 
     <p>The verification checklist covers five things:</p>
 
@@ -76,7 +76,7 @@ const modifiedDate = "2026-09-10";
       <li><strong>Completed identity verification.</strong> The team owner must complete Discord's identity verification flow, handled through Stripe Identity, before the application can be approved. This confirms a real person or organization stands behind the bot.</li>
     </ul>
 
-    <p>Discord's review is manual, so turnaround is not instant -- start the process before you are actually blocked at 75 servers, since an unverified bot capped at that limit cannot accept new invites while the review is pending.</p>
+    <p>Discord's review is manual, so turnaround is not instant -- start the process before you are actually blocked at 100 servers, since an unverified bot capped at that limit cannot accept new invites while the review is pending.</p>
 
     <h3>Where verification lives in the Developer Portal</h3>
 
@@ -138,18 +138,18 @@ const modifiedDate = "2026-09-10";
 
     <h3>Where the toggles live</h3>
 
-    <p>In the Developer Portal, open your application and click the <strong>Bot</strong> tab. Under <strong>Privileged Gateway Intents</strong> you will find three toggles: <strong>Presence Intent</strong>, <strong>Server Members Intent</strong>, and <strong>Message Content Intent</strong>. Each carries the same portal note: "If your bot is in 100 or more servers, this will require verification and approval." That copy is a holdover from the portal's UI and still references the old 100-server figure -- but the actual bot verification trigger for the application overall is 75 servers, and privileged intent review now runs on a separate track entirely, described below.</p>
+    <p>In the Developer Portal, open your application and click the <strong>Bot</strong> tab. Under <strong>Privileged Gateway Intents</strong> you will find three toggles: <strong>Presence Intent</strong>, <strong>Server Members Intent</strong>, and <strong>Message Content Intent</strong>. Each carries the same portal note: "If your bot is in 100 or more servers, this will require verification and approval." That copy is a holdover from the portal's UI and still references the old 100-server figure -- but the actual bot verification trigger for the application overall is 100 servers, and privileged intent review now runs on a separate track entirely, described below.</p>
 
     <h3>Bot verification vs. privileged intent review -- two different processes</h3>
 
-    <p>Discord changed how privileged intent review works in 2026, and the change is easy to conflate with bot verification because both used to be tied to the same 100-server number. They are now separate:</p>
+    <p>Discord changed how privileged intent review works in 2026, and the change is easy to conflate with bot verification because both were tied to the 100-server verification threshold. They are now separate:</p>
 
     <ul>
-      <li><strong>Bot verification</strong> is triggered at 75 servers, is a one-time process, and covers the whole application -- privacy policy, terms of service, identity verification, and a general check that privileged intents in use are justified.</li>
+      <li><strong>Bot verification</strong> is triggered at 100 servers, is a one-time process, and covers the whole application -- privacy policy, terms of service, identity verification, and a general check that privileged intents in use are justified.</li>
       <li><strong>Privileged intent review</strong> is now triggered by <strong>unique user count</strong> across all of a bot's servers, not server count. As of 2026, the threshold is <strong>10,000 unique users</strong>. Below that, you can self-toggle Message Content, Server Members, and Presence directly in the Bot tab with no application required. Past 10,000 users, the owner must apply, gets a <strong>90-day window</strong> to submit the review, and approved bots must <strong>reapply annually</strong> to keep the intents enabled.</li>
     </ul>
 
-    <p>A bot can therefore be verified (past 75 servers) while still self-toggling privileged intents (under 10,000 unique users), or unverified (under 75 servers) while already needing privileged intent review (over 10,000 unique users concentrated in a handful of large servers). Track both numbers independently.</p>
+    <p>A bot can therefore be verified (past 100 servers) while still self-toggling privileged intents (under 10,000 unique users), or unverified (under 100 servers) while already needing privileged intent review (over 10,000 unique users concentrated in a handful of large servers). Track both numbers independently.</p>
 
     <h3>What this means for your privacy disclosure</h3>
 
@@ -186,12 +186,12 @@ const modifiedDate = "2026-09-10";
 
     <p>The same process applies broadly to <a href="/resources/how-to-write-privacy-policy-for-app/">writing a privacy policy for any app</a>: audit what you actually collect, map each item to a purpose, name every third party, and set a real retention period.</p>
 
-    <h2 id="after-75-servers">What Changes Once Your Bot Passes 75 Servers</h2>
+    <h2 id="after-75-servers">What Changes Once Your Bot Passes 100 Servers</h2>
 
-    <p>Crossing 75 servers is not just a number on a dashboard -- it triggers a set of concrete requirements and unlocks a set of concrete benefits, and developers who plan for it ahead of time avoid getting capped mid-growth.</p>
+    <p>Crossing 100 servers is not just a number on a dashboard -- it triggers a set of concrete requirements and unlocks a set of concrete benefits, and developers who plan for it ahead of time avoid getting capped mid-growth.</p>
 
     <ul>
-      <li><strong>Verification becomes mandatory to keep growing.</strong> Once a bot hits 75 servers without being verified, it stops accepting invites to new servers. Existing installs keep working; new ones are blocked until verification completes.</li>
+      <li><strong>Verification becomes mandatory to keep growing.</strong> Once a bot hits 100 servers without being verified, it stops accepting invites to new servers. Existing installs keep working; new ones are blocked until verification completes.</li>
       <li><strong>The Privacy Policy URL becomes enforced and visible.</strong> Once verified, the URL set in General Information is displayed on the bot's public profile, where any server admin considering an install can read it before inviting the bot.</li>
       <li><strong>The Terms of Service URL becomes enforced the same way.</strong> Both URLs are checked together during verification and both surface publicly afterward.</li>
       <li><strong>Team owner identity verification is required.</strong> The Stripe Identity flow for the team owner must be completed as part of verification -- it is not optional past this point.</li>
@@ -265,7 +265,7 @@ const modifiedDate = "2026-09-10";
 
     <h2 id="private-team-bots">Privacy Policies for Private and Team-Only Bots</h2>
 
-    <p>Not every Discord bot is headed for the App Directory or a large public server base. Three categories cover most bots that never see verification at all: internal team tools never invited to an external server, bots that stay intentionally small and never approach 75 servers, and bots still in active testing or development.</p>
+    <p>Not every Discord bot is headed for the App Directory or a large public server base. Three categories cover most bots that never see verification at all: internal team tools never invited to an external server, bots that stay intentionally small and never approach 100 servers, and bots still in active testing or development.</p>
 
     <h3>Internal team tools</h3>
 
@@ -273,13 +273,13 @@ const modifiedDate = "2026-09-10";
 
     <p>That said, organizational compliance may require one regardless of what Discord enforces. If the bot processes employee data -- names, Discord IDs, message content used for internal analytics -- your company's own data-handling policies, especially under GDPR if any team members are in the EU, may obligate you to document the bot's practices internally even without a public-facing requirement from Discord.</p>
 
-    <h3>Small bots that stay under 75 servers by design</h3>
+    <h3>Small bots that stay under 100 servers by design</h3>
 
-    <p>Some bots are built for a niche community and never intend to scale past a handful of servers. Discord does not enforce a privacy policy requirement for bots that never cross 75 servers, since verification simply never triggers. The Developer Policy still technically requires a policy at any scale, but in practice enforcement is limited to the moments described earlier in this guide: verification, App Directory listing, and (separately) privileged intent review at 10,000 unique users.</p>
+    <p>Some bots are built for a niche community and never intend to scale past a handful of servers. Discord does not enforce a privacy policy requirement for bots that never cross 100 servers, since verification simply never triggers. The Developer Policy still technically requires a policy at any scale, but in practice enforcement is limited to the moments described earlier in this guide: verification, App Directory listing, and (separately) privileged intent review at 10,000 unique users.</p>
 
     <h3>Testing and development bots</h3>
 
-    <p>A bot running only in your own test server while you build it out has no meaningful audience and no enforcement trigger. Once you start inviting real servers, though, is the right moment to write the policy -- not after you are already capped at 75 servers and rushing through verification. Drafting it while the data flows are still fresh in your head is faster and more accurate than reconstructing them later.</p>
+    <p>A bot running only in your own test server while you build it out has no meaningful audience and no enforcement trigger. Once you start inviting real servers, though, is the right moment to write the policy -- not after you are already capped at 100 servers and rushing through verification. Drafting it while the data flows are still fresh in your head is faster and more accurate than reconstructing them later.</p>
 
     <p>Whichever category your bot falls into, having a policy in place before you need one costs little and avoids the scramble that comes with racing a verification deadline once your bot's growth outpaces your paperwork.</p>
 
@@ -308,7 +308,7 @@ const modifiedDate = "2026-09-10";
     <div class="faq-list">
       <div class="faq-item">
         <h3>Does every Discord bot need a privacy policy?</h3>
-        <p>Yes. Discord's Developer Policy requires one for every application, bots included, from registration onward -- enforcement is just heaviest at verification (75+ servers) and for App Directory listing.</p>
+        <p>Yes. Discord's Developer Policy requires one for every application, bots included, from registration onward -- enforcement is just heaviest at verification (100+ servers) and for App Directory listing.</p>
       </div>
 
       <div class="faq-item">
@@ -318,17 +318,17 @@ const modifiedDate = "2026-09-10";
 
       <div class="faq-item">
         <h3>At how many servers does my Discord bot need to be verified?</h3>
-        <p>At 75 servers. Discord lowered this from 100 servers in its 2024 policy update. An unverified bot cannot accept invites to more servers past that point, and verification requires a working privacy policy URL, a terms of service URL, an accurate bot description, justified privileged intent usage, and completed identity verification for the team owner.</p>
+        <p>At 100 servers. An unverified bot cannot accept invites to more servers past that point, and verification requires a working privacy policy URL, a terms of service URL, an accurate bot description, justified privileged intent usage, and completed identity verification for the team owner.</p>
       </div>
 
       <div class="faq-item">
         <h3>What changed with the Message Content Intent review in 2026?</h3>
-        <p>Discord separated bot verification from privileged intent review. Bot verification is triggered at 75 servers and is a one-time process. Privileged intent review now runs on unique user count instead: under 10,000 users, you can still self-toggle Message Content, Server Members, and Presence intents; past that, you have 90 days to apply and must reapply annually.</p>
+        <p>Discord separated bot verification from privileged intent review. Bot verification is triggered at 100 servers and is a one-time process. Privileged intent review now runs on unique user count instead: under 10,000 users, you can still self-toggle Message Content, Server Members, and Presence intents; past that, you have 90 days to apply and must reapply annually.</p>
       </div>
 
       <div class="faq-item">
         <h3>Why does the Developer Portal still say 100 servers next to the privileged intent toggles?</h3>
-        <p>The note under Presence, Server Members, and Message Content in the Bot tab is leftover copy from before Discord's 2024 change and still references 100 servers. The bot verification trigger that actually applies today is 75 servers; privileged intent review is a separate process tied to unique user count, not server count at all.</p>
+        <p>The note under Presence, Server Members, and Message Content in the Bot tab references 100 servers because that is the bot verification threshold: Discord requires verification for an app to grow past 100 servers. Privileged intent review is a separate process tied to unique user count, not server count at all.</p>
       </div>
 
       <div class="faq-item">
@@ -342,7 +342,7 @@ const modifiedDate = "2026-09-10";
       </div>
 
       <div class="faq-item">
-        <h3>What happens if my bot stays under 75 servers?</h3>
+        <h3>What happens if my bot stays under 100 servers?</h3>
         <p>Discord does not enforce the verification checklist, since it never triggers. The privacy policy requirement in the Developer Policy technically still applies at any scale, but enforcement in practice is limited to verification, App Directory listing, and privileged intent review at 10,000 unique users.</p>
       </div>
 
@@ -408,7 +408,7 @@ const modifiedDate = "2026-09-10";
       "name": "Does every Discord bot need a privacy policy?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Discord's Developer Policy requires a publicly accessible privacy policy for every application, bots included. Enforcement is most consistent at verification (75+ servers) and for App Directory listing, but the requirement applies regardless of scale."
+        "text": "Yes. Discord's Developer Policy requires a publicly accessible privacy policy for every application, bots included. Enforcement is most consistent at verification (100+ servers) and for App Directory listing, but the requirement applies regardless of scale."
       }
     },
     {
@@ -424,7 +424,7 @@ const modifiedDate = "2026-09-10";
       "name": "At how many servers does my Discord bot need to be verified?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "At 75 servers, which Discord lowered from 100 servers in its 2024 policy update. An unverified bot cannot accept invites to more servers past that point, and verification requires a privacy policy URL, terms of service URL, accurate bot description, justified privileged intent usage, and completed identity verification for the team owner."
+        "text": "At 100 servers. An unverified bot cannot accept invites to more servers past that point, and verification requires a privacy policy URL, terms of service URL, accurate bot description, justified privileged intent usage, and completed identity verification for the team owner."
       }
     },
     {
@@ -432,7 +432,7 @@ const modifiedDate = "2026-09-10";
       "name": "What changed with the Message Content Intent review in 2026?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Discord separated bot verification from privileged intent review. Bot verification is triggered at 75 servers and is a one-time process. Privileged intent review now runs on unique user count: under 10,000 users you can self-toggle Message Content, Server Members, and Presence intents; past that, owners have 90 days to apply and must reapply annually."
+        "text": "Discord separated bot verification from privileged intent review. Bot verification is triggered at 100 servers and is a one-time process. Privileged intent review now runs on unique user count: under 10,000 users you can self-toggle Message Content, Server Members, and Presence intents; past that, owners have 90 days to apply and must reapply annually."
       }
     },
     {
@@ -440,7 +440,7 @@ const modifiedDate = "2026-09-10";
       "name": "Why does the Developer Portal still say 100 servers next to the privileged intent toggles?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "That note is leftover portal copy from before Discord's 2024 change. The verification trigger that actually applies today is 75 servers, and privileged intent review is a separate process tied to unique user count rather than server count."
+        "text": "That note references 100 servers because that is the bot verification threshold: Discord requires verification for an app to grow past 100 servers. Privileged intent review is a separate process tied to unique user count rather than server count."
       }
     },
     {
@@ -461,7 +461,7 @@ const modifiedDate = "2026-09-10";
     },
     {
       "@type": "Question",
-      "name": "What happens if my bot stays under 75 servers?",
+      "name": "What happens if my bot stays under 100 servers?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Discord does not enforce the verification checklist since it never triggers. The Developer Policy technically still requires a privacy policy at any scale, but enforcement in practice happens at verification, App Directory listing, and privileged intent review at 10,000 unique users."
