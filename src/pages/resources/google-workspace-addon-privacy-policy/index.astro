@@ -1,0 +1,550 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import RelatedGuides from '../../../components/RelatedGuides.astro';
+
+const title = "Google Workspace Add-on Privacy Policy Requirements";
+const description = "What a Google Workspace Marketplace listing requires from your add-on's privacy policy, how OAuth scopes change it, where the URL goes, and a sample block.";
+const publishDate = "2026-12-04";
+const modifiedDate = "2026-12-04";
+---
+
+<Layout title={title} description={description}>
+
+<div class="sticky-header">
+  <div class="header-left">
+    <a href="/" class="logo-link">
+      <svg class="logo-icon" width="28" height="28" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="28" fill="#1E3A5F"/><path d="M64 24C64 24 40 34 32 38V62C32 82 46 98 64 104C82 98 96 82 96 62V38C88 34 64 24 64 24Z" fill="#2E5A8F" stroke="#5B9BD5" stroke-width="2.5"/><path d="M52 64L60 72L78 54" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="logo-text">BuildPrivacyPolicy</span>
+    </a>
+  </div>
+</div>
+
+<main>
+<article class="page-container">
+  <div class="page-card">
+    <p class="breadcrumb"><a href="/">Home</a> &rsaquo; Resources</p>
+    <h1>Google Workspace Add-on Privacy Policy: What the Marketplace Requires</h1>
+    <p class="last-updated">Published December 4, 2026 &middot; Checked against the Google Workspace Marketplace program policies, the Marketplace store listing guide and Google's add-on scopes documentation on that date</p>
+
+    <p>Every Google Workspace add-on listed on the <strong>Google Workspace Marketplace</strong> needs a privacy policy URL. The Marketplace SDK's store listing treats it as a required field, and the same URL must appear in your add-on's <strong>OAuth consent screen</strong>. The policy has to disclose how the add-on <strong>collects, uses and shares</strong> user data, including the types of parties it shares with; name the Google data your OAuth scopes reach; and, if you request sensitive or restricted scopes, state that your use of that data follows Google's <strong>Limited Use</strong> requirements.</p>
+
+    <p>Below: the review rules, what each common scope exposes, where the URL goes, and a section you can adapt. Not legal advice.</p>
+
+    <nav class="toc">
+      <p class="toc-title">Contents</p>
+      <ol>
+        <li><a href="#listing-requirements">What the Marketplace Listing Requires</a></li>
+        <li><a href="#addon-scopes">The OAuth Scopes an Add-on Requests and What Each Exposes</a></li>
+        <li><a href="#sensitive-restricted">Restricted Versus Sensitive Scopes</a></li>
+        <li><a href="#policy-url">Where the Privacy Policy URL Goes</a></li>
+        <li><a href="#sample-policy">Sample Privacy Policy Block for an Add-on</a></li>
+        <li><a href="#faq">Frequently Asked Questions</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="listing-requirements">What the Marketplace Listing Requires</h2>
+
+    <p>The <strong>User Data Privacy</strong> section of the Google Workspace Marketplace program policies sets the baseline. If your add-on handles personal or sensitive user data, which Google defines broadly to include personally identifiable information, authentication information, website content, form data, user-provided content and personal communications, it must:</p>
+
+    <ul>
+      <li><strong>Post a privacy policy</strong> that complies with the Google API Services User Data Policy and, together with any in-product disclosures, "comprehensively" discloses how the add-on collects, uses and shares user data, <strong>including the types of parties</strong> it is shared with.</li>
+      <li><strong>Transmit user data securely</strong> using modern cryptography.</li>
+      <li><strong>Limit use to the disclosed practices.</strong> Data obtained for the add-on's single purpose can only be used to provide or improve that purpose, and transferred to third parties only when that is needed, to comply with law, to protect against abuse, or in a merger or sale after explicit prior consent.</li>
+      <li><strong>Keep humans out of user data</strong> unless the user explicitly consents for specific data, it is needed for security, it is required by law, or the data is aggregated and anonymized for internal operations.</li>
+    </ul>
+
+    <p>There is also a <strong>prominent disclosure</strong> rule: if the add-on handles user data that is not closely related to the functionality described in the listing and interface, it must explain that use and get the user's affirmative consent <em>before</em> collecting the data. A privacy policy alone does not satisfy this.</p>
+
+    <p>Because a public add-on also goes through OAuth review, Google's OAuth requirements apply on top. Google's <em>App Privacy Policy</em> quick reference guide says the policy must be hosted on a <strong>verified domain you own</strong>, linked from your app homepage and inside the app, kept current, and clearly tied to your app. It warns: "Do not submit a template, example, or sample privacy policy." <a href="/resources/google-oauth-consent-screen-privacy-policy/">The full OAuth verification checklist for privacy policies</a> lists every finding reviewers send back.</p>
+
+    <h2 id="addon-scopes">The OAuth Scopes an Add-on Requests and What Each Exposes</h2>
+
+    <p>An add-on's permissions are the <code>oauthScopes</code> in its Apps Script manifest. Apps Script fills them in by scanning your code, which can grant something as broad as <code>https://mail.google.com/</code>; Google says published add-ons must narrow these, and over-broad scopes fail review. Your policy should describe the data behind each scope you keep. The most common add-on scopes:</p>
+
+    <div class="table-scroll" role="region" aria-label="Common Google Workspace add-on OAuth scopes and the data each exposes" tabindex="0">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">Host app</th>
+            <th scope="col">Scope</th>
+            <th scope="col">What the add-on can see</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Docs, Sheets, Slides</th>
+            <td><code>documents.currentonly</code>, <code>spreadsheets.currentonly</code>, <code>presentations.currentonly</code></td>
+            <td>Temporary access to the content of the file the user has open.</td>
+          </tr>
+          <tr>
+            <th scope="row">Drive / Editors</th>
+            <td><code>drive.file</code></td>
+            <td>Only files the add-on created or the user opened with it; access is revoked when the user removes the add-on.</td>
+          </tr>
+          <tr>
+            <th scope="row">Drive</th>
+            <td><code>drive.addons.metadata.readonly</code></td>
+            <td>Limited metadata of selected items: ID, title, MIME type, icon URL and access status.</td>
+          </tr>
+          <tr>
+            <th scope="row">Gmail</th>
+            <td><code>gmail.addons.current.message.metadata</code></td>
+            <td>The open message's metadata, such as subject and recipients, but not its content.</td>
+          </tr>
+          <tr>
+            <th scope="row">Gmail</th>
+            <td><code>gmail.addons.current.message.readonly</code></td>
+            <td>The open message's content and metadata, plus the other messages in that thread.</td>
+          </tr>
+          <tr>
+            <th scope="row">Gmail</th>
+            <td><code>gmail.addons.current.action.compose</code></td>
+            <td>Creates drafts and replies when the user triggers a compose action.</td>
+          </tr>
+          <tr>
+            <th scope="row">Gmail</th>
+            <td><code>gmail.readonly</code></td>
+            <td>Any message in the mailbox, content and metadata. Google calls this "a very broad, restricted scope."</td>
+          </tr>
+          <tr>
+            <th scope="row">Calendar</th>
+            <td><code>calendar.addons.execute</code>, <code>calendar.addons.current.event.read</code> / <code>.write</code></td>
+            <td>Event metadata; reading or editing user-generated event data for the open event.</td>
+          </tr>
+          <tr>
+            <th scope="row">Any</th>
+            <td><code>userinfo.email</code>, <code>script.locale</code></td>
+            <td>The user's email address; their locale and time zone.</td>
+          </tr>
+          <tr>
+            <th scope="row">Any</th>
+            <td><code>script.external_request</code></td>
+            <td>Lets the add-on send data to outside services with UrlFetch. If you use it, your policy's sharing section must name where that data goes.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>"Reads the email you have open, while the add-on runs" and "reads your whole mailbox" are different disclosures, and reviewers compare your wording with the consent screen's scopes.</p>
+
+    <h2 id="sensitive-restricted">Restricted Versus Sensitive Scopes, and When Verification Needs a Policy Naming Them</h2>
+
+    <p>Google sorts every scope into three categories, and the Cloud Console shows each scope's category when you add it.</p>
+
+    <ul>
+      <li><strong>Non-sensitive</strong>: no full OAuth verification, but you still need brand verification to show your add-on's name and logo, and that requires a homepage and privacy policy on a verified domain.</li>
+      <li><strong>Sensitive</strong>: OAuth verification with a demo video and a justification for each scope. The privacy policy must name the Google data those scopes access and how it is used, and the add-on must comply with Limited Use.</li>
+      <li><strong>Restricted</strong>: everything above, plus the "Additional requirements for specific API scopes" and an <strong>annual third-party security assessment</strong>. Most Gmail and Drive full-access scopes are restricted. Google says public review is easier without them; non-public add-ons can use them freely.</li>
+    </ul>
+
+    <p>Once a scope is sensitive or restricted, a generic "we collect information from your Google account" line will not pass. The policy needs to name the data by type, say what the add-on does with it, say who else receives it, explain how it is protected and how long it is kept, and carry an <strong>affirmative Limited Use statement</strong>. Google's Workspace developer policy suggests: "The use of information received from Google Workspace scopes will adhere to the Google User Data Policy, including the Limited Use requirements." Google's OAuth help also expects add-ons using Workspace APIs to state explicitly that the data is not used to develop, improve or train non-personalized AI or ML models.</p>
+
+    <h2 id="policy-url">Where the Privacy Policy URL Goes</h2>
+
+    <p>The Marketplace program policies name two required places, and the OAuth rules add two more:</p>
+
+    <ol>
+      <li><strong>Marketplace SDK store listing.</strong> In the Google Cloud console, open <em>APIs &amp; Services &rsaquo; Google Workspace Marketplace SDK &rsaquo; Store Listing</em>. Under <strong>Support links</strong>, the <em>Privacy policy</em> field is required, alongside Terms of service and Support.</li>
+      <li><strong>OAuth consent screen.</strong> In the same Cloud project, enter the URL as the application privacy policy link. It should be identical to the store listing URL.</li>
+      <li><strong>Your add-on's homepage.</strong> Google checks that the homepage links to the policy with the same URL, and the policy cannot share the homepage's URL.</li>
+      <li><strong>Inside the add-on.</strong> Google asks for the policy to be "prominently displayed in your app interface," for example a link in the add-on's settings card or sidebar footer.</li>
+    </ol>
+
+    <p>The URL must be a normal, public web page on a domain verified in Google Search Console for that Cloud project. A PDF, an image, a page behind sign-in, or a document on a domain you have not verified tends to come back as "improperly formatted," "unresponsive" or "not associated with your application." If you start from <a href="https://buildprivacypolicy.com/">our free privacy policy generator</a>, use its <strong>Download HTML</strong> option and publish the policy on your add-on's own domain. The free hosted URL sits outside your verified domain.</p>
+
+    <h2 id="sample-policy">Sample Privacy Policy Block for an Add-on</h2>
+
+    <p>Use this block for the Google data section of your add-on's policy. Replace the bracketed items, list only the scopes your manifest requests, and delete lines that do not apply. Google rejects unedited samples, so the finished text must describe your add-on.</p>
+
+    <div class="disclosure-block">
+      <p class="disclosure-label">Google Workspace add-on data section (copy and edit)</p>
+<pre>Google Workspace Data
+
+[Add-on name] is a Google Workspace add-on for [Gmail / Google
+Sheets / Google Docs / Google Calendar]. When you install it, you
+authorize it to access the following Google user data:
+- [The content of the email you have open, only while the add-on
+  is running (gmail.addons.current.message.readonly)]
+- [The spreadsheet you have open (spreadsheets.currentonly)]
+- [Your email address (userinfo.email)]
+
+How we use it. We use this data only to [summarize the open email
+in the sidebar / format the selected cells]. We do not read other
+messages or files, and we do not use Google Workspace data for
+advertising.
+
+AI and machine learning. We do not use data obtained through Google
+Workspace APIs to develop, improve or train non-personalized AI or
+machine learning models.
+
+Sharing. We do not sell Google Workspace data. [The add-on sends
+the open message text to [service provider] to generate the
+summary; [service provider] processes it on our behalf and does not
+keep it.] We may also disclose data where required by law.
+
+People. Our staff do not read your Google Workspace data unless you
+ask us to for support, or it is needed for security or legal
+reasons.
+
+Protection. Data is transmitted over TLS and [encrypted at rest /
+not stored]. Access is limited to [roles].
+
+Retention and deletion. We [do not store Google Workspace data
+after the add-on finishes running / keep it for N days]. You can
+remove the add-on's access at any time at
+https://myaccount.google.com/permissions or ask us to delete stored
+data at [privacy@youraddon.com].
+
+Limited Use. The use of information received from Google Workspace
+scopes will adhere to the Google User Data Policy, including the
+Limited Use requirements.</pre>
+    </div>
+
+    <p>The rest of the policy still needs contact details, your backend's data and users' rights. <a href="/resources/platform-privacy-policy-requirements/">Our comparison of what each developer platform requires</a> covers the same questions for Chrome, Slack and the app stores if your add-on ships alongside other integrations.</p>
+
+    <RelatedGuides currentSlug="resources/google-workspace-addon-privacy-policy" />
+
+    <h2 id="faq">Frequently Asked Questions</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>What is the Google Workspace Marketplace?</h3>
+        <p>It is Google's directory of third-party apps and add-ons that integrate with Gmail, Drive, Docs, Sheets, Slides, Calendar and other Workspace apps. Users and domain administrators install apps from it, and developers publish to it through the Google Workspace Marketplace SDK in a Google Cloud project. Public listings are reviewed before they appear.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does a private or internal add-on need a privacy policy?</h3>
+        <p>The store listing still asks for a privacy policy link, but a listing marked private publishes right away without Marketplace review. Google's OAuth rules also exempt internal apps used only inside your Workspace organization from verification. You still have to follow the User Data Policy, and a short internal policy explaining what the add-on reads is good practice.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can my add-on's privacy policy be a Google Doc or a PDF?</h3>
+        <p>For a public add-on, no. Google wants the policy on a normal web page hosted on a domain you own and have verified for the Cloud project. A shared Google Doc lives on Google's domain, and a PDF or image is likely to be flagged as improperly formatted. Publish the policy as an HTML page on your own site.</p>
+      </div>
+    </div>
+
+    <p class="disclaimer-note">This page summarizes Google's policies as of the date above; it is not legal advice. Sources: <a href="https://developers.google.com/workspace/marketplace/terms/policies" rel="nofollow">Google Workspace Marketplace program policies</a>, <a href="https://developers.google.com/workspace/marketplace/create-listing" rel="nofollow">Create a store listing</a>, <a href="https://developers.google.com/workspace/add-ons/concepts/workspace-scopes" rel="nofollow">Google Workspace add-on scopes</a>, <a href="https://support.google.com/cloud/answer/13806988" rel="nofollow">App Privacy Policy quick reference guide</a>, <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="nofollow">Google API Services User Data Policy</a>, <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy" rel="nofollow">Google Workspace user data and developer policy</a>.</p>
+
+  </div>
+</article>
+</main>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Google Workspace Add-on Privacy Policy: What the Marketplace Requires",
+  "description": description,
+  "datePublished": publishDate,
+  "dateModified": modifiedDate,
+  "author": {
+    "@type": "Organization",
+    "name": "BuildPrivacyPolicy",
+    "url": "https://buildprivacypolicy.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BuildPrivacyPolicy",
+    "url": "https://buildprivacypolicy.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://buildprivacypolicy.com/resources/google-workspace-addon-privacy-policy/"
+  }
+})} />
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the Google Workspace Marketplace?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is Google's directory of third-party apps and add-ons that integrate with Gmail, Drive, Docs, Sheets, Slides, Calendar and other Workspace apps. Users and domain administrators install apps from it, and developers publish to it through the Google Workspace Marketplace SDK in a Google Cloud project. Public listings are reviewed before they appear."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a private or internal add-on need a privacy policy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The store listing still asks for a privacy policy link, but a listing marked private publishes right away without Marketplace review. Google's OAuth rules also exempt internal apps used only inside your Workspace organization from verification. You still have to follow the User Data Policy, and a short internal policy explaining what the add-on reads is good practice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my add-on's privacy policy be a Google Doc or a PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a public add-on, no. Google wants the policy on a normal web page hosted on a domain you own and have verified for the Cloud project. A shared Google Doc lives on Google's domain, and a PDF or image is likely to be flagged as improperly formatted. Publish the policy as an HTML page on your own site."
+      }
+    }
+  ]
+})} />
+
+</Layout>
+
+<style>
+  .sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: white;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+  }
+  .logo-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-link:hover {
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.3px;
+  }
+  .page-container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+  }
+  .page-card {
+    background: white;
+    border-radius: 12px;
+    padding: 40px 36px;
+    border: 1px solid #E5E7EB;
+  }
+  .breadcrumb {
+    font-size: 13px;
+    color: #9CA3AF;
+    margin-bottom: 16px;
+  }
+  .breadcrumb a {
+    color: #6B7280;
+    text-decoration: underline;
+  }
+  .page-card h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .last-updated {
+    font-size: 13px;
+    color: #9CA3AF;
+    margin-bottom: 24px;
+  }
+  .page-card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    margin-top: 36px;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+  .page-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #111827;
+    margin-top: 24px;
+    margin-bottom: 8px;
+  }
+  .page-card p {
+    font-size: 15px;
+    color: #374151;
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+  .page-card ul, .page-card ol {
+    font-size: 15px;
+    color: #374151;
+    line-height: 1.75;
+    margin-bottom: 16px;
+    padding-left: 24px;
+  }
+  .page-card li {
+    margin-bottom: 8px;
+  }
+  .page-card a {
+    color: #2563EB;
+    text-decoration: underline;
+  }
+  .page-card strong {
+    font-weight: 600;
+  }
+  .toc {
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 8px;
+  }
+  .toc-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .toc ol {
+    margin-bottom: 0;
+    padding-left: 20px;
+  }
+  .toc li {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 16px 0 20px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+  }
+  .table-scroll:focus {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+  }
+  .compare-table {
+    width: 100%;
+    min-width: 860px;
+    border-collapse: collapse;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .compare-table thead th {
+    background: #F3F4F6;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 1px solid #E5E7EB;
+    border-right: 1px solid #E5E7EB;
+    vertical-align: bottom;
+  }
+  .compare-table tbody th {
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+    color: #111827;
+    background: #F9FAFB;
+    border-top: 1px solid #E5E7EB;
+    border-right: 1px solid #E5E7EB;
+    vertical-align: top;
+    width: 150px;
+  }
+  .compare-table td {
+    padding: 10px 12px;
+    border-top: 1px solid #E5E7EB;
+    border-right: 1px solid #E5E7EB;
+    color: #374151;
+    vertical-align: top;
+  }
+  .compare-table th:last-child,
+  .compare-table td:last-child {
+    border-right: none;
+  }
+  .compare-table .src {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #6B7280;
+  }
+  .compare-table code {
+    background: #E5E7EB;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 12px;
+  }
+  .source-list {
+    font-size: 14px !important;
+  }
+  .source-list li {
+    margin-bottom: 4px !important;
+  }
+  .faq-list {
+    margin-top: 8px;
+  }
+  .faq-item {
+    border-top: 1px solid #E5E7EB;
+    padding-top: 20px;
+    margin-bottom: 8px;
+  }
+  .faq-item h3 {
+    margin-top: 0;
+  }
+  .faq-item p {
+    margin-bottom: 8px;
+  }
+  .disclosure-block {
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 16px 0 20px;
+  }
+  .disclosure-label {
+    font-size: 13px !important;
+    font-weight: 600;
+    color: #6B7280 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px !important;
+  }
+  .disclosure-block pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #1F2937;
+    margin: 0;
+  }
+  .page-card code {
+    background: #E5E7EB;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 13px;
+  }
+  .disclaimer-note {
+    font-size: 13px !important;
+    color: #6B7280 !important;
+    border-top: 1px solid #E5E7EB;
+    padding-top: 16px;
+    margin-top: 24px;
+  }
+  .compare-table {
+    min-width: 520px !important;
+  }
+  @media (max-width: 640px) {
+    .page-card {
+      padding: 28px 20px;
+    }
+    .page-card h1 {
+      font-size: 24px;
+    }
+  }
+</style>
