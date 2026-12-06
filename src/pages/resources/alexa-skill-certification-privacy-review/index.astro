@@ -26,22 +26,22 @@ const modifiedDate = "2026-10-31";
     <h1>Alexa Skill Certification Privacy Review: What Amazon Checks Before Your Skill Goes Live</h1>
     <p class="last-updated">Published October 31, 2026 &middot; Checked against Amazon's Alexa developer documentation on that date</p>
 
-    <p>Alexa skill certification reviews privacy in four places. Reviewers open your <strong>Privacy Policy URL</strong> and apply Amazon's three privacy-URL tests. They check the <strong>Privacy requirements</strong> and <strong>Skills that use account linking</strong> sections of the Security Requirements. They compare your answers on the <strong>Privacy &amp; Compliance</strong> page with what the skill actually does. And if the skill targets children, they apply section 2 of the Policy Requirements, <strong>Child-directed Alexa skills</strong>. A policy URL is mandatory when a skill uses account linking or collects personal information, whether through voice or through skill permissions.</p>
+    <p>Amazon's Alexa skill privacy review happens during certification, and reviewers look in four places. They test the privacy policy link you submitted against Amazon's three privacy-URL tests. They check the <strong>Privacy requirements</strong> and <strong>Skills that use account linking</strong> sections of the Security Requirements. They compare your answers on the <strong>Privacy &amp; Compliance</strong> page with what the skill actually does in testing. And if the skill targets children, they apply section 2 of the Policy Requirements, <strong>Child-directed Alexa skills</strong>. A skill that uses account linking or collects personal information, whether through voice or through skill permissions, fails this review without a privacy policy.</p>
 
-    <p>This page covers the review itself. For the policy document, an example and hosting, see the <a href="/resources/alexa-skill-privacy-policy/">Alexa skill privacy policy guide and example</a>. This page is not legal advice.</p>
+    <p>This page is about passing that review: what reviewers test and why skills get rejected. If you still need the policy itself, the <a href="/resources/alexa-skill-privacy-policy/">guide to creating an Alexa skill privacy policy and getting its URL</a> covers generating one, a copyable example and free hosting. This page is not legal advice.</p>
 
     <nav class="toc">
       <p class="toc-title">Contents</p>
       <ol>
-        <li><a href="#what-certification-checks">What Certification Checks on Privacy</a></li>
+        <li><a href="#what-certification-checks">What the Alexa Skill Privacy Review Checks</a></li>
         <li><a href="#rejection-reasons">Why Skills Get Rejected on Privacy, and How to Pre-empt Each Reason</a></li>
-        <li><a href="#policy-url-console">Where the Policy URL Goes and What Makes It Fail</a></li>
+        <li><a href="#policy-url-console">What Reviewers Check on the Distribution Page</a></li>
         <li><a href="#child-directed">Child-Directed Skills: The Extra Gates</a></li>
         <li><a href="#faq">Frequently Asked Questions</a></li>
       </ol>
     </nav>
 
-    <h2 id="what-certification-checks">What Alexa Certification Checks on Privacy</h2>
+    <h2 id="what-certification-checks">What the Alexa Skill Privacy Review Checks</h2>
 
     <p>The privacy review draws on four Amazon documents, and each can trigger a rejection on its own.</p>
 
@@ -88,7 +88,7 @@ const modifiedDate = "2026-10-31";
       <li><strong>Missing test access.</strong> Reviewers need valid test account credentials for each locale you submit. <em>Pre-empt:</em> enter them in <strong>Testing Instructions</strong>, with steps for account linking and permissions.</li>
     </ul>
 
-    <h2 id="policy-url-console">Where the Policy URL Goes in the Developer Console and What Makes It Fail</h2>
+    <h2 id="policy-url-console">What Reviewers Check on the Distribution Page</h2>
 
     <p>In the Alexa developer console, open the <strong>Distribution</strong> page, choose <strong>Skill Preview</strong>, select a language such as English (US), and fill in the <strong>Privacy Policy URL</strong> under <strong>Primary Details</strong>. The <strong>Terms of Use URL</strong> sits next to it. Both are set per language, so a skill published in three locales has three sets of fields to complete. Amazon's field note says the privacy policy URL is required when the skill "uses account linking, includes advertising, or collects user information."</p>
 
