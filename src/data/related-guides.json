@@ -180,7 +180,8 @@
     "resources/chrome-extension-privacy-policy": [
       { "slug": "resources/discord-bot-privacy-policy", "reason": "Another developer integration where a platform review team checks your privacy policy." },
       { "slug": "resources/slack-app-privacy-policy", "reason": "Slack's App Directory has similar privacy disclosure requirements to the Chrome Web Store." },
-      { "slug": "resources/alexa-skill-privacy-policy", "reason": "Covers Amazon's certification review, which mirrors Chrome's store listing requirements." }
+      { "slug": "resources/alexa-skill-privacy-policy", "reason": "Covers Amazon's certification review, which mirrors Chrome's store listing requirements." },
+      { "slug": "resources/google-workspace-addon-privacy-policy", "reason": "Building for Google Workspace too? Marketplace add-ons go through Google's OAuth scope review with their own privacy policy listing requirements." }
     ],
     "resources/discord-bot-privacy-policy": [
       { "slug": "resources/chrome-extension-privacy-policy", "reason": "Chrome extensions share the same publish-then-review model for privacy policies." },
@@ -298,7 +299,8 @@
     "resources/slack-app-privacy-policy": [
       { "slug": "resources/platform-privacy-policy-requirements", "reason": "Side-by-side table of the Slack App Directory's privacy policy rules against seven other platforms." },
       { "slug": "resources/facebook-app-privacy-policy", "reason": "Facebook apps go through Meta's App Review with privacy policy requirements comparable to Slack's App Directory." },
-      { "slug": "resources/alexa-skill-privacy-policy", "reason": "Alexa skills require a hosted privacy policy URL before Amazon certifies them — the same gating model as Slack." }
+      { "slug": "resources/alexa-skill-privacy-policy", "reason": "Alexa skills require a hosted privacy policy URL before Amazon certifies them — the same gating model as Slack." },
+      { "slug": "resources/google-workspace-addon-privacy-policy", "reason": "Shipping the same integration as a Google Workspace add-on? The Marketplace maps each OAuth scope to disclosures much like Slack's App Directory." }
     ],
     "resources/squarespace-privacy-policy-generator": [
       { "slug": "resources/wix-privacy-policy-generator", "reason": "Wix is the closest alternative — this covers its equivalent privacy setup steps." },
@@ -370,7 +372,8 @@
     "resources/google-oauth-consent-screen-privacy-policy": [
       { "slug": "resources/google-ads-remarketing-privacy-policy", "reason": "Running Google Ads, AdSense or Analytics on the same site? Those products need their own advertising disclosures, kept apart from Google user data." },
       { "slug": "resources/how-to-write-privacy-policy-for-app", "reason": "The Google user data section sits inside a full app privacy policy that also covers your other data, cookies and user rights." },
-      { "slug": "resources/platform-privacy-policy-requirements", "reason": "Compare Google's OAuth verification with the privacy policy rules of Apple, Google Play, Chrome, Discord and Slack." }
+      { "slug": "resources/platform-privacy-policy-requirements", "reason": "Compare Google's OAuth verification with the privacy policy rules of Apple, Google Play, Chrome, Discord and Slack." },
+      { "slug": "resources/google-workspace-addon-privacy-policy", "reason": "Publishing a Docs, Sheets or Gmail add-on? The Workspace Marketplace listing adds its own privacy policy URL and scope disclosure checks on top of OAuth verification." }
     ],
     "resources/ios-privacy-policy-generator": [
       { "slug": "resources/how-to-write-privacy-policy-for-app", "reason": "The iOS clauses sit inside a full app privacy policy that also covers user rights, retention and contact details." },
