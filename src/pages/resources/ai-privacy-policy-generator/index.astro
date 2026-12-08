@@ -5,7 +5,7 @@ import RelatedGuides from '../../../components/RelatedGuides.astro';
 const title = "AI Privacy Policy Generator: What AI Apps Must Disclose";
 const description = "Write a privacy policy for an AI or LLM app: prompts as personal data, model providers, training opt-outs, chat log retention and GDPR Article 22. Free.";
 const publishDate = "2026-11-27";
-const modifiedDate = "2026-11-27";
+const modifiedDate = "2026-12-08";
 ---
 
 <Layout title={title} description={description}>
@@ -24,7 +24,7 @@ const modifiedDate = "2026-11-27";
   <div class="page-card">
     <p class="breadcrumb"><a href="/">Home</a> &rsaquo; Resources</p>
     <h1>AI Privacy Policy Generator: What an AI or LLM App Has to Disclose</h1>
-    <p class="last-updated">Published November 27, 2026 &middot; Updated November 27, 2026</p>
+    <p class="last-updated">Published November 27, 2026 &middot; Updated December 8, 2026</p>
 
     <p>A privacy policy for an AI app is an ordinary app privacy policy plus five disclosures that model-backed features add: what users type, upload or say to the model and what it returns; which model provider receives that content; whether anyone trains on it; how long prompts and conversation logs are kept; and whether the AI makes decisions about people. Any chatbot or assistant that sends user input to a hosted model has to answer all five.</p>
 
@@ -39,7 +39,10 @@ const modifiedDate = "2026-11-27";
         <li><a href="#training">Training on User Data and Describing the Opt-Out</a></li>
         <li><a href="#retention">Retention of Prompt and Conversation Logs</a></li>
         <li><a href="#article22">Automated Decision-Making Under GDPR Article 22</a></li>
+        <li><a href="#ai-written">AI-Written Policy or Generated Policy: Which to Use</a></li>
+        <li><a href="#how-to-generate">How to Generate an AI Privacy Policy</a></li>
         <li><a href="#clauses">Copy-Ready AI Clauses</a></li>
+        <li><a href="#sample-policy">Sample AI App Privacy Policy You Can Copy</a></li>
         <li><a href="#faq">Frequently Asked Questions</a></li>
       </ol>
     </nav>
@@ -153,6 +156,32 @@ const modifiedDate = "2026-11-27";
 
     <p>California is adding a parallel layer. The California Privacy Protection Agency's updated CCPA regulations took effect on January 1, 2026, and businesses that use automated decisionmaking technology to make significant decisions must comply with those requirements from January 1, 2027.</p>
 
+    <h2 id="ai-written">AI-Written Policy or Generated Policy: Which to Use</h2>
+
+    <p>"AI privacy policy generator" covers two different things: asking a chatbot to write the policy, and using a generator to produce a policy for an app that has AI features. The first is quick, but the result is only as accurate as what the model guesses about your product:</p>
+
+    <ul>
+      <li><strong>A chatbot draft</strong> reads well but cannot see your code, your SDK list or your contract with the model provider. It tends to fill gaps with plausible statements, such as "we never share your data", that may be false for an app sending every prompt to a third-party API. Nothing tracks it when your stack changes.</li>
+      <li><strong>A form-based generator</strong> builds the policy only from the answers you give about data types, recipients, retention, regions and AI use, so every section traces back to a choice you made. It still depends on those answers being true.</li>
+    </ul>
+
+    <p>Whichever route you take, the checks are the same: every recipient named, every retention period real, the training statement matching your provider agreement, and the policy updated when a feature changes. For the parts of the policy that are not about AI, such as account data, permissions and store listings, see the guide to <a href="/resources/how-to-write-privacy-policy-for-app/">writing a complete privacy policy for a mobile or web app</a>.</p>
+
+    <h2 id="how-to-generate">How to Generate an AI Privacy Policy</h2>
+
+    <p>The <a href="https://buildprivacypolicy.com/">BuildPrivacyPolicy generator</a> walks through eight steps with no signup. For an AI app, these are the answers that matter:</p>
+
+    <ol>
+      <li><strong>App Basics.</strong> Enter the app name, the developer or company name and a privacy contact email, then choose your platforms and regions. Pick <strong>EU / UK / Switzerland</strong> or <strong>California</strong> if you have users there, because they decide which rights sections appear.</li>
+      <li><strong>Data Collection.</strong> Add the inputs your AI feature accepts, such as <strong>Messages/chat</strong>, <strong>Files/docs</strong> or <strong>Audio/voice</strong>. Add <strong>AI features</strong> under "Why is this data used?" and <strong>AI provider</strong> under "Who receives this data?".</li>
+      <li><strong>SDKs &amp; Permissions.</strong> Tick <strong>AI Provider</strong> alongside your analytics, crash reporting and login SDKs.</li>
+      <li><strong>Security &amp; Retention.</strong> Choose <strong>Fixed period</strong> if you can state how long conversation logs are kept.</li>
+      <li><strong>High-Risk Checks.</strong> Answer the <strong>AI features</strong> question: <strong>On-device only</strong>, <strong>AI provider, no training</strong>, <strong>AI provider, may train</strong> or <strong>Own model training</strong>. This drives the training wording, so match it to your provider agreement.</li>
+      <li><strong>Generate and publish.</strong> Click <strong>Generate Privacy Policy</strong>. You get a free hosted policy URL plus HTML and plain-text downloads.</li>
+    </ol>
+
+    <p>Put the hosted URL wherever a reviewer or user looks for it: the Privacy Policy URL field in App Store Connect, the privacy policy field on the App content page in Google Play Console, your website footer, and a link inside the app's settings screen and next to the AI feature itself, so users can find it before they send a prompt. Then compare the AI sections with the clauses below and adjust anything your setup does differently.</p>
+
     <h2 id="clauses">Copy-Ready AI Clauses</h2>
 
     <p>Add these to a full privacy policy, replace the brackets and delete the options that do not apply.</p>
@@ -180,6 +209,56 @@ const modifiedDate = "2026-11-27";
 
     <p>Rather answer questions than edit brackets? <a href="https://buildprivacypolicy.com/">Build your policy with the BuildPrivacyPolicy generator</a>, then check the AI sections against your provider agreement before you publish.</p>
 
+    <h2 id="sample-policy">Sample AI App Privacy Policy You Can Copy</h2>
+
+    <p>The clauses above slot into an existing policy. If you are starting from nothing, this is a complete short policy for an app with a chat assistant built on a third-party model. Replace every bracket, delete the options that do not apply, and remove any section that describes something your app does not do.</p>
+
+    <div class="copy-block">
+      <div class="copy-block-header">
+        <span class="copy-block-label">Sample AI app privacy policy — ready to copy</span>
+      </div>
+      <div class="copy-block-body" id="sample-full-policy-text">
+<p><strong>Privacy Policy for [App Name]</strong></p>
+<p>Last updated: [date]</p>
+<p>This policy explains how [Company Name] ("we", "us") collects, uses and shares personal information when you use [App Name] (the "App"), including its AI features. If you have questions, contact us at [privacy email].</p>
+<p><strong>1. Information we collect</strong></p>
+<ul>
+<li><strong>Account information:</strong> [name, email address, password or sign-in provider].</li>
+<li><strong>Content you submit to AI features:</strong> prompts, messages, uploaded files and images[, and voice recordings], plus the responses the AI generates and any feedback you give on them.</li>
+<li><strong>Usage and device information:</strong> [app interactions, device type, operating system, IP address, crash reports].</li>
+<li><strong>Payment information:</strong> [handled by [payment processor]; we do not store full card numbers].</li>
+</ul>
+<p><strong>2. How we use information</strong></p>
+<p>We use your information to provide the App and its AI features, keep your account and conversation history, prevent abuse and keep the service secure, fix problems, [process payments,] respond to support requests and meet legal obligations. [Where the GDPR applies, we rely on performance of our contract with you, our legitimate interests in securing and improving the App, your consent where we ask for it, and legal obligations.]</p>
+<p><strong>3. AI features and model providers</strong></p>
+<p>When you use an AI feature, you are interacting with an AI system, not a person. To generate a response, we send your request [and recent conversation history] to [Provider name / third-party AI model providers], which process it on our behalf under a data processing agreement. [Provider name] [does not / may] retain request data [for up to [period]] [for abuse monitoring]. AI output can be inaccurate; do not rely on it for medical, legal or financial decisions.</p>
+<p><strong>4. Model training</strong></p>
+<p>[We do not use your content to train AI models, and our agreement with [Provider name] does not permit it to.] OR [We use [de-identified] conversations to improve our models. You can turn this off in [Settings &gt; Data controls]; the change applies to [future conversations].]</p>
+<p><strong>5. Who we share information with</strong></p>
+<p>We share personal information only with service providers that help us run the App: [AI model provider], [cloud hosting provider], [analytics provider], [crash reporting provider] and [payment processor]. We also disclose information when the law requires it or to protect users and the App. [We do not sell your personal information or share it for cross-context behavioral advertising.]</p>
+<p><strong>6. International transfers</strong></p>
+<p>[Your information is processed in [country/region].] Where we transfer personal data out of the EEA, UK or Switzerland, we rely on [Standard Contractual Clauses / an adequacy decision].</p>
+<p><strong>7. How long we keep information</strong></p>
+<p>We keep account information while your account is open. Chat history is kept until you delete it [or for [period]]. Server logs are deleted after [period], and deleted content leaves our backups within [period]. Content flagged for safety review may be kept for up to [period].</p>
+<p><strong>8. Your rights</strong></p>
+<p>Depending on where you live, you may have the right to access, correct, delete or receive a copy of your personal information, to object to or restrict certain processing, and to withdraw consent. California residents may also ask to know what we collect and opt out of any sale or sharing, and we will not discriminate against you for using these rights. To make a request, email [privacy email]. You can also complain to your local data protection authority.</p>
+<p><strong>9. Automated decisions</strong></p>
+<p>[We do not make decisions that have legal or similarly significant effects on you based solely on automated processing.] OR [Describe the decision, the main factors behind it and how to request human review.]</p>
+<p><strong>10. Children</strong></p>
+<p>The App is not directed to children under [13 / 16], and we do not knowingly collect their personal information. If you believe a child has given us personal information, contact us and we will delete it.</p>
+<p><strong>11. Security</strong></p>
+<p>We use [encryption in transit and at rest, access controls] to protect your information. No system is completely secure.</p>
+<p><strong>12. Changes to this policy</strong></p>
+<p>We will post any changes here and update the date above. If we make a material change, such as starting to use your content for model training, we will tell you in the App before it takes effect and apply it only going forward.</p>
+<p><strong>13. Contact</strong></p>
+<p>[Company Name], [address], [privacy email].</p>
+      </div>
+      <button class="copy-btn" id="copy-full-policy-btn" type="button">Copy to clipboard</button>
+    </div>
+
+    <p>This sample is a starting point, not legal advice. A generated policy covers the same sections and fills in the parts that depend on your answers, such as each region's rights and the SDKs you use.</p>
+
+
     <RelatedGuides currentSlug="resources/ai-privacy-policy-generator" />
 
     <h2 id="faq">Frequently Asked Questions</h2>
@@ -204,6 +283,10 @@ const modifiedDate = "2026-11-27";
       <div class="faq-item">
         <h3>What is an example of an AI privacy policy clause?</h3>
         <p>A training clause might read: "We do not use your prompts, files or outputs to train AI models." The copy-ready block on this page includes clauses for AI providers, training, retention and automated decisions.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is an example of a privacy policy?</h3>
+        <p>A privacy policy states who you are, what personal information you collect, why you use it, who receives it, how long you keep it, what rights users have and how to contact you. The sample AI app privacy policy on this page shows each of those sections, with extra sections on model providers, training and automated decisions.</p>
       </div>
     </div>
 
@@ -278,6 +361,14 @@ const modifiedDate = "2026-11-27";
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "A training clause might read: \"We do not use your prompts, files or outputs to train AI models.\" The copy-ready block on this page includes clauses for AI providers, training, retention and automated decisions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is an example of a privacy policy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A privacy policy states who you are, what personal information you collect, why you use it, who receives it, how long you keep it, what rights users have and how to contact you. The sample AI app privacy policy on this page shows each of those sections, with extra sections on model providers, training and automated decisions."
       }
     }
   ]
@@ -574,16 +665,18 @@ const modifiedDate = "2026-11-27";
 </style>
 
 <script>
-  document.getElementById('copy-policy-btn')?.addEventListener('click', function() {
-    const el = document.getElementById('sample-policy-text');
-    if (!el) return;
-    const text = el.innerText;
-    navigator.clipboard.writeText(text).then(() => {
-      const btn = document.getElementById('copy-policy-btn');
-      if (btn) {
-        btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = 'Copy to clipboard'; }, 2000);
-      }
+  [['copy-policy-btn', 'sample-policy-text'], ['copy-full-policy-btn', 'sample-full-policy-text']].forEach(([btnId, textId]) => {
+    document.getElementById(btnId)?.addEventListener('click', function() {
+      const el = document.getElementById(textId);
+      if (!el) return;
+      const text = el.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById(btnId);
+        if (btn) {
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy to clipboard'; }, 2000);
+        }
+      });
     });
   });
 </script>
