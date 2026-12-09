@@ -5,7 +5,7 @@ import RelatedGuides from '../../../components/RelatedGuides.astro';
 const title = "Google Play Privacy Policy Generator: Console Requirements";
 const description = "Make a Google Play privacy policy that matches your Data safety answers, permissions and SDKs, then paste a free hosted URL into Play Console. No signup.";
 const publishDate = "2026-11-20";
-const modifiedDate = "2026-11-20";
+const modifiedDate = "2026-12-09";
 ---
 
 <Layout title={title} description={description}>
@@ -24,7 +24,7 @@ const modifiedDate = "2026-11-20";
   <div class="page-card">
     <p class="breadcrumb"><a href="/">Home</a> &rsaquo; Resources</p>
     <h1>Google Play Privacy Policy Generator: What Play Console Checks Before Review</h1>
-    <p class="last-updated">Published November 20, 2026 &middot; Updated November 20, 2026</p>
+    <p class="last-updated">Published November 20, 2026 &middot; Updated December 9, 2026</p>
 
     <p>Every app on Google Play needs a privacy policy, even one that collects no data. Google requires the URL in the <strong>Privacy policy</strong> declaration on the Play Console <strong>App content</strong> page plus a link or the text inside the app. The policy must name your app or the developer on your store listing and agree with your Data safety answers, your manifest permissions and the data your SDKs send.</p>
 
@@ -37,7 +37,9 @@ const modifiedDate = "2026-11-20";
         <li><a href="#data-safety">Matching the Policy to Your Data Safety Answers</a></li>
         <li><a href="#play-policies">Permissions, Families and Account Deletion</a></li>
         <li><a href="#sdks">SDKs That Create Disclosure Duties Android Developers Miss</a></li>
+        <li><a href="#how-to-generate">How to Generate a Google Play Privacy Policy</a></li>
         <li><a href="#clauses">Copy-Ready Google Play Clauses</a></li>
+        <li><a href="#sample-policy">Sample Google Play Privacy Policy You Can Copy</a></li>
         <li><a href="#faq">Frequently Asked Questions</a></li>
       </ol>
     </nav>
@@ -198,6 +200,30 @@ const modifiedDate = "2026-11-20";
 
     <p>Ads and analytics SDKs can add <code>AD_ID</code> or other permissions through the merged manifest, so check it before answering the form. The <a href="/tools/sdk-disclosure-generator/">SDK disclosure generator</a> turns an SDK list into policy paragraphs.</p>
 
+    <h2 id="how-to-generate">How to Generate a Google Play Privacy Policy</h2>
+
+    <p>The <a href="https://buildprivacypolicy.com/">BuildPrivacyPolicy generator</a> runs in eight short sections with no signup. These are the answers that decide whether the result matches what Play Console and your Data safety form say:</p>
+
+    <ol>
+      <li><strong>App Basics.</strong> Enter the app name and, under <strong>Developer or company name</strong>, the developer name exactly as it appears on your store listing, then a privacy contact email. Under <strong>Platforms</strong>, choose <strong>Android - Google Play</strong>. Pick the <strong>Regions</strong> where you have users, because EU / UK / Switzerland and California add their own rights sections.</li>
+      <li><strong>Audience &amp; Accounts.</strong> Choose the same audience you gave under <strong>Target audience and content</strong> in Play Console. If the app has accounts, say how users delete them and fill in <strong>Account deletion URL</strong>; the field appears only when Google Play is selected and the app has accounts.</li>
+      <li><strong>Data Collection.</strong> Select the data types, purposes and recipients from your Data safety answers, using the table above as the checklist.</li>
+      <li><strong>SDKs &amp; Permissions.</strong> Tick every library under <strong>Third-party SDKs / services</strong> and every permission in your merged manifest under <strong>Device permissions</strong>, including <strong>Advertising ID</strong> if <code>AD_ID</code> is declared.</li>
+      <li><strong>Ads &amp; Analytics, Security &amp; Retention.</strong> Describe ads and tracking, then answer <strong>Is data encrypted in transit?</strong> and <strong>How long is data kept?</strong> the same way as the Data safety security questions.</li>
+      <li><strong>High-Risk Checks.</strong> If children may use the app, choose a <strong>Children's privacy model</strong> that fits your Families policy obligations.</li>
+      <li><strong>Generate.</strong> Under <strong>Output &amp; Declaration</strong>, confirm and click <strong>Generate Privacy Policy</strong>. You get a <strong>Hosted Policy URL</strong> on a public HTTPS page, plus HTML and plain-text downloads if you would rather host it yourself.</li>
+    </ol>
+
+    <p>Then put the URL where Google looks for it:</p>
+
+    <ol>
+      <li>In Play Console, open <strong>Monitor and improve &gt; Policy and programs &gt; App content</strong>, click <strong>Start declaration</strong> (or <strong>Manage</strong>) under <strong>Privacy policy</strong>, paste the hosted URL into the privacy policy URL field and click <strong>Save</strong>. The URL then appears on your store listing.</li>
+      <li>If users can create accounts, paste your deletion page into the <strong>Delete account URL</strong> field of the Data safety form on the same <strong>App content</strong> page.</li>
+      <li>Link the same policy inside the app: on the Settings or About screen, and on the sign-up screen. If you show a prominent disclosure before a runtime permission prompt, link the policy there too.</li>
+    </ol>
+
+    <p>Publishing on the App Store as well? Apple asks for the URL in a different place and checks it against App Privacy answers instead of a Data safety form; the <a href="/resources/ios-privacy-policy-generator/">iOS privacy policy guide</a> covers that side, and the generator can produce one policy for both stores if you tick both platforms.</p>
+
     <h2 id="clauses">Copy-Ready Google Play Clauses</h2>
 
     <p>Add these to a full app policy (see <a href="/resources/how-to-write-privacy-policy-for-app/">writing a privacy policy for a mobile app</a>), replace the brackets and drop what does not apply.</p>
@@ -224,6 +250,60 @@ const modifiedDate = "2026-11-20";
     </div>
 
     <p>Rather not edit a template? The <a href="https://buildprivacypolicy.com/">generator on our homepage</a> writes these sections from your answers.</p>
+
+    <h2 id="sample-policy">Sample Google Play Privacy Policy You Can Copy</h2>
+
+    <p>The clauses above slot into an existing policy. If you are starting from nothing, this is a complete short policy for a typical Play app with accounts, crash reporting, analytics and ads. It includes everything Google's User Data policy lists: developer details and a privacy contact, the data collected and shared, who receives it, security, retention and deletion, and a "Privacy Policy" title. Replace every bracket and delete any section that describes something your app does not do, so the text still matches your Data safety answers.</p>
+
+    <div class="copy-block">
+      <div class="copy-block-header">
+        <span class="copy-block-label">Sample Google Play privacy policy — ready to copy</span>
+      </div>
+      <div class="copy-block-body" id="sample-full-policy-text">
+<p><strong>Privacy Policy for [App Name]</strong></p>
+<p>Last updated: [date]</p>
+<p>This Privacy Policy explains how [developer name as shown on the Google Play store listing] ("we", "us") collects, uses and shares information when you use the [App Name] Android app (the "App"). If you have questions, contact us at [privacy@example.com] or [postal address].</p>
+<p><strong>1. Information we collect</strong></p>
+<ul>
+<li><strong>Information you provide:</strong> [email address, name and password when you create an account; messages you send to support].</li>
+<li><strong>Information collected automatically:</strong> [app interactions, crash logs and diagnostics, device model, Android version, app version, IP address and approximate location derived from it].</li>
+<li><strong>Device identifiers:</strong> [an app instance ID, a push notification token, and the advertising ID if you have not deleted it].</li>
+<li><strong>Purchases:</strong> [subscription status and order IDs from Google Play. Google processes your payment; we never receive your card details].</li>
+</ul>
+<p><strong>2. Device permissions</strong></p>
+<p>The App asks for [Camera] to [scan documents you choose], [Notifications] to [send reminders you set] and [Approximate location] to [show local results]. Each is used only for the feature named and only after you grant it. You can revoke permissions at any time in your device's Settings &gt; Apps &gt; [App Name] &gt; Permissions.</p>
+<p><strong>3. How we use information</strong></p>
+<p>We use information to provide the App and its features (app functionality), to create and manage your account (account management), to understand how the App is used and fix crashes (analytics), to show [and measure] ads (advertising), to send messages you agree to (developer communications) and to prevent fraud and abuse (fraud prevention, security and compliance). [Where the GDPR applies, we rely on performance of our contract with you, our legitimate interests in securing and improving the App, and your consent where we ask for it.]</p>
+<p><strong>4. Third-party services and sharing</strong></p>
+<p>The App includes third-party software that processes data on our behalf or receives it from the App:</p>
+<ul>
+<li>[Firebase Crashlytics and Firebase Analytics (Google): crash reports, app interactions, app instance ID]</li>
+<li>[Firebase Cloud Messaging (Google): push tokens]</li>
+<li>[Google AdMob: advertising ID, approximate location, ad interactions, for showing and measuring ads]</li>
+<li>[RevenueCat: app user ID and purchase history]</li>
+</ul>
+<p>We also disclose information when the law requires it or to protect our users and the App. [We do not sell your personal information.]</p>
+<p><strong>5. Advertising ID</strong></p>
+<p>[We and Google AdMob use your device's advertising ID to show and measure ads. You can reset or delete it in your device's Settings &gt; Privacy &gt; Ads.] [OR: The App does not use the advertising ID.]</p>
+<p><strong>6. Data security</strong></p>
+<p>All data the App sends is encrypted in transit using HTTPS (TLS). [Account data is stored with [hosting provider] and protected by access controls.] No method of transmission or storage is completely secure.</p>
+<p><strong>7. Data retention and deletion</strong></p>
+<p>We keep account data while your account is open. Crash and analytics data are kept for [period]. You can delete your account in the App under [Settings &gt; Account &gt; Delete account] or on the web at [https://example.com/delete-account] without reinstalling the App. We delete your account data within [30] days, except [transaction records], which we keep for [period] to meet legal obligations.</p>
+<p><strong>8. Your rights</strong></p>
+<p>Depending on where you live, you may have the right to access, correct, delete or receive a copy of your personal information, to object to or restrict certain processing, and to withdraw consent. California residents may also ask what we collect and opt out of any sale or sharing, and we will not discriminate against you for using these rights. To make a request, email [privacy@example.com].</p>
+<p><strong>9. Children</strong></p>
+<p>[The App is not directed to children under [13], and we do not knowingly collect their personal information. If you believe a child has given us personal information, contact us and we will delete it.] [OR, for apps in Google Play's Families program, describe what you collect from children, the ads SDKs used and how parents can contact you.]</p>
+<p><strong>10. International transfers</strong></p>
+<p>Our service providers may process information in [the United States / other countries]. Where we transfer personal data out of the EEA, UK or Switzerland, we rely on [Standard Contractual Clauses / an adequacy decision].</p>
+<p><strong>11. Changes to this policy</strong></p>
+<p>We will post changes on this page and update the date above. If a change affects how we use data you have already given us, we will tell you in the App before it takes effect.</p>
+<p><strong>12. Contact</strong></p>
+<p>[Developer name], [address], [privacy@example.com].</p>
+      </div>
+      <button class="copy-btn" id="copy-full-policy-btn" type="button">Copy to clipboard</button>
+    </div>
+
+    <p>This sample is a starting point, not legal advice. Host it as a normal public web page, not a PDF or an editable document, and update it each time a new SDK or permission ships in your build.</p>
 
     <RelatedGuides currentSlug="resources/google-play-privacy-policy-generator" />
 
@@ -631,16 +711,18 @@ const modifiedDate = "2026-11-20";
 </style>
 
 <script>
-  document.getElementById('copy-policy-btn')?.addEventListener('click', function() {
-    const el = document.getElementById('sample-policy-text');
-    if (!el) return;
-    const text = el.innerText;
-    navigator.clipboard.writeText(text).then(() => {
-      const btn = document.getElementById('copy-policy-btn');
-      if (btn) {
-        btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = 'Copy to clipboard'; }, 2000);
-      }
+  [['copy-policy-btn', 'sample-policy-text'], ['copy-full-policy-btn', 'sample-full-policy-text']].forEach(([btnId, textId]) => {
+    document.getElementById(btnId)?.addEventListener('click', function() {
+      const el = document.getElementById(textId);
+      if (!el) return;
+      const text = el.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById(btnId);
+        if (btn) {
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy to clipboard'; }, 2000);
+        }
+      });
     });
   });
 </script>
