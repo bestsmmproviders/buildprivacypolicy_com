@@ -5,7 +5,7 @@ import RelatedGuides from '../../../components/RelatedGuides.astro';
 const title = "Google OAuth Consent Screen Privacy Policy Requirements";
 const description = "What Google's OAuth verification requires your privacy policy to say and where to host it, plus the Limited Use disclosure for sensitive and restricted scopes.";
 const publishDate = "2026-11-01";
-const modifiedDate = "2026-11-01";
+const modifiedDate = "2026-12-10";
 ---
 
 <Layout title={title} description={description}>
@@ -37,6 +37,8 @@ const modifiedDate = "2026-11-01";
         <li><a href="#what-to-state">What the Privacy Policy Must State</a></li>
         <li><a href="#hosting-rules">Hosting Rules and Why Submissions Fail Them</a></li>
         <li><a href="#limited-use">The Limited Use Disclosure</a></li>
+        <li><a href="#sample-policy">Sample Privacy Policy for Google OAuth Verification You Can Copy</a></li>
+        <li><a href="#how-to-generate">How to Generate a Privacy Policy for OAuth Verification</a></li>
         <li><a href="#faq">Frequently Asked Questions</a></li>
       </ol>
     </nav>
@@ -165,6 +167,165 @@ User Data Policy, including the Limited Use requirements.</pre>
     </div>
 
     <p>The rest of the policy still needs your other data, cookies and user rights; <a href="/resources/how-to-write-privacy-policy-for-app/">the full structure of an app privacy policy</a> covers those. If the site also runs Google Ads tags, put the <a href="/resources/google-ads-remarketing-privacy-policy/">advertising cookie and opt-out wording Google's ad products require</a> in a separate section, since Limited Use forbids using OAuth data for ads. To compare Google's review with Apple, Chrome and Slack, see <a href="/resources/platform-privacy-policy-requirements/">which developer platforms require a privacy policy URL</a>.</p>
+
+    <h2 id="sample-policy">Sample Privacy Policy for Google OAuth Verification You Can Copy</h2>
+
+    <p>Below is a complete privacy policy for a fictional web app that offers Google sign-in and reads the user's Google Calendar. Each reviewer finding from the <a href="#what-to-state">checklist above</a> gets its own section: the Google data accessed, how it is used, who receives it, how it is protected, and how long it is kept. The Limited Use statement comes last.</p>
+
+    <p>Google's guide warns against submitting a template or sample policy, so treat this as a structure to rewrite, not a finished document. Replace every bracketed item, name the exact scopes your app requests, and delete anything that is not true of your app. A policy that still contains brackets, or describes features your app does not have, is the kind reviewers flag as not associated with your application.</p>
+
+    <div class="disclosure-block">
+      <p class="disclosure-label">Full sample privacy policy (copy and rewrite)</p>
+<pre>Privacy Policy for [App name]
+Last updated: [Date]
+
+[Company name] ("we", "us") operates [App name] at
+[https://yourapp.com] (the "Service"). This policy explains what
+information we collect, including data we receive from your Google
+Account when you connect it, how we use and share it, how long we
+keep it, and the choices you have.
+
+1. Information We Collect
+
+Information you give us. When you create an account we collect your
+[name and email address]. If you contact support, we keep your
+message and our reply.
+
+Google user data. If you sign in with Google or connect your Google
+Account, we request only the following access, and only after you
+approve it on Google's consent screen:
+- Your name, email address and profile picture (openid, email and
+  profile scopes), used to create your account and sign you in.
+- [Read-only access to your Google Calendar events
+  (https://www.googleapis.com/auth/calendar.readonly), used to show
+  your schedule on the Planner screen.]
+- [List every other scope your app requests, with its purpose.]
+
+Usage and device data. When you use the Service we automatically
+collect [IP address, browser type, pages visited and error logs] to
+operate and secure it. [We use [analytics provider] to understand
+how the Service is used. It does not receive Google user data.]
+
+Cookies. We use cookies that are necessary to keep you signed in
+[and analytics cookies, which you can decline in our cookie banner].
+
+2. How We Use Information
+
+We use Google user data only to provide and improve the user-facing
+features described above: [signing you in, showing your calendar
+events and syncing changes you make back to Google Calendar].
+
+We do not use Google user data to serve ads, including retargeting,
+personalized or interest-based advertising, and we do not use it to
+determine creditworthiness or for lending purposes. [We do not use
+Google user data to develop, improve or train generalized AI or
+machine learning models.]
+
+We use other information to run, maintain and secure the Service,
+respond to support requests and comply with legal obligations.
+
+3. How We Share Information
+
+We do not sell Google user data or other personal information, and
+we do not transfer Google user data to advertising platforms, data
+brokers or information resellers. We share information only:
+- with service providers that process it on our behalf to run the
+  Service: [cloud hosting provider] [and [email provider]], under
+  contracts that limit their use to our instructions;
+- when you ask us to, or with your consent;
+- to comply with applicable law, a court order or other legal
+  process, or to protect the security of the Service and its users;
+- as part of a merger, acquisition or sale of assets, in which case
+  we will ask for your explicit consent before any Google user data
+  is transferred.
+
+4. Who Can Read Your Google User Data
+
+Our staff do not read your Google user data unless you give us
+permission for specific data (for example, in a support request),
+it is necessary for security purposes such as investigating abuse,
+or it is required by law. [We may use aggregated, anonymized data
+for internal operations.]
+
+5. How We Protect Information
+
+Data is encrypted in transit using TLS and at rest using [AES-256 /
+our hosting provider's encryption]. OAuth access and refresh tokens
+are stored [encrypted on our servers] and are never shown to other
+users. Access to production systems is limited to [roles] and
+protected by [two-factor authentication].
+
+6. Retention and Deletion
+
+We keep Google user data for as long as your Google Account is
+connected to [App name]. [Calendar events are cached for up to [N]
+days.] When you disconnect your Google Account or delete your
+account, we delete your Google user data and tokens within [N] days
+[, except encrypted backups, which are overwritten within [N]
+days]. You can:
+- remove [App name]'s access at any time at
+  https://myaccount.google.com/permissions;
+- delete your account in [Settings &gt; Account &gt; Delete account];
+- email [privacy@yourapp.com] to ask for access to, correction of or
+  deletion of your data.
+
+7. Your Rights
+
+Depending on where you live, you may have the right to access,
+correct, delete or export your personal information, and to object
+to or restrict certain processing. [If you are in the EEA or UK, our
+legal basis for processing Google user data is the performance of
+our contract with you.] We respond to requests within [30] days.
+[California residents: we do not sell or share personal information
+as the CCPA defines those terms.]
+
+8. Children
+
+[App name] is not directed to children under [13], and we do not
+knowingly collect personal information from them.
+
+9. Changes to This Policy
+
+We will post any changes on this page and update the date above.
+Before we access new types of Google user data, or use it in a way
+this policy does not describe, we will update this policy and ask
+for your consent.
+
+10. Limited Use
+
+[App name]'s use and transfer of information received from Google
+APIs will adhere to the Google API Services User Data Policy,
+including the Limited Use requirements.
+[If you request Google Workspace scopes, such as Gmail, Drive or
+Calendar, also include Google's wording:] The use of information
+received from Google Workspace scopes will adhere to the Google
+User Data Policy, including the Limited Use requirements.
+
+11. Contact Us
+
+[Company name]
+[Postal address]
+[privacy@yourapp.com]</pre>
+    </div>
+
+    <p>Keep the app name in this policy identical to the name on your consent screen, and keep the scope list in step with what you declare in the Cloud Console: Google's User Data Policy requires you to limit your use of Google user data to what the published policy discloses. The bracketed AI line becomes mandatory if you request Google Workspace scopes, because the Workspace developer policy bars using that data to train generalized models.</p>
+
+    <h2 id="how-to-generate">How to Generate a Privacy Policy for OAuth Verification</h2>
+
+    <p>If you would rather not rewrite a sample by hand, <a href="/">the free generator</a> builds the general policy from your answers, and you add the Google user data section on top. Google wants the policy on your own verified domain, so the path below ends with the downloaded HTML file, not the free hosted URL.</p>
+
+    <ol>
+      <li><strong>Fill in App Basics.</strong> Enter the same app name your consent screen shows, since a mismatch is what triggers the "not associated with your application/brand" finding. Under Platforms select <strong>Web App / PWA</strong>, plus Android or iOS if those clients also sign in with Google, and choose <strong>Login / account-based</strong> as the app profile.</li>
+      <li><strong>Describe accounts and data.</strong> Under Audience &amp; Accounts, pick <strong>Third-party login only</strong> if Google sign-in is the only way in. Under Data Collection, select the data types your scopes expose, such as Name, Email, Calendar or Files/docs, and add <strong>Auth provider</strong> and <strong>Cloud hosting</strong> as recipients.</li>
+      <li><strong>Answer SDKs, ads and AI accurately.</strong> Select <strong>Social Login</strong> or <strong>Firebase Auth</strong> if your sign-in runs through them. If the app shows personalized ads or remarketing, say so here, and make sure the Google section you add later states that Google user data is excluded. For AI features, choose the option that matches whether a provider may train on the data.</li>
+      <li><strong>Finish Security &amp; Retention and generate.</strong> Choose the retention option that matches what you do with tokens and cached Google data, tick the four confirmations, and click <strong>Generate Privacy Policy</strong>.</li>
+      <li><strong>Download HTML and add the Google section.</strong> On the results screen, click <strong>Download HTML</strong>. The form has no field for OAuth scopes, so paste in the Google user data and Limited Use wording from the <a href="#sample-policy">sample above</a> or the <a href="#limited-use">shorter block in the Limited Use section</a>, edited to list your scopes.</li>
+      <li><strong>Publish it on your verified domain.</strong> Upload the page to its own path, such as <code>https://yourapp.com/privacy</code>, on the domain verified in Google Search Console. Link it from your homepage and from inside the app, then open it in a private browser window to confirm it loads without signing in.</li>
+      <li><strong>Paste the URL into the consent screen configuration.</strong> In the Google Cloud Console, open <strong>Google Auth Platform</strong> &rsaquo; <strong>Branding</strong>. In the <strong>App domain</strong> section, paste the policy URL into <strong>Application privacy policy link</strong> and the homepage that links to it into <strong>Application home page</strong>. Confirm the domain appears under <strong>Authorized domains</strong>, then save. Older console layouts kept the same fields under APIs &amp; Services &rsaquo; OAuth consent screen.</li>
+      <li><strong>Submit for review.</strong> Declare every scope on the <strong>Data Access</strong> page, then track the review in the <strong>Verification Center</strong>. Sensitive and restricted scopes also need the scope justifications and demonstration video covered in <a href="#when-required">the scope table above</a>.</li>
+    </ol>
+
+    <p>The URL you paste must match the homepage link character for character, including <code>https://</code> and any trailing slash. If you later move the policy, update the Branding page in the same release so the two never disagree.</p>
 
     <RelatedGuides currentSlug="resources/google-oauth-consent-screen-privacy-policy" />
 
