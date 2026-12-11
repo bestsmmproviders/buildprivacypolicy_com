@@ -1,0 +1,555 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import RelatedGuides from '../../../components/RelatedGuides.astro';
+
+const title = "Firefox Add-on Privacy Policy: AMO Rules and Data Consent";
+const description = "Does a Firefox add-on need a privacy policy? What AMO review checks since 2025, the data_collection_permissions manifest key, consent rules and a sample policy.";
+const publishDate = "2026-12-11";
+const modifiedDate = "2026-12-11";
+---
+
+<Layout title={title} description={description}>
+
+<div class="sticky-header">
+  <div class="header-left">
+    <a href="/" class="logo-link">
+      <svg class="logo-icon" width="28" height="28" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="28" fill="#1E3A5F"/><path d="M64 24C64 24 40 34 32 38V62C32 82 46 98 64 104C82 98 96 82 96 62V38C88 34 64 24 64 24Z" fill="#2E5A8F" stroke="#5B9BD5" stroke-width="2.5"/><path d="M52 64L60 72L78 54" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="logo-text">BuildPrivacyPolicy</span>
+    </a>
+  </div>
+</div>
+
+<main>
+<article class="page-container">
+  <div class="page-card">
+    <p class="breadcrumb"><a href="/">Home</a> &rsaquo; Resources</p>
+    <h1>Firefox Add-on Privacy Policy: What AMO Review Checks and When You Need One</h1>
+    <p class="last-updated">Published December 11, 2026 &middot; Checked against Mozilla's Add-on Policies (last updated December 1, 2026), the Extension Workshop's built-in data consent guide and the Add-ons blog on that date</p>
+
+    <p>Since <strong>August 4, 2025</strong>, addons.mozilla.org (AMO) no longer requires Firefox add-ons to host a privacy policy on AMO, and Mozilla's Add-on Policies do not make a privacy policy document a condition of review. What review checks instead is how your add-on <strong>transmits data</strong>: it must send only what its function needs, describe that in the listing, get the right consent, and, for every new add-on since <strong>November 3, 2025</strong>, declare its data categories in the manifest's <code>data_collection_permissions</code> key. You still need a privacy policy when your add-on sends personal data to you or a third party, because privacy laws such as GDPR and CalOPPA expect one, and Mozilla encourages developers to link to a self-hosted policy.</p>
+
+    <p>Below: the review rules, the data developers miss, where the declarations and the policy link go, the consent rules, the policy breaches that get versions rejected, and a policy block you can adapt. Not legal advice.</p>
+
+    <nav class="toc">
+      <p class="toc-title">Contents</p>
+      <ol>
+        <li><a href="#amo-requirements">What AMO Review Requires, and When a Policy Becomes Mandatory</a></li>
+        <li><a href="#overlooked-data">What a Firefox Add-on Collects That Developers Overlook</a></li>
+        <li><a href="#where-it-goes">Where the Policy and Data Declarations Go</a></li>
+        <li><a href="#consent-rules">The Data Collection Consent Rules for Add-ons</a></li>
+        <li><a href="#rejection-reasons">Common Rejection Reasons</a></li>
+        <li><a href="#generate">How to Generate a Firefox Add-on Privacy Policy</a></li>
+        <li><a href="#sample-policy">Sample Privacy Policy Block</a></li>
+        <li><a href="#faq">Frequently Asked Questions</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="amo-requirements">What AMO Review Requires, and When a Policy Becomes Mandatory</h2>
+
+    <p>Mozilla's Add-on Policies apply to both listed and self-distributed add-ons, and reviewers use them as the guiding principles for human review. On privacy, they require four things:</p>
+
+    <ul>
+      <li><strong>No surprises.</strong> The listing must include "an easy-to-read description of what the add-on does, and what information it transmits."</li>
+      <li><strong>Data minimization.</strong> Add-ons "must limit data transmission to what is necessary for functionality" and use it only for the purpose it was sent for. Mozilla counts anything "collected, used, transferred, shared, or handled outside of the add-on or the local browser" as transmission.</li>
+      <li><strong>Consent and control.</strong> Users need a clear way to control transmission, through Firefox's built-in consent experience or one you build. Personal data is opt-in; technical and interaction data must offer an opt-out.</li>
+      <li><strong>Secure transport.</strong> Add-ons "must use encryption when transporting data remotely."</li>
+    </ul>
+
+    <p>Mozilla's June 2025 policy update said it is "no longer requiring extensions to host privacy policies on AMO" and instead encourages a self-hosted policy, which you can edit without uploading a new version. In practice a policy becomes necessary when:</p>
+
+    <ul>
+      <li>The add-on sends <strong>personal data</strong> (account details, browsing activity, page content, search terms) to your server or a third-party service. GDPR requires you to give users specified information when you collect it, and California's CalOPPA requires online services that collect personal information from California residents to post a policy.</li>
+      <li>You publish the same extension to the <strong>Chrome Web Store</strong>, which requires a privacy policy URL for extensions that handle user data. <a href="/resources/chrome-extension-privacy-policy/">The Chrome Web Store's privacy fields and certification</a> are covered in our Chrome guide.</li>
+      <li>Your add-on has accounts, payments or ads, or targets a market whose law requires a notice.</li>
+    </ul>
+
+    <p>An add-on that runs entirely in the browser and declares <code>"required": ["none"]</code> has nothing to disclose to Mozilla beyond that declaration, though a one-paragraph policy stating that nothing leaves the device still answers user questions.</p>
+
+    <h2 id="overlooked-data">What a Firefox Add-on Collects That Developers Overlook</h2>
+
+    <p>Mozilla's rules are about transmission, so data kept in <code>storage.local</code> on the user's device is not the issue. The problems start when something leaves the browser. These are the flows most often missing from a policy and a manifest:</p>
+
+    <ul>
+      <li><strong>Host permissions and content scripts.</strong> With <code>&lt;all_urls&gt;</code> or broad match patterns, a content script can read any page. If it sends page text, images, form contents or request data to your API, that is <code>websiteContent</code>. Sending the URLs or domains a user visits is <code>browsingActivity</code>, which Mozilla allows only "as part of the add-on's primary function."</li>
+      <li><strong>Tab and history APIs.</strong> Reading <code>tabs</code> URLs, history or bookmarks is harmless locally; syncing them to your backend makes them <code>browsingActivity</code> or <code>bookmarksInfo</code>.</li>
+      <li><strong>Stored settings that you back up.</strong> Preferences, saved snippets or lists moved from local storage to your own sync server become transmitted data, and may include personal content.</li>
+      <li><strong>Telemetry and error reporting.</strong> Usage analytics, feature metrics and crash reporters such as an error-tracking SDK send device, browser and usage details. Mozilla classes these as <code>technicalAndInteraction</code>, which can only ever be optional.</li>
+      <li><strong>Server logs.</strong> Every request to your API carries an IP address and a user agent. Say in the policy what your server logs keep and for how long.</li>
+      <li><strong>Accounts and sign-in.</strong> Email addresses, usernames and tokens are <code>personallyIdentifyingInfo</code> or <code>authenticationInfo</code>, and neither qualifies for implicit consent.</li>
+    </ul>
+
+    <h2 id="where-it-goes">Where the Policy and Data Declarations Go</h2>
+
+    <p>Firefox splits the job between the manifest and the listing.</p>
+
+    <ol>
+      <li><strong>The manifest declares the categories.</strong> There is no privacy-policy URL key in a Firefox manifest. Instead, <code>browser_specific_settings.gecko.data_collection_permissions</code> lists what the add-on transmits, using <code>required</code> and <code>optional</code> arrays. Firefox shows these in the install prompt and in about:addons. A local-only add-on declares <code>"required": ["none"]</code>.</li>
+      <li><strong>The AMO listing explains it.</strong> The description must say what the add-on transmits, and this is where a link to your self-hosted privacy policy belongs, alongside your homepage and support links.</li>
+      <li><strong>The add-on links to it.</strong> Put the policy link on your options page and, if you build a custom consent screen for older Firefox versions, on that screen too.</li>
+    </ol>
+
+    <p>A minimal declaration for an add-on that sends page text to a summarization API and offers optional crash reporting:</p>
+
+    <div class="disclosure-block">
+      <p class="disclosure-label">manifest.json excerpt</p>
+<pre>"browser_specific_settings": &#123;
+  "gecko": &#123;
+    "id": "@your-addon",
+    "strict_min_version": "140.0",
+    "data_collection_permissions": &#123;
+      "required": ["websiteContent"],
+      "optional": ["technicalAndInteraction"]
+    &#125;
+  &#125;,
+  "gecko_android": &#123;
+    "strict_min_version": "142.0"
+  &#125;
+&#125;</pre>
+    </div>
+
+    <p>The policy's wording should match these categories exactly. If the manifest says <code>websiteContent</code> and the policy says "we collect no personal information," one of them is wrong.</p>
+
+    <h2 id="consent-rules">The Data Collection Consent Rules for Add-ons</h2>
+
+    <p>Firefox's built-in consent works in Firefox for desktop 140 and later and Firefox for Android 142 and later. Every new extension submitted since November 3, 2025 must use it; add-ons created before that date can keep their existing consent flow for now but "will have to at a later date." The categories you can declare:</p>
+
+    <div class="table-scroll" role="region" aria-label="Firefox data collection permission categories" tabindex="0">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">Manifest value</th>
+            <th scope="col">Covers</th>
+            <th scope="col">Implicit consent possible?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><code>personallyIdentifyingInfo</code></th><td>Name, email, phone, address, ID numbers, recordings</td><td>No</td></tr>
+          <tr><th scope="row"><code>healthInfo</code></th><td>Medical history, symptoms, heart rate</td><td>No</td></tr>
+          <tr><th scope="row"><code>financialAndPaymentInfo</code></th><td>Card numbers, transactions, credit ratings</td><td>No</td></tr>
+          <tr><th scope="row"><code>authenticationInfo</code></th><td>Passwords, usernames, PINs, account registration data</td><td>No</td></tr>
+          <tr><th scope="row"><code>personalCommunications</code></th><td>Emails, chat messages, social posts</td><td>No</td></tr>
+          <tr><th scope="row"><code>locationInfo</code></th><td>Region, GPS coordinates</td><td>Yes</td></tr>
+          <tr><th scope="row"><code>browsingActivity</code></th><td>URLs, domains or categories of pages visited</td><td>Yes</td></tr>
+          <tr><th scope="row"><code>websiteContent</code></th><td>Page text, images, links, cookies, headers, request data</td><td>Yes</td></tr>
+          <tr><th scope="row"><code>websiteActivity</code></th><td>Scrolling, clicks, typing, downloads</td><td>Yes</td></tr>
+          <tr><th scope="row"><code>searchTerms</code></th><td>Terms typed into search engines or the browser</td><td>Yes</td></tr>
+          <tr><th scope="row"><code>bookmarksInfo</code></th><td>Bookmarked sites, names and folders</td><td>Yes</td></tr>
+          <tr><th scope="row"><code>technicalAndInteraction</code></th><td>Device and browser info, usage and settings data, crash reports</td><td>Optional only</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The rules around those values:</p>
+
+    <ul>
+      <li><strong>Required</strong> categories appear in the install prompt; a user who disagrees cancels the install.</li>
+      <li><strong>Optional</strong> categories are off by default. Request them after install with <code>permissions.request()</code> from a user action. An add-on that only collects optional data must still declare <code>"required": ["none"]</code>.</li>
+      <li><code>technicalAndInteraction</code> can never be required. Users toggle it in the install prompt, and declining it must not limit the add-on.</li>
+      <li><strong>Implicit consent</strong> applies only to add-ons on AMO whose data use is self-evident and triggered by a single user action, like sending selected text to a translation service. It cannot cover background transmission, persistent identifiers, analytics or ad IDs.</li>
+      <li><strong>Older Firefox versions</strong> need a custom consent screen that is unmissable, fits on one page, gives separate choices for personal and technical data, and avoids deceptive design. Mozilla recommends setting <code>strict_min_version</code> to 140 (desktop) and 142 (Android) instead.</li>
+    </ul>
+
+    <h2 id="rejection-reasons">Common Rejection Reasons</h2>
+
+    <p>Mozilla says add-ons that break its policies "may be rejected or disabled," and can block versions or whole add-ons. These are the data-related rules that trip add-ons up:</p>
+
+    <ul>
+      <li>A new submission with no <code>data_collection_permissions</code> declaration, or one that does not match what the code actually sends.</li>
+      <li>Transmitting "ancillary information," meaning data the listing's description does not say the add-on needs.</li>
+      <li>Sending browsing activity when that is not the add-on's primary function.</li>
+      <li>Search features that transmit search terms or intercept searches going to a third-party provider.</li>
+      <li>A custom consent prompt that can be missed (Mozilla names popup windows), spans several pages or hides the decline option.</li>
+      <li>Loading remote code, or shipping obfuscated code. Minified or bundled code needs the original source and build steps.</li>
+      <li>Requesting permissions the add-on does not need, sending data without encryption, or storing data from private browsing sessions.</li>
+    </ul>
+
+    <h2 id="generate">How to Generate a Firefox Add-on Privacy Policy</h2>
+
+    <p>Start from your manifest, not from a template. List every data category you declared, the server or service each one goes to, and how long you keep it. Then <a href="https://buildprivacypolicy.com/">fill in the free policy generator's eight sections</a>: choose <em>Other</em> as the platform, select the data types that match your declarations (for example <em>Web browsing</em>, <em>Diagnostics</em> or <em>Crash logs</em>), and name the third parties that receive data. It is free and needs no signup. You can link the hosted URL from your AMO listing, or download the policy as HTML or plain text and publish it on your own site. Then add the Firefox-specific section below. Publishing on Chrome too? Our <a href="/resources/platform-privacy-policy-requirements/">side-by-side table of platform privacy policy rules</a> shows what each store adds.</p>
+
+    <h2 id="sample-policy">Sample Privacy Policy Block</h2>
+
+    <p>Adapt this for your add-on's data section. Replace the bracketed items, keep only the categories your manifest declares, and delete lines that do not apply.</p>
+
+    <div class="disclosure-block">
+      <p class="disclosure-label">Firefox add-on data section (copy and edit)</p>
+<pre>What [Add-on name] sends and why
+
+[Add-on name] is a Firefox add-on that [summarizes the page you are
+viewing]. Most of its work happens in your browser. Settings are
+stored locally on your device and are not sent to us.
+
+Data that leaves your browser:
+- Website content: when you click [Summarize], the text of the
+  current page is sent over HTTPS to our server at [api.example.com]
+  to create the summary. [We delete it as soon as the summary is
+  returned / We keep it for N days.]
+- Technical and interaction data (optional): if you allow it during
+  installation or later in the add-on's settings, we receive crash
+  reports and anonymous usage counts through [error-reporting
+  service]. You can turn this off at any time in about:addons under
+  the add-on's Permissions and data section.
+
+We do not collect your browsing history, search terms or the pages
+you visit outside the action you take. We do not sell data or use it
+for advertising.
+
+Service providers. [Hosting provider] runs our server. [Error-
+reporting service] processes crash reports on our behalf.
+
+Your choices. You decide what optional data to share, and you can
+remove the add-on at any time. To request deletion of data we hold,
+email [privacy@example.com].
+
+Changes. We will update this page and the add-on's data declarations
+before any change to what the add-on sends.</pre>
+    </div>
+
+    <p>The finished policy also needs your contact details, legal basis and users' rights where GDPR applies, and the effective date.</p>
+
+    <RelatedGuides currentSlug="resources/firefox-addon-privacy-policy" />
+
+    <h2 id="faq">Frequently Asked Questions</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>Does a self-distributed Firefox add-on have to follow these rules?</h3>
+        <p>Yes. Mozilla's Add-on Policies apply to listed and self-distributed add-ons alike. Implicit consent is the exception: it is available only to add-ons hosted on addons.mozilla.org.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What should an add-on that collects no data declare?</h3>
+        <p>Set <code>"required": ["none"]</code> in <code>data_collection_permissions</code>. Firefox then tells users at install that the add-on does not collect data, and lists "no data collected" in about:addons.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Do add-ons published before November 2025 need the built-in consent key?</h3>
+        <p>Not yet. Mozilla says new versions of add-ons created before November 3, 2025 do not need it, but will have to adopt it later. Adding it now, with a matching policy, avoids a rushed update when the deadline is announced.</p>
+      </div>
+    </div>
+
+    <p class="disclaimer-note">This page summarizes Mozilla's policies as of the date above; it is not legal advice. Sources: <a href="https://extensionworkshop.com/documentation/publish/add-on-policies/" rel="nofollow">Add-on Policies</a>, <a href="https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/" rel="nofollow">Firefox built-in consent for data collection and transmission</a>, <a href="https://blog.mozilla.org/addons/2025/06/23/updated-add-on-policies-simplified-clarified/" rel="nofollow">Updated Add-on policies, simplified and clarified</a>.</p>
+
+  </div>
+</article>
+</main>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Firefox Add-on Privacy Policy: What AMO Review Checks and When You Need One",
+  "description": description,
+  "datePublished": publishDate,
+  "dateModified": modifiedDate,
+  "author": {
+    "@type": "Organization",
+    "name": "BuildPrivacyPolicy",
+    "url": "https://buildprivacypolicy.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BuildPrivacyPolicy",
+    "url": "https://buildprivacypolicy.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://buildprivacypolicy.com/resources/firefox-addon-privacy-policy/"
+  }
+})} />
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does a self-distributed Firefox add-on have to follow these rules?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Mozilla's Add-on Policies apply to listed and self-distributed add-ons alike. Implicit consent is the exception: it is available only to add-ons hosted on addons.mozilla.org."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should an add-on that collects no data declare?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Set \"required\": [\"none\"] in data_collection_permissions. Firefox then tells users at install that the add-on does not collect data, and lists \"no data collected\" in about:addons."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do add-ons published before November 2025 need the built-in consent key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. Mozilla says new versions of add-ons created before November 3, 2025 do not need it, but will have to adopt it later. Adding it now, with a matching policy, avoids a rushed update when the deadline is announced."
+      }
+    }
+  ]
+})} />
+
+</Layout>
+
+<style>
+  .sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: white;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+  }
+  .logo-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-link:hover {
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.3px;
+  }
+  .page-container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+  }
+  .page-card {
+    background: white;
+    border-radius: 12px;
+    padding: 40px 36px;
+    border: 1px solid #E5E7EB;
+  }
+  .breadcrumb {
+    font-size: 13px;
+    color: #9CA3AF;
+    margin-bottom: 16px;
+  }
+  .breadcrumb a {
+    color: #6B7280;
+    text-decoration: underline;
+  }
+  .page-card h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .last-updated {
+    font-size: 13px;
+    color: #9CA3AF;
+    margin-bottom: 24px;
+  }
+  .page-card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    margin-top: 36px;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+  .page-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #111827;
+    margin-top: 24px;
+    margin-bottom: 8px;
+  }
+  .page-card p {
+    font-size: 15px;
+    color: #374151;
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+  .page-card ul, .page-card ol {
+    font-size: 15px;
+    color: #374151;
+    line-height: 1.75;
+    margin-bottom: 16px;
+    padding-left: 24px;
+  }
+  .page-card li {
+    margin-bottom: 8px;
+  }
+  .page-card a {
+    color: #2563EB;
+    text-decoration: underline;
+  }
+  .page-card strong {
+    font-weight: 600;
+  }
+  .toc {
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 8px;
+  }
+  .toc-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .toc ol {
+    margin-bottom: 0;
+    padding-left: 20px;
+  }
+  .toc li {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 16px 0 20px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+  }
+  .table-scroll:focus {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+  }
+  .compare-table {
+    width: 100%;
+    min-width: 860px;
+    border-collapse: collapse;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .compare-table thead th {
+    background: #F3F4F6;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 1px solid #E5E7EB;
+    border-right: 1px solid #E5E7EB;
+    vertical-align: bottom;
+  }
+  .compare-table tbody th {
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+    color: #111827;
+    background: #F9FAFB;
+    border-top: 1px solid #E5E7EB;
+    border-right: 1px solid #E5E7EB;
+    vertical-align: top;
+    width: 150px;
+  }
+  .compare-table td {
+    padding: 10px 12px;
+    border-top: 1px solid #E5E7EB;
+    border-right: 1px solid #E5E7EB;
+    color: #374151;
+    vertical-align: top;
+  }
+  .compare-table th:last-child,
+  .compare-table td:last-child {
+    border-right: none;
+  }
+  .compare-table .src {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #6B7280;
+  }
+  .compare-table code {
+    background: #E5E7EB;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 12px;
+  }
+  .source-list {
+    font-size: 14px !important;
+  }
+  .source-list li {
+    margin-bottom: 4px !important;
+  }
+  .faq-list {
+    margin-top: 8px;
+  }
+  .faq-item {
+    border-top: 1px solid #E5E7EB;
+    padding-top: 20px;
+    margin-bottom: 8px;
+  }
+  .faq-item h3 {
+    margin-top: 0;
+  }
+  .faq-item p {
+    margin-bottom: 8px;
+  }
+  .disclosure-block {
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 16px 0 20px;
+  }
+  .disclosure-label {
+    font-size: 13px !important;
+    font-weight: 600;
+    color: #6B7280 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px !important;
+  }
+  .disclosure-block pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #1F2937;
+    margin: 0;
+  }
+  .page-card code {
+    background: #E5E7EB;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 13px;
+  }
+  .disclaimer-note {
+    font-size: 13px !important;
+    color: #6B7280 !important;
+    border-top: 1px solid #E5E7EB;
+    padding-top: 16px;
+    margin-top: 24px;
+  }
+  .compare-table {
+    min-width: 520px !important;
+  }
+  @media (max-width: 640px) {
+    .page-card {
+      padding: 28px 20px;
+    }
+    .page-card h1 {
+      font-size: 24px;
+    }
+  }
+</style>

@@ -48,6 +48,10 @@
       "title": "Google Workspace Add-on Privacy Policy",
       "href": "/resources/google-workspace-addon-privacy-policy/"
     },
+    "resources/firefox-addon-privacy-policy": {
+      "title": "Firefox Add-on Privacy Policy",
+      "href": "/resources/firefox-addon-privacy-policy/"
+    },
     "resources/ios-privacy-policy-generator": {
       "title": "iOS Privacy Policy Generator",
       "href": "/resources/ios-privacy-policy-generator/"
@@ -181,7 +185,8 @@
       { "slug": "resources/discord-bot-privacy-policy", "reason": "Another developer integration where a platform review team checks your privacy policy." },
       { "slug": "resources/slack-app-privacy-policy", "reason": "Slack's App Directory has similar privacy disclosure requirements to the Chrome Web Store." },
       { "slug": "resources/alexa-skill-privacy-policy", "reason": "Covers Amazon's certification review, which mirrors Chrome's store listing requirements." },
-      { "slug": "resources/google-workspace-addon-privacy-policy", "reason": "Building for Google Workspace too? Marketplace add-ons go through Google's OAuth scope review with their own privacy policy listing requirements." }
+      { "slug": "resources/google-workspace-addon-privacy-policy", "reason": "Building for Google Workspace too? Marketplace add-ons go through Google's OAuth scope review with their own privacy policy listing requirements." },
+      { "slug": "resources/firefox-addon-privacy-policy", "reason": "Publishing the same extension on addons.mozilla.org? Firefox swaps the policy field for manifest data declarations and built-in install-time consent." }
     ],
     "resources/discord-bot-privacy-policy": [
       { "slug": "resources/chrome-extension-privacy-policy", "reason": "Chrome extensions share the same publish-then-review model for privacy policies." },
@@ -257,7 +262,8 @@
     "resources/platform-privacy-policy-requirements": [
       { "slug": "resources/discord-bot-privacy-policy", "reason": "Full walkthrough of the Developer Portal fields, privileged intents and checks behind Discord's App Verification." },
       { "slug": "resources/chrome-extension-privacy-policy", "reason": "Covers the Chrome Web Store Privacy tab, permission justifications and the Data usage certification in depth." },
-      { "slug": "resources/slack-app-privacy-policy", "reason": "Full walkthrough of the Slack App Directory review, the OAuth scopes that map to disclosures, and a sample Slack app policy." }
+      { "slug": "resources/slack-app-privacy-policy", "reason": "Full walkthrough of the Slack App Directory review, the OAuth scopes that map to disclosures, and a sample Slack app policy." },
+      { "slug": "resources/firefox-addon-privacy-policy", "reason": "How Mozilla reviews Firefox add-ons: data_collection_permissions, opt-in and opt-out consent, and when a policy is still needed." }
     ],
     "resources/privacy-policy-for-clothing-website": [
       { "slug": "resources/etsy-privacy-policy-generator", "reason": "Selling handmade or vintage clothing on Etsy? Your shop's policy has to work alongside Etsy's own marketplace privacy terms." },
@@ -367,7 +373,13 @@
     "resources/google-workspace-addon-privacy-policy": [
       { "slug": "resources/google-oauth-consent-screen-privacy-policy", "reason": "Every public add-on also passes OAuth verification: the hosting rules, reviewer findings and Limited Use wording in full." },
       { "slug": "resources/chrome-extension-privacy-policy", "reason": "Shipping a Chrome extension alongside the add-on? The Chrome Web Store asks for its own privacy fields and Limited Use certification." },
-      { "slug": "resources/slack-app-privacy-policy", "reason": "Building the same integration for Slack? The App Directory maps OAuth scopes to disclosures in a similar way." }
+      { "slug": "resources/slack-app-privacy-policy", "reason": "Building the same integration for Slack? The App Directory maps OAuth scopes to disclosures in a similar way." },
+      { "slug": "resources/firefox-addon-privacy-policy", "reason": "Shipping a browser companion for Firefox? AMO checks declared data categories and consent rather than a hosted policy field." }
+    ],
+    "resources/firefox-addon-privacy-policy": [
+      { "slug": "resources/chrome-extension-privacy-policy", "reason": "Cross-publishing to Chrome? The Web Store requires a privacy policy URL, the Privacy practices tab and a Limited Use certification." },
+      { "slug": "resources/platform-privacy-policy-requirements", "reason": "Compare Mozilla's rules with Chrome, Apple, Google Play, Discord and Slack in one table." },
+      { "slug": "resources/gdpr-privacy-policy-template", "reason": "The full GDPR notice your add-on's data section slots into, with legal bases and user rights." }
     ],
     "resources/google-oauth-consent-screen-privacy-policy": [
       { "slug": "resources/google-ads-remarketing-privacy-policy", "reason": "Running Google Ads, AdSense or Analytics on the same site? Those products need their own advertising disclosures, kept apart from Google user data." },
