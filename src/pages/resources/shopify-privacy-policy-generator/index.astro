@@ -2,10 +2,10 @@
 import Layout from '../../../layouts/Layout.astro';
 import RelatedGuides from '../../../components/RelatedGuides.astro';
 
-const title = "Shopify Privacy Policy Generator — Free Tool";
-const description = "Generate a free Shopify privacy policy in minutes with no signup. Learn why Shopify's built-in template falls short and what your store's policy must include.";
+const title = "Shopify Privacy Policy Generator: Free + Hosted Policy URL";
+const description = "Shopify privacy policy generator: answer a few questions, then paste the policy into Settings > Policies or use a free hosted URL. No signup. GDPR and CCPA.";
 const publishDate = "2026-07-21";
-const modifiedDate = "2026-09-06";
+const modifiedDate = "2026-12-16";
 ---
 
 <Layout title={title} description={description}>
@@ -24,113 +24,203 @@ const modifiedDate = "2026-09-06";
   <div class="page-card">
     <p class="breadcrumb"><a href="/">Home</a> &rsaquo; Resources</p>
     <h1>Shopify Privacy Policy Generator</h1>
-    <p class="last-updated">Published July 21, 2026</p>
+    <p class="last-updated">Updated December 16, 2026</p>
 
-    <p>Shopify includes a basic privacy policy template in its admin dashboard, but it produces a generic document that does not reflect the specific apps, payment processors, or data practices your store actually uses. To get a privacy policy that matches your setup, you need a generator that asks about your store's real configuration. A <a href="https://buildprivacypolicy.com/">free privacy policy generator</a> walks you through targeted questions about your Shopify store's data collection, the third-party services you rely on (Shopify Payments, Google Analytics, Klaviyo, Meta Pixel, and others), and which privacy laws apply to your customers, then outputs a ready-to-publish policy you can paste into a Shopify page or host for free. No signup, no payment.</p>
+    <p>A Shopify privacy policy generator turns a short questionnaire about your store into a ready-to-publish policy. With the <a href="https://buildprivacypolicy.com/">free BuildPrivacyPolicy generator</a> you describe the customer data your store collects, who receives it (payment processors, analytics, ad networks, email tools) and where your customers live. You then get a policy you can paste into Shopify under Settings &gt; Policies, download as HTML or plain text, or link through a free hosted URL. There is no signup and no payment.</p>
 
-    <p>This guide covers the full picture for Shopify store owners: what Shopify's built-in generator actually provides and where it falls short, why every Shopify store needs a privacy policy, what your policy must include to satisfy the GDPR and CCPA, how to add it to your Shopify store step by step, and how to generate one in minutes rather than drafting from scratch.</p>
+    <p>Shopify also offers its own automated privacy policy. This guide explains what that covers, where it stops, which apps you have to disclose yourself, and how to publish the result so it appears at checkout.</p>
+
+    <div class="quick-steps">
+      <p class="quick-steps-title">Create a Shopify privacy policy in three steps</p>
+      <ol>
+        <li><strong>List your data flows.</strong> Open Settings &gt; Apps and sales channels and note every app and pixel that touches customer or order data.</li>
+        <li><strong>Generate the policy.</strong> Answer the generator's eight sections: select Web App / PWA as the platform and E-commerce / subscription as the profile.</li>
+        <li><strong>Publish it.</strong> Paste the text into Settings &gt; Policies &gt; Privacy policy, or link the free hosted URL wherever a policy link is required.</li>
+      </ol>
+    </div>
 
     <nav class="toc">
       <p class="toc-title">Contents</p>
       <ol>
-        <li><a href="#built-in">Does Shopify Have a Built-in Privacy Policy Generator</a></li>
-        <li><a href="#why-needed">Why Shopify Stores Need a Privacy Policy</a></li>
-        <li><a href="#what-to-include">What to Include in a Shopify Store Privacy Policy</a></li>
-        <li><a href="#how-to-add">How to Add a Privacy Policy to Your Shopify Store</a></li>
-        <li><a href="#generator">Using BuildPrivacyPolicy's Generator for Shopify</a></li>
-        <li><a href="#example-policy">Sample Shopify Store Privacy Policy You Can Copy</a></li>
+        <li><a href="#automated-vs-generated">Shopify's Automated Privacy Policy vs a Generated One</a></li>
+        <li><a href="#why-needed">Does a Shopify Store Need a Privacy Policy</a></li>
+        <li><a href="#apps">Apps That Receive Order Data: What to Disclose</a></li>
+        <li><a href="#what-to-include">What to Include in a Shopify Privacy Policy</a></li>
+        <li><a href="#how-to-add">How to Add a Privacy Policy to Shopify</a></li>
+        <li><a href="#generator">Using the Generator for a Shopify Store</a></li>
+        <li><a href="#example-policy">Sample Shopify Privacy Policy You Can Copy</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ol>
     </nav>
 
-    <h2 id="built-in">Does Shopify Have a Built-in Privacy Policy Generator</h2>
+    <h2 id="automated-vs-generated">Shopify's Automated Privacy Policy vs a Generated One</h2>
 
-    <p>Yes, but it is limited. Shopify provides a free privacy policy template inside your admin dashboard under Settings > Policies. You can click "Create from template" and Shopify fills in a pre-written document with your store name and contact email. The template was developed by Shopify's legal team and covers the basics: what data your store collects, how it uses personal information, and a general disclosure about cookies.</p>
+    <p>Since July 2024, Shopify has offered automated privacy settings, found in your admin under Settings &gt; Customer privacy. On new stores they are switched on by default. When automation is on, Shopify generates and maintains your privacy policy text from your store settings, adds a cookie banner for visitors in the UK and EEA (if you have active markets there), and can publish a data sales opt-out page.</p>
 
-    <p>The problem is that this template is the same for every Shopify store. It does not ask what third-party apps you have installed, which payment gateways you use beyond Shopify Payments, whether you run Facebook or Google advertising pixels, or whether you use email marketing tools like Klaviyo or Mailchimp. A store selling handmade candles with no third-party integrations gets the same privacy policy as a store running Google Analytics, Meta Pixel, Klaviyo email flows, and a reviews app that collects customer photos. Those two stores have very different data practices, and their privacy policies should reflect that.</p>
+    <p>That is a reasonable baseline, but Shopify's own help center sets the limits. The automated settings "aren't a substitute for legal advice," there are "some things we can't automate" that you need to review and add, and if you installed third-party cookies or pixels yourself or through apps, you "may need to use a third-party cookie banner or add custom logic." The policy is built from store conditions, such as whether a user-generated-content app is installed. It does not name the specific apps that receive your customers' data.</p>
 
-    <p>The template also does not adapt to the specific privacy laws your customers fall under. It includes general language about the GDPR and CCPA, but it does not tailor disclosures to the precise data types you collect or the specific legal bases you rely on. For store owners who need a privacy policy that accurately describes their setup and satisfies regulators, a dedicated generator that asks targeted questions about your Shopify store's actual configuration is the more reliable path.</p>
+    <div class="table-scroll" role="region" aria-label="Shopify automated privacy policy compared with a generated policy" tabindex="0">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">What you need</th>
+            <th scope="col">Shopify automated policy</th>
+            <th scope="col">Generated policy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Checkout, payment and account data</th>
+            <td>Covered from your store settings</td>
+            <td>Covered from the data categories you select</td>
+          </tr>
+          <tr>
+            <th scope="row">Marketing apps, pixels and review tools</th>
+            <td>Not named; you add the disclosures</td>
+            <td>Disclosed by recipient type (analytics, ad network, payment processor, messaging), ready for you to add app names</td>
+          </tr>
+          <tr>
+            <th scope="row">Legal bases and user rights</th>
+            <td>Shopify's template wording</td>
+            <td>GDPR, CCPA/CPRA, CalOPPA and COPPA clauses based on the regions and audience you pick</td>
+          </tr>
+          <tr>
+            <th scope="row">Editing</th>
+            <td>Automation must be turned off before you can edit the text</td>
+            <td>Plain text or HTML you can edit freely</td>
+          </tr>
+          <tr>
+            <th scope="row">Use outside your storefront</th>
+            <td>Lives at your-store.com/policies/privacy-policy</td>
+            <td>Free hosted URL, plus the same text pasted into Shopify</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
-    <h2 id="why-needed">Why Shopify Stores Need a Privacy Policy</h2>
+    <p>If your store runs only Shopify's built-in features, the automated policy may be enough. Once you add email marketing, advertising pixels, a reviews app or an outside fulfillment partner, you need a policy that describes those flows. You can write it with a generator, or edit Shopify's text by hand after turning automation off.</p>
 
-    <p>Even though Shopify offers that built-in template, four forces make a thorough, store-specific privacy policy effectively mandatory for every Shopify merchant.</p>
+    <h2 id="why-needed">Does a Shopify Store Need a Privacy Policy</h2>
 
-    <p><strong>Shopify's own Terms of Service require it.</strong> Shopify's merchant privacy policy states that every merchant must post a privacy policy on their storefront that accurately describes the personal information they collect and how it is used. Shopify processes customer data on your behalf as a data processor, but you, as the merchant, are the data controller. If your privacy policy is missing or inaccurate, you are violating the agreement you signed when you opened your Shopify account. Shopify reserves the right to suspend or terminate stores that breach its terms.</p>
-
-    <p><strong>Privacy laws apply based on where your customers are, not where your business is.</strong> If a customer in Germany places an order, the GDPR applies to that transaction. A shopper from Los Angeles triggers the CCPA. Canadian traffic brings PIPEDA into scope, and Brazilian visitors are covered by the LGPD. Each of these laws requires you to publish a clear, publicly accessible privacy policy explaining what data you collect and why. GDPR fines for transparency failures have reached tens of millions of euros, and CCPA enforcement actions have targeted businesses of all sizes.</p>
-
-    <p><strong>Third-party apps and services you connect to Shopify demand disclosure.</strong> Google Analytics requires you to disclose its use in a privacy policy and explain how visitor data is processed. The same applies to Meta Pixel, Klaviyo, Mailchimp, Stripe, PayPal, and most advertising, reviews, or email-marketing apps you install from the Shopify App Store. Every app that touches customer data adds a disclosure obligation your privacy policy must address.</p>
-
-    <p><strong>Customers check before they buy.</strong> A visible privacy policy link in the footer and at checkout signals that your store handles payment data and personal information responsibly. Stores that skip it risk looking untrustworthy, which directly affects conversion rates, especially for first-time buyers entering their credit card details.</p>
-
-    <p>Merchants on other platforms carry the same weight: a <a href="/resources/wix-privacy-policy-generator/">Wix-built website</a> and <a href="/resources/etsy-privacy-policy-generator/">an Etsy handmade shop</a> both need to disclose the same categories of buyer data, just through different settings panels. If you sell across several countries and aren't certain which rules apply to your store, <a href="/tools/privacy-law-checker/">a five-question tool matches your platform and customer locations to the relevant privacy regulations</a>.</p>
-
-    <h2 id="what-to-include">What to Include in a Shopify Store Privacy Policy</h2>
-
-    <p>A compliant privacy policy for a Shopify store needs to cover the following areas. For a deeper walkthrough of structuring each section, read our <a href="/resources/how-to-write-privacy-policy-for-app/">guide to writing a privacy policy</a>.</p>
-
-    <ul>
-      <li><strong>Types of data collected.</strong> Shopify stores collect more data than most merchants realize. Beyond the obvious name, email, and shipping address from checkout, Shopify automatically logs IP addresses, browser type, referring URLs, pages visited, and session duration. If you use Shopify Payments, you process credit card details and billing addresses. If you offer customer accounts, you store login credentials and order history. If you use Shop Pay, Shopify collects additional payment and identity data. List every category, including data collected automatically by the platform and its apps.</li>
-      <li><strong>Purpose of collection.</strong> Tie each data type to a specific reason: "We collect your shipping address to fulfill your order" or "We use Google Analytics to understand which products visitors view most often." Vague statements like "to improve your experience" do not satisfy the GDPR's transparency requirements.</li>
-      <li><strong>How Shopify processes data on your behalf.</strong> Shopify acts as a data processor for your store. It handles web hosting, payment processing (through Shopify Payments), abandoned cart recovery emails, fraud screening, and analytics. Your privacy policy must explain that Shopify receives and processes customer data in the course of providing these services. Include a reference to Shopify's own privacy policy so customers can review how Shopify handles data at the platform level.</li>
-      <li><strong>Third-party apps and services.</strong> Name every external service that receives customer data. A typical Shopify store might use Shopify Payments or Stripe (for payment processing), Google Analytics (for traffic analysis), Meta Pixel (for advertising), Klaviyo or Mailchimp (for email marketing), a reviews app like Judge.me or Loox (for collecting and displaying customer reviews), and a shipping integration like ShipStation or Shippo. Each of these processes customer data and must be disclosed.</li>
-      <li><strong>Cookies and tracking technologies.</strong> Shopify sets first-party cookies for session management, shopping cart persistence, and analytics. If you have added Google Analytics, Meta Pixel, or any advertising integration, those set third-party cookies as well. Your policy should list the cookie categories (essential, analytics, marketing) and explain how customers can manage their preferences through their browser settings or any cookie consent mechanism you have installed.</li>
-      <li><strong>Customer rights under applicable laws.</strong> Under the GDPR, customers can access, correct, delete, and port their data, restrict processing, and withdraw consent. Under the CCPA, California residents can request disclosure of collected data, request deletion, and opt out of the sale or sharing of their personal information. Your policy must list the rights that apply and explain how customers can exercise them, typically by emailing a designated privacy contact.</li>
-      <li><strong>Data retention.</strong> State how long you keep each type of data. Order records might be retained for seven years for tax and accounting compliance. Marketing email lists might be kept until the subscriber unsubscribes. Shopify retains certain transaction data on its platform for as long as your store is active. Be specific rather than saying "as long as necessary."</li>
-      <li><strong>Security measures.</strong> Shopify provides SSL/TLS encryption on all storefronts and is PCI DSS Level 1 compliant for payment processing. Mention these alongside any additional measures you take, such as two-factor authentication on your Shopify admin, restricted staff permissions, or access controls on third-party app integrations.</li>
-      <li><strong>Children's privacy.</strong> If your store does not target children under 13, state that explicitly. If your products could attract younger users (children's clothing, toys, educational materials), explain your COPPA compliance measures, including how you handle parental consent.</li>
-      <li><strong>Contact information and policy updates.</strong> Provide a dedicated email address for privacy inquiries. If the GDPR applies and your organization meets the threshold, name your Data Protection Officer. Explain how customers will learn about changes to the policy: an updated "last modified" date, an email notification, or a banner on the site.</li>
-    </ul>
-
-    <h2 id="how-to-add">How to Add a Privacy Policy to Your Shopify Store</h2>
-
-    <p>Once you have your privacy policy text ready, adding it to your Shopify store takes about five minutes. There are two approaches, and most stores should use both.</p>
-
-    <h3>Method 1: Add it through Shopify's Policies settings</h3>
-
-    <p>This is the fastest way and ensures your privacy policy appears automatically at checkout.</p>
-
-    <ol class="steps-list">
-      <li><strong>Open your Shopify admin.</strong> Log in at your-store.myshopify.com/admin and go to Settings (gear icon in the bottom left).</li>
-      <li><strong>Navigate to Policies.</strong> In the Settings menu, scroll down and click Policies. You will see fields for Privacy policy, Refund policy, Shipping policy, and Terms of service.</li>
-      <li><strong>Paste your privacy policy.</strong> Click into the Privacy policy field. If there is existing template text, select all and replace it. Paste your full privacy policy text. You can use the rich text editor to format headings, lists, and links, or click the HTML button to paste formatted HTML directly.</li>
-      <li><strong>Save.</strong> Click Save in the top right corner. Shopify automatically creates a page at your-store.com/policies/privacy-policy and adds a link to it in your checkout footer.</li>
-    </ol>
-
-    <h3>Method 2: Create a standalone page and link it in your footer menu</h3>
-
-    <p>A standalone page gives you more control over formatting and placement.</p>
-
-    <ol class="steps-list">
-      <li><strong>Create a new page.</strong> In your Shopify admin, go to Online Store > Pages and click Add page. Title it "Privacy Policy" and paste your policy text into the content editor.</li>
-      <li><strong>Add it to your footer navigation.</strong> Go to Online Store > Navigation and click on your Footer menu. Click Add menu item, name it "Privacy Policy," and link it to the page you just created. Click Save menu.</li>
-      <li><strong>Verify on your live store.</strong> Visit your store in a browser and scroll to the footer. Confirm the Privacy Policy link appears and opens the correct page. Check on mobile as well to make sure the page renders cleanly on smaller screens.</li>
-    </ol>
-
-    <p>For stores that collect personal data through forms outside of checkout (newsletter signups, contact forms, pop-ups), add a brief notice and a link to your privacy policy near the submit button on each form. This satisfies the GDPR's requirement for transparency at the point of data collection.</p>
-
-    <h2 id="generator">Using BuildPrivacyPolicy's Generator for Shopify</h2>
-
-    <p>Writing a privacy policy from scratch means cross-referencing GDPR articles, CCPA disclosure requirements, Shopify's merchant obligations, COPPA rules, and the data practices of every app in your Shopify store. That is a lot of legal surface area for a store owner focused on selling products.</p>
-
-    <p>A generator compresses that work into a guided form. You can <a href="https://buildprivacypolicy.com/">create a privacy policy for your Shopify store</a> by answering questions that cover:</p>
+    <p>In practice, yes. Every store collects names, emails and addresses at checkout, and three things point to the same answer:</p>
 
     <ul>
-      <li>Your store name and a contact email for privacy inquiries</li>
-      <li>Which platform your store runs on (select Web App / PWA for a Shopify store)</li>
-      <li>The specific data types your store collects: names, email addresses, shipping addresses, payment information, IP addresses, device identifiers, and more</li>
-      <li>Which third-party services and SDKs your store uses: Google Analytics, Meta Pixel, Klaviyo, Stripe, PayPal, Shopify Payments, reviews apps, and others</li>
-      <li>How long you retain data and what security measures are in place</li>
-      <li>Where your customers are located, which determines whether the GDPR, CCPA, PIPEDA, LGPD, or COPPA apply</li>
+      <li><strong>Shopify sends shoppers to you.</strong> Shopify's own privacy policy says that when it processes data "on behalf of Shopify merchants," shoppers need to "contact the merchant" and "review the specific merchant's terms and privacy policy." Shopify's terms also make you responsible for your store's legal disclosures and for complying with applicable law. Shopify's help center adds: "You're responsible for the accuracy of your published policies."</li>
+      <li><strong>Privacy laws follow your customers.</strong> An order from Germany brings the GDPR into play, and a California shopper brings the CCPA/CPRA. Both require a clear notice of what you collect, why, and who receives it. Canada's PIPEDA and Brazil's LGPD apply the same way. Not sure which ones reach you? <a href="/tools/privacy-law-checker/">Match your platform and customer locations to the laws that apply</a>.</li>
+      <li><strong>Your tools expect it.</strong> Analytics, advertising and email platforms generally require you to tell visitors about the data they collect through your store.</li>
     </ul>
 
-    <p>The generator outputs a privacy policy you can host for free on BuildPrivacyPolicy's servers, download as HTML to paste into a Shopify page or the Policies settings field, or copy as plain text. No signup, no account creation, no payment. The process takes a few minutes from start to published policy.</p>
+    <p>Merchants on other platforms face the same obligations through different settings: see the guides for <a href="/resources/wix-privacy-policy-generator/">a store built on Wix</a> and for <a href="/resources/etsy-privacy-policy-generator/">selling handmade goods on Etsy</a>.</p>
 
-    <p>The output covers each required disclosure section across the GDPR, CCPA, COPPA, PIPEDA, and other major regulations. Unlike Shopify's built-in template, the generated policy reflects the specific services, data types, and legal jurisdictions you selected. It is not a substitute for a lawyer's review if your store handles sensitive health data or children's information, but for the vast majority of Shopify merchants running standard e-commerce stores, it produces a document that is specific to your setup and far more accurate than the generic template Shopify provides.</p>
+    <h2 id="apps">Apps That Receive Order Data: What to Disclose</h2>
 
-    <h2 id="example-policy">Sample Shopify Store Privacy Policy You Can Copy</h2>
+    <p>The fastest way to find gaps is to list every app that touches customer data. When you installed each app, Shopify showed the store data it asked to access. Use that, together with the list in Settings &gt; Apps and sales channels, to fill in a table like this one:</p>
 
-    <p>Below is a complete privacy policy written for a fictional Shopify store called "[Your Store Name]." It covers the data flows that Shopify stores handle by default -- checkout information, Shopify Payments processing, abandoned cart recovery, first-party cookies, and common third-party integrations like Google Analytics and Klaviyo. Copy the entire block, replace the bracketed placeholders with your store's details, and remove any sections that do not apply to your setup.</p>
+    <div class="table-scroll" role="region" aria-label="Shopify app categories and what to disclose" tabindex="0">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">App type</th>
+            <th scope="col">Common examples</th>
+            <th scope="col">Data it typically receives</th>
+            <th scope="col">What your policy should say</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Payments</th>
+            <td>Shopify Payments, Shop Pay, PayPal</td>
+            <td>Name, billing address, card or wallet details, order total</td>
+            <td>Who processes payments, and that you don't store full card numbers</td>
+          </tr>
+          <tr>
+            <th scope="row">Email and SMS marketing</th>
+            <td>Shopify Email, Klaviyo, Mailchimp, Postscript</td>
+            <td>Email or phone, order history, opens and clicks</td>
+            <td>The opt-in and opt-out route, and that engagement is tracked</td>
+          </tr>
+          <tr>
+            <th scope="row">Advertising pixels</th>
+            <td>Meta Pixel, Google Ads, TikTok Pixel</td>
+            <td>Page views, add-to-cart and purchase events, device data</td>
+            <td>Retargeting and ad measurement, plus how to opt out</td>
+          </tr>
+          <tr>
+            <th scope="row">Analytics</th>
+            <td>Shopify Analytics, Google Analytics</td>
+            <td>Pages visited, referrer, IP-derived location, cookies</td>
+            <td>Cookie categories and how to manage them</td>
+          </tr>
+          <tr>
+            <th scope="row">Reviews and UGC</th>
+            <td>Judge.me, Loox</td>
+            <td>Name, email, review text, photos</td>
+            <td>That reviews may be public, and how to request removal</td>
+          </tr>
+          <tr>
+            <th scope="row">Shipping and fulfillment</th>
+            <td>ShipStation, carriers, dropshipping or print-on-demand suppliers</td>
+            <td>Recipient name, address, phone</td>
+            <td>That order details go to the partners who deliver them</td>
+          </tr>
+          <tr>
+            <th scope="row">Subscriptions and support</th>
+            <td>Recharge, Gorgias</td>
+            <td>Billing schedule, messages, order history</td>
+            <td>Recurring billing and support-ticket retention</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Dropshipping stores need extra care in the fulfillment row. Their supplier often sits in another country, which makes it an international transfer. See <a href="/resources/privacy-policy-for-dropshipping-website/">what a dropshipping store's policy has to cover</a>.</p>
+
+    <h2 id="what-to-include">What to Include in a Shopify Privacy Policy</h2>
+
+    <p>Whichever route you take, a complete Shopify privacy policy covers these points. For section-by-section drafting advice, read <a href="/resources/how-to-write-privacy-policy-for-app/">our guide to writing a privacy policy</a>.</p>
+
+    <ul>
+      <li><strong>Data you collect:</strong> checkout and account details, payment data, automatically logged data (IP address, browser, pages viewed) and cookies.</li>
+      <li><strong>Why you collect it:</strong> one purpose for each data type, such as order fulfillment, fraud prevention, marketing you opted into, or analytics.</li>
+      <li><strong>Who receives it:</strong> Shopify as your hosting and checkout provider, plus every app category from the table above.</li>
+      <li><strong>Cookies and tracking:</strong> essential, analytics and marketing cookies, and how visitors change their choice.</li>
+      <li><strong>Retention:</strong> specific periods, such as order records kept for tax purposes and marketing data kept until someone unsubscribes.</li>
+      <li><strong>Rights and requests:</strong> GDPR access, correction, deletion and portability; CCPA/CPRA rights to know, delete and opt out of sale or sharing; and the email or form customers should use.</li>
+      <li><strong>International transfers:</strong> where data is processed, if apps or suppliers are outside your customers' region.</li>
+      <li><strong>Children:</strong> a statement that the store isn't directed at children under 13, unless it is.</li>
+      <li><strong>Contact and updates:</strong> a privacy contact, and how you announce changes.</li>
+    </ul>
+
+    <h2 id="how-to-add">How to Add a Privacy Policy to Shopify</h2>
+
+    <ol class="steps-list">
+      <li><strong>Open the privacy policy.</strong> In your Shopify admin, go to Settings &gt; Policies and open Privacy policy. Automation settings are also listed under Settings &gt; Customer privacy.</li>
+      <li><strong>Turn off "Use automated policy" if it's on.</strong> You can't edit the text while automation is active. Shopify keeps past privacy policies for two years, but save a copy of the current text yourself before replacing it.</li>
+      <li><strong>Paste your policy and save.</strong> Use the editor's HTML view to keep headings and lists. Shopify publishes it at your-store.com/policies/privacy-policy and links it in your checkout footer automatically.</li>
+      <li><strong>Add it to your footer menu.</strong> Go to Online Store &gt; Navigation, open the footer menu, and add a "Privacy Policy" item that links to the policy.</li>
+      <li><strong>Link it where data is collected.</strong> Add a short notice with a link next to newsletter sign-ups, pop-ups and contact forms.</li>
+    </ol>
+
+    <p><strong>Where the hosted URL fits.</strong> Your storefront copy should live in Shopify so it appears at checkout. The free hosted URL is useful anywhere outside the store that asks for a privacy policy link, such as an ad lead form or a companion app listing. If you use both, update them together so they never contradict each other. For general placement advice, see <a href="/resources/how-to-add-privacy-policy-to-website/">how to add a privacy policy to any website</a>.</p>
+
+    <h2 id="generator">Using the Generator for a Shopify Store</h2>
+
+    <p>The <a href="https://buildprivacypolicy.com/">BuildPrivacyPolicy generator</a> asks eight short sections of questions. Here are the answers that usually fit a Shopify store:</p>
+
+    <ul>
+      <li><strong>Platform:</strong> Web App / PWA. <strong>Profile:</strong> E-commerce / subscription.</li>
+      <li><strong>Data categories:</strong> Name, Email, Phone, Address, Payment info, Purchases, Device IDs / IP, plus Web browsing if you run analytics or ad pixels.</li>
+      <li><strong>Recipients:</strong> Cloud hosting (Shopify), Payment processor, Analytics, Ad network and Messaging, as applicable.</li>
+      <li><strong>Third-party SDKs:</strong> Stripe/PayPal and Meta/Facebook SDK where relevant. Use Other for anything else.</li>
+      <li><strong>Marketing:</strong> Email marketing and/or SMS/WhatsApp. <strong>Consent controls:</strong> Cookie consent if you show a banner.</li>
+      <li><strong>Regions:</strong> every market you ship to, for example EU / UK / Switzerland, United States, California, Canada and Brazil.</li>
+    </ul>
+
+    <p>The output includes GDPR, CCPA/CPRA, CalOPPA and COPPA clauses that adapt to your answers. You can host it free at a permanent URL, or download it as HTML or plain text to paste into Shopify. Because the form works with recipient categories, add the names of your specific apps (Klaviyo, Judge.me and so on) to the third-party section before publishing. The generator is a structured starting point, not legal advice. Stores selling regulated products or targeting children should have the result reviewed by a lawyer.</p>
+
+    <h2 id="example-policy">Sample Shopify Privacy Policy You Can Copy</h2>
+
+    <p>This sample covers the default Shopify data flows plus common marketing and review apps. Replace the bracketed text and delete anything that doesn't apply to your store.</p>
 
     <div class="copy-block">
       <div class="copy-block-header">
@@ -140,68 +230,55 @@ const modifiedDate = "2026-09-06";
 <p><strong>Privacy Policy for [Your Store Name]</strong></p>
 <p><em>Last updated: [Date]</em></p>
 
-<p><strong>1. Introduction</strong></p>
-<p>[Your Store Name] ("we," "us," or "our") operates an online store on the Shopify platform at [your-store.com]. This privacy policy explains what personal data we collect when you browse or make a purchase, why we collect it, who receives it, how long we keep it, and what rights you have over it.</p>
+<p><strong>1. Who we are</strong></p>
+<p>[Your Store Name] ("we," "us") runs an online store at [your-store.com] on the Shopify platform. This policy explains what personal data we collect, why, who receives it, how long we keep it, and your rights.</p>
 
-<p><strong>2. Data We Collect</strong></p>
-<p><em>Checkout and order data.</em> When you place an order, Shopify's checkout collects your full name, email address, shipping address, billing address, and phone number. If you create a customer account, we also store your login credentials and order history in the Shopify admin.</p>
-<p><em>Payment information.</em> We use Shopify Payments (powered by Stripe) to process credit and debit card transactions. Card numbers, expiration dates, and CVV codes are transmitted directly to Stripe's PCI DSS Level 1-certified servers. We do not store full card details on our systems. If you pay via Shop Pay, Shopify processes your saved payment and shipping details through your Shop account. If you use PayPal, your payment is processed under PayPal's privacy policy; we receive your name, email, and shipping address from PayPal to fulfill the order.</p>
-<p><em>Automatically collected data.</em> Shopify's servers automatically log your IP address, browser type and version, operating system, referring URL, pages visited, time spent on each page, and session identifiers on every visit. This data is recorded whether or not you make a purchase.</p>
-<p><em>Cookies.</em> Our store sets several first-party cookies required for core functionality. The <code>_shopify_s</code> and <code>_shopify_y</code> cookies track your session and a unique visitor identifier for Shopify Analytics. Cart token cookies (<code>cart</code>, <code>cart_sig</code>, <code>cart_ts</code>) persist your shopping cart contents across pages. A <code>secure_customer_sig</code> cookie maintains your login session if you have an account. These are essential cookies and cannot be declined without breaking store functionality.</p>
-<p><em>Email marketing data.</em> If you subscribe to our newsletter or opt in to marketing at checkout, we store your email address [and first name] in [Klaviyo / Mailchimp / Shopify Email]. [Klaviyo / Mailchimp] tracks email opens, link clicks, and purchase activity tied to your email address to segment audiences and measure campaign performance.</p>
-<p><em>Analytics and advertising data.</em> [If applicable:] We use Google Analytics to measure traffic patterns, popular products, and conversion rates. Google Analytics sets the <code>_ga</code> and <code>_ga_[container]</code> cookies to distinguish unique visitors. [If applicable:] We use Meta Pixel to measure advertising effectiveness and build retargeting audiences on Facebook and Instagram. Meta Pixel records page views, product views, add-to-cart events, and purchases, and transmits this data to Meta Platforms, Inc.</p>
-<p><em>Reviews and user-generated content.</em> [If applicable:] We use [Judge.me / Loox / Stamped.io] to collect product reviews. When you submit a review, we collect your name, email address, review text, star rating, and any photos you upload.</p>
-
-<p><strong>3. How We Use Your Data</strong></p>
+<p><strong>2. Data we collect</strong></p>
 <ul>
-<li>Fulfill and ship your orders, send order confirmation and shipping notification emails</li>
-<li>Process payments securely through Shopify Payments (Stripe) [or PayPal]</li>
-<li>Send abandoned cart recovery emails through Shopify's built-in recovery feature to remind you of items left in your cart (you can unsubscribe from these at any time)</li>
-<li>Detect and prevent fraudulent transactions using Shopify's built-in fraud analysis</li>
-<li>Send marketing emails and product recommendations if you opted in at checkout or through a signup form</li>
-<li>Analyze store traffic and purchasing patterns to improve product offerings and site layout</li>
-<li>Serve targeted advertisements on Meta platforms based on your browsing and purchase activity (if Meta Pixel is installed)</li>
+<li><em>Order data:</em> name, email, phone, shipping and billing address, and the items you buy.</li>
+<li><em>Payment data:</em> processed by [Shopify Payments / PayPal]. We do not store full card numbers.</li>
+<li><em>Account data:</em> login details and order history, if you create an account.</li>
+<li><em>Device and usage data:</em> IP address, browser, pages viewed and referring site, collected automatically through cookies and similar technologies.</li>
+<li><em>Marketing data:</em> your email or phone number if you subscribe, and whether you open or click our messages.</li>
+<li><em>Reviews:</em> name, review text and photos you submit [via Judge.me / Loox].</li>
 </ul>
-<p>We do not sell your personal data to third parties or share it with data brokers.</p>
 
-<p><strong>4. Third Parties That Receive Your Data</strong></p>
+<p><strong>3. How we use it</strong></p>
+<p>To process and deliver orders, take payment, prevent fraud, provide customer support, send marketing you have agreed to, measure and improve our store, and, where you consent, show you relevant ads.</p>
+
+<p><strong>4. Who receives it</strong></p>
 <ul>
-<li><strong>Shopify Inc.</strong> Hosts our store, processes checkout data, runs abandoned cart recovery, performs fraud screening, and provides analytics. Shopify acts as a data processor on our behalf under its <a href="https://www.shopify.com/legal/privacy" rel="nofollow">Data Processing Addendum</a>.</li>
-<li><strong>Stripe (via Shopify Payments).</strong> Processes credit and debit card payments. Card data is transmitted directly to Stripe and handled under Stripe's PCI DSS Level 1 certification.</li>
-<li><strong>[PayPal, if applicable].</strong> Processes payments when selected at checkout. PayPal receives your name, email, shipping address, and transaction amount.</li>
-<li><strong>[Klaviyo / Mailchimp / Shopify Email].</strong> Stores subscriber email addresses and sends marketing campaigns. Tracks email engagement (opens, clicks) to segment audiences.</li>
-<li><strong>[Google Analytics, if applicable].</strong> Receives anonymized browsing data (pages viewed, session duration, traffic source) for site analytics.</li>
-<li><strong>[Meta Platforms, Inc., if applicable].</strong> Receives browsing and purchase event data through Meta Pixel for advertising measurement and retargeting.</li>
-<li><strong>[Judge.me / Loox / Stamped.io, if applicable].</strong> Stores review content, customer names, and email addresses for the reviews feature.</li>
-<li><strong>Shipping carriers.</strong> [USPS / UPS / FedEx / DHL / your carrier] receives recipient names and shipping addresses to deliver orders.</li>
+<li><strong>Shopify Inc.</strong> hosts our store and checkout and processes data on our behalf.</li>
+<li><strong>Payment providers:</strong> [Shopify Payments, PayPal].</li>
+<li><strong>Marketing tools:</strong> [Shopify Email / Klaviyo / Mailchimp / Postscript].</li>
+<li><strong>Analytics and advertising:</strong> [Google Analytics, Meta Platforms, Google Ads], where you have allowed these cookies.</li>
+<li><strong>Reviews:</strong> [Judge.me / Loox].</li>
+<li><strong>Fulfillment:</strong> [carriers, warehouse or suppliers] receive the details needed to deliver your order.</li>
 </ul>
-<p>We do not share your personal data with any parties beyond those listed above.</p>
+<p>We do not sell your personal data. [If you use advertising pixels: Sharing data with advertising partners may count as "sharing" under California law; you can opt out at [link].]</p>
 
-<p><strong>5. Data Retention</strong></p>
-<p>Order records (name, address, items purchased, transaction amount) are retained for [7] years to comply with tax and accounting regulations. Customer account data is retained for as long as your account remains active and deleted within [30] days of account deletion. Email marketing subscriber data is retained until you unsubscribe, at which point your email is removed from active lists within [7] days. Shopify Analytics data is retained on the platform for as long as the store is active. Abandoned cart data is retained for [30] days and then automatically purged by Shopify.</p>
+<p><strong>5. Cookies</strong></p>
+<p>We use essential cookies to run the cart and checkout, and, with your consent where required, analytics and marketing cookies. You can change your choices through our cookie banner or your browser settings.</p>
 
-<p><strong>6. Children's Privacy</strong></p>
-<p>Our store is not directed at children under the age of 13. We do not knowingly collect personal information from children under 13. If we learn that we have inadvertently collected such information, we will delete it promptly. If you believe a child under 13 has provided us with personal data, contact us at the email below.</p>
+<p><strong>6. How long we keep data</strong></p>
+<p>Order records: [7] years for tax and accounting. Account data: until you delete your account, then [30] days. Marketing data: until you unsubscribe.</p>
 
-<p><strong>7. Your Rights Under GDPR</strong></p>
-<p>If you are located in the European Economic Area or the United Kingdom, you have the right to: access the personal data we hold about you; request correction of inaccurate data; request deletion of your data; object to or restrict processing; request data portability; and withdraw consent at any time. To exercise any of these rights, contact us at [your-email@example.com]. We will respond within 30 days.</p>
+<p><strong>7. International transfers</strong></p>
+<p>Some providers process data outside your country. Where required, we rely on appropriate safeguards such as Standard Contractual Clauses.</p>
 
-<p><strong>8. Your Rights Under CCPA</strong></p>
-<p>If you are a California resident, you have the right to: know what personal information we collect and how it is used; request deletion of your personal information; and opt out of the sale or sharing of your personal information. We do not sell personal information. To submit a request, contact us at [your-email@example.com].</p>
+<p><strong>8. Your rights</strong></p>
+<p>Depending on where you live, you may access, correct, delete or port your data, object to or restrict processing, withdraw consent, and opt out of the sale or sharing of personal information. Email [privacy@your-store.com] and we will respond within the time the law requires.</p>
 
-<p><strong>9. Security</strong></p>
-<p>Our store is hosted on Shopify's infrastructure, which provides SSL/TLS encryption on all pages and is PCI DSS Level 1 compliant for payment processing. We use two-factor authentication on our Shopify admin account and restrict staff permissions to the minimum required for each role. While no method of electronic transmission is completely secure, we implement industry-standard safeguards to protect your personal data.</p>
+<p><strong>9. Children</strong></p>
+<p>Our store is not directed at children under 13, and we do not knowingly collect their data.</p>
 
-<p><strong>10. Changes to This Policy</strong></p>
-<p>We may update this privacy policy from time to time. When we make changes, we will update the "Last updated" date at the top of this page. If the changes are significant, we will notify you by email or through a notice on our store.</p>
-
-<p><strong>11. Contact Us</strong></p>
-<p>If you have questions about this privacy policy or your data, contact us at:<br />[your-email@example.com]<br />[Your Store Name]<br />[Your Address (optional)]</p>
+<p><strong>10. Changes and contact</strong></p>
+<p>We will update the date above when this policy changes. Questions: [privacy@your-store.com], [Your Store Name], [Address].</p>
       </div>
       <button class="copy-btn" id="copy-policy-btn" type="button">Copy to clipboard</button>
     </div>
 
-    <p>This sample covers the most common Shopify store data flows. If your store handles additional data types -- such as subscription billing through ReCharge, loyalty points through Smile.io, or SMS marketing through Postscript -- add dedicated disclosure sections for those services. Need to generate a policy tailored to your exact setup instead of editing a template? You can <a href="https://buildprivacypolicy.com/">build one for free with the generator</a>.</p>
+    <p>Want this tailored to your store instead of edited by hand? <a href="https://buildprivacypolicy.com/">Generate a store-specific policy for free</a> and paste it into Shopify.</p>
 
     <RelatedGuides currentSlug="resources/shopify-privacy-policy-generator" />
 
@@ -209,33 +286,38 @@ const modifiedDate = "2026-09-06";
 
     <div class="faq-list">
       <div class="faq-item">
-        <h3>Does Shopify have a privacy policy generator?</h3>
-        <p>Yes, Shopify provides a basic privacy policy template under Settings > Policies in the admin dashboard. However, this template is generic and does not adapt to your specific third-party apps, payment processors, or data collection practices. It produces the same document for every store regardless of configuration. For a policy tailored to your actual setup, use a dedicated generator that asks about your specific services and data flows.</p>
+        <h3>Does Shopify have its own privacy policy?</h3>
+        <p>Yes. Shopify's privacy policy covers how Shopify itself handles data. For data it processes on behalf of merchants, it tells shoppers to contact the merchant and read that merchant's privacy policy. Your store still needs its own policy describing your data practices.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Is Shopify's built-in privacy policy template GDPR and CCPA compliant?</h3>
-        <p>Shopify's template includes general references to the GDPR and CCPA, but compliance depends on whether the policy accurately describes your store's specific data practices. If you use third-party apps, advertising pixels, or email marketing tools that the template does not mention, the policy is incomplete. A compliant privacy policy must name every service that processes customer data and explain the specific data types collected, which the generic template cannot do without your input.</p>
+        <h3>Is Shopify's automated privacy policy enough?</h3>
+        <p>It can be for a store using only Shopify's built-in features. Shopify says its automated settings aren't legal advice and that some things can't be automated. If you use marketing apps, ad pixels, a reviews app or outside fulfillment partners, add those disclosures, or replace the text with a generated policy.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Do I need a privacy policy for my Shopify store?</h3>
-        <p>Yes. Shopify's own Terms of Service require every merchant to post a privacy policy that describes how customer data is collected and used. Beyond that, the GDPR, CCPA, and other privacy laws mandate a published privacy policy for any online store that collects personal information. Since every Shopify store collects at least names, email addresses, and payment details through checkout, a privacy policy is effectively required for all merchants.</p>
+        <h3>Can ChatGPT create a privacy policy for my Shopify store?</h3>
+        <p>An AI chatbot can draft one, but it only knows what you tell it and can invent obligations or miss apps your store actually uses. A structured generator asks for each data category, recipient and region, so gaps are harder to miss. Either way, check the result against your real app list.</p>
       </div>
 
       <div class="faq-item">
-        <h3>How do I add a privacy policy to my Shopify store?</h3>
-        <p>Go to Settings > Policies in your Shopify admin and paste your privacy policy text into the Privacy policy field. Shopify will automatically create a policy page and link it in your checkout footer. For additional visibility, create a standalone page under Online Store > Pages and add it to your footer navigation menu under Online Store > Navigation.</p>
+        <h3>What is the best privacy policy generator for Shopify?</h3>
+        <p>Look for one that asks about your actual data flows (payments, marketing, analytics, ads), covers the laws for the regions you sell to, lets you edit the output, and doesn't lock the policy behind a subscription. BuildPrivacyPolicy is free with no signup; paid tools add features such as consent banners or automatic legal updates.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Is a privacy policy generator free?</h3>
-        <p>Some generators are free, others charge a monthly subscription. BuildPrivacyPolicy is completely free: no signup, no payment, no word limits. You can generate a policy, host it at no cost, and download it as HTML or plain text to paste into your Shopify store.</p>
+        <h3>Where should the privacy policy appear on a Shopify store?</h3>
+        <p>Save it in Settings &gt; Policies so Shopify links it in the checkout footer, add it to your footer menu, and link it next to any form that collects email addresses or phone numbers.</p>
       </div>
 
       <div class="faq-item">
         <h3>What privacy laws apply to Shopify stores?</h3>
-        <p>The applicable laws depend on where your customers are located, not where your business is registered. EU and UK customers trigger the GDPR. California customers trigger the CCPA/CPRA. Canadian customers bring PIPEDA into scope, and Brazilian customers are covered by the LGPD. If your store ships internationally or is accessible worldwide, multiple privacy laws likely apply simultaneously.</p>
+        <p>That depends on where your customers are, not where your business is registered. EU and UK customers bring in the GDPR, and California customers the CCPA/CPRA. Canadian and Brazilian customers bring in PIPEDA and the LGPD. A store that ships worldwide usually falls under several at once.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Is this Shopify privacy policy generator free?</h3>
+        <p>Yes. You can generate, download and host a policy without paying or creating an account.</p>
       </div>
     </div>
 
@@ -246,7 +328,7 @@ const modifiedDate = "2026-09-06";
 <script type="application/ld+json" set:html={JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Shopify Privacy Policy Generator",
+  "headline": "Shopify Privacy Policy Generator: Free + Hosted Policy URL",
   "description": description,
   "datePublished": publishDate,
   "dateModified": modifiedDate,
@@ -272,42 +354,42 @@ const modifiedDate = "2026-09-06";
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Does Shopify have a privacy policy generator?",
+      "name": "Does Shopify have its own privacy policy?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, Shopify provides a basic privacy policy template under Settings > Policies in the admin dashboard. However, this template is generic and does not adapt to your specific third-party apps, payment processors, or data collection practices. For a policy tailored to your actual setup, use a dedicated generator that asks about your specific services and data flows."
+        "text": "Yes. Shopify's privacy policy covers how Shopify itself handles data. For data it processes on behalf of merchants, it tells shoppers to contact the merchant and read that merchant's privacy policy. Your store still needs its own policy describing your data practices."
       }
     },
     {
       "@type": "Question",
-      "name": "Is Shopify's built-in privacy policy template GDPR and CCPA compliant?",
+      "name": "Is Shopify's automated privacy policy enough?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Shopify's template includes general references to the GDPR and CCPA, but compliance depends on whether the policy accurately describes your store's specific data practices. If you use third-party apps, advertising pixels, or email marketing tools that the template does not mention, the policy is incomplete."
+        "text": "It can be for a store using only Shopify's built-in features. Shopify says its automated settings aren't legal advice and that some things can't be automated. If you use marketing apps, ad pixels, a reviews app or outside fulfillment partners, add those disclosures, or replace the text with a generated policy."
       }
     },
     {
       "@type": "Question",
-      "name": "Do I need a privacy policy for my Shopify store?",
+      "name": "Can ChatGPT create a privacy policy for my Shopify store?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Shopify's own Terms of Service require every merchant to post a privacy policy that describes how customer data is collected and used. Beyond that, the GDPR, CCPA, and other privacy laws mandate a published privacy policy for any online store that collects personal information."
+        "text": "An AI chatbot can draft one, but it only knows what you tell it and can invent obligations or miss apps your store actually uses. A structured generator asks for each data category, recipient and region, so gaps are harder to miss. Either way, check the result against your real app list."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I add a privacy policy to my Shopify store?",
+      "name": "What is the best privacy policy generator for Shopify?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Go to Settings > Policies in your Shopify admin and paste your privacy policy text into the Privacy policy field. Shopify will automatically create a policy page and link it in your checkout footer. For additional visibility, create a standalone page under Online Store > Pages and add it to your footer navigation menu."
+        "text": "Look for one that asks about your actual data flows (payments, marketing, analytics, ads), covers the laws for the regions you sell to, lets you edit the output, and doesn't lock the policy behind a subscription. BuildPrivacyPolicy is free with no signup; paid tools add features such as consent banners or automatic legal updates."
       }
     },
     {
       "@type": "Question",
-      "name": "Is a privacy policy generator free?",
+      "name": "Where should the privacy policy appear on a Shopify store?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Some generators are free, others charge a monthly subscription. BuildPrivacyPolicy is completely free with no signup, no payment, and no word limits. You can generate a policy, host it at no cost, and download it as HTML or plain text to paste into your Shopify store."
+        "text": "Save it in Settings > Policies so Shopify links it in the checkout footer, add it to your footer menu, and link it next to any form that collects email addresses or phone numbers."
       }
     },
     {
@@ -315,7 +397,15 @@ const modifiedDate = "2026-09-06";
       "name": "What privacy laws apply to Shopify stores?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The applicable laws depend on where your customers are located, not where your business is registered. EU and UK customers trigger the GDPR. California customers trigger the CCPA/CPRA. Canadian customers bring PIPEDA into scope, and Brazilian customers are covered by the LGPD."
+        "text": "That depends on where your customers are, not where your business is registered. EU and UK customers bring in the GDPR, and California customers the CCPA/CPRA. Canadian and Brazilian customers bring in PIPEDA and the LGPD. A store that ships worldwide usually falls under several at once."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this Shopify privacy policy generator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can generate, download and host a policy without paying or creating an account."
       }
     }
   ]
@@ -552,5 +642,75 @@ const modifiedDate = "2026-09-06";
   }
   .copy-btn:hover {
     background: #2E5A8F;
+  }
+  .quick-steps {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 18px 0 20px;
+  }
+  .quick-steps-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1E3A5F !important;
+    margin-bottom: 8px !important;
+  }
+  .quick-steps ol {
+    margin-bottom: 0;
+    padding-left: 20px;
+  }
+  .quick-steps li {
+    margin-bottom: 6px;
+  }
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 16px 0 20px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+  }
+  .table-scroll:focus {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+  }
+  .compare-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .compare-table thead th {
+    background: #F3F4F6;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 1px solid #E5E7EB;
+    border-right: 1px solid #E5E7EB;
+    vertical-align: bottom;
+  }
+  .compare-table tbody th {
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+    color: #111827;
+    background: #F9FAFB;
+    border-top: 1px solid #E5E7EB;
+    border-right: 1px solid #E5E7EB;
+    vertical-align: top;
+    width: 150px;
+  }
+  .compare-table td {
+    padding: 10px 12px;
+    border-top: 1px solid #E5E7EB;
+    border-right: 1px solid #E5E7EB;
+    color: #374151;
+    vertical-align: top;
+  }
+  .compare-table th:last-child,
+  .compare-table td:last-child {
+    border-right: none;
   }
 </style>
