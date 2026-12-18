@@ -1,0 +1,522 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import RelatedGuides from '../../../components/RelatedGuides.astro';
+
+const title = "Twitch Extension Privacy Policy: URL, Review & Template";
+const description = "Twitch requires a privacy policy URL before an Extension can enter review. See what your Extension collects, where the URL goes, and copy a free template.";
+const publishDate = "2026-12-18";
+const modifiedDate = "2026-12-18";
+---
+
+<Layout title={title} description={description}>
+
+<div class="sticky-header">
+  <div class="header-left">
+    <a href="/" class="logo-link">
+      <svg class="logo-icon" width="28" height="28" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="28" fill="#1E3A5F"/><path d="M64 24C64 24 40 34 32 38V62C32 82 46 98 64 104C82 98 96 82 96 62V38C88 34 64 24 64 24Z" fill="#2E5A8F" stroke="#5B9BD5" stroke-width="2.5"/><path d="M52 64L60 72L78 54" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="logo-text">BuildPrivacyPolicy</span>
+    </a>
+  </div>
+</div>
+
+<main>
+<article class="page-container">
+  <div class="page-card">
+    <p class="breadcrumb"><a href="/">Home</a> &rsaquo; Resources</p>
+    <h1>Twitch Extension Privacy Policy: What the Review Requires and How to Write One</h1>
+    <p class="last-updated">Published December 18, 2026 &middot; Updated December 18, 2026</p>
+
+    <p>A Twitch Extension cannot be submitted for review without a privacy policy URL. Twitch's <a href="https://dev.twitch.tv/docs/extensions/life-cycle/" rel="nofollow">Extension life cycle documentation</a> lists <strong>Privacy Policy URL</strong> and <strong>EULA or Terms of Service URL</strong> as required Version Details fields for moving a version from Hosted Test to Review. Twitch's own Privacy Notice does not cover your Extension: you are the one receiving viewer data, so the policy has to be yours and has to describe what your Extension actually does.</p>
+
+    <p>This guide covers when the review checks the policy, what data an Extension really receives (including the identifiers developers tend to miss), exactly where the URL goes in the Developer Console, the review problems that send a version back, and a sample policy you can copy. If you would rather not edit a template, you can <a href="https://buildprivacypolicy.com/">build a policy from your Extension's real data practices</a> and get a free hosted URL in a few minutes.</p>
+
+    <nav class="toc">
+      <p class="toc-title">Contents</p>
+      <ol>
+        <li><a href="#when-required">When the Extension Review Requires a Policy URL</a></li>
+        <li><a href="#what-extensions-collect">What a Twitch Extension Actually Collects</a></li>
+        <li><a href="#where-url-goes">Where the URL Goes in the Extension Version Config</a></li>
+        <li><a href="#rejection-reasons">Common Review Rejection Reasons</a></li>
+        <li><a href="#sample-policy">Sample Twitch Extension Privacy Policy</a></li>
+        <li><a href="#hosting">Where to Host the URL for Free</a></li>
+        <li><a href="#faq">Frequently Asked Questions</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="when-required">When the Extension Review Requires a Policy URL</h2>
+
+    <p>Every Extension moves through Local Test, Hosted Test, Review, and Released. The policy URL is not needed to start local or hosted testing, but it is one of the fields Twitch requires before the <strong>Submit for Review</strong> step is available. The full list of required Version Details for that move is author name and email, Extension name, summary, description, general category, logo, discovery and screenshot images, and both the EULA/Terms URL and the Privacy Policy URL.</p>
+
+    <p>Filling the field is only half of it. In a 2024 <a href="https://discuss.dev.twitch.com/t/policy-updates-regarding-mobile-enabled-extensions-on-ios/59518" rel="nofollow">policy update on the Twitch Developer Forums</a>, Twitch said reviewers check that an Extension, mobile-enabled or not, has "a reasonable Privacy Policy or Notice" if it:</p>
+
+    <ul>
+      <li><strong>intends to collect user data</strong>, including through analytics tools such as Google Analytics, or</li>
+      <li><strong>uses Identity Linking</strong> ("ID Share"), meaning it asks viewers to share their Twitch user ID.</li>
+    </ul>
+
+    <p>The same update added guideline 3.5: mobile Extensions must comply with section 4.7 of Apple's App Review Guidelines, which is one reason the review looks harder at privacy than it did in the early years of the program. Reviews take roughly 8 to 14 days, so a policy problem caught there costs you about two weeks per round trip.</p>
+
+    <p>This is the same review-gate pattern you see on other developer platforms: a <a href="/resources/discord-bot-privacy-policy/">Discord bot needs a policy URL before verification</a>, and the <a href="/resources/platform-privacy-policy-requirements/">privacy policy requirements across developer platforms</a> all follow the same idea: no policy URL, no distribution.</p>
+
+    <h2 id="what-extensions-collect">What a Twitch Extension Actually Collects</h2>
+
+    <p>Developers often write "this Extension collects no personal data" because their front end never shows a login form. But the Extension Helper hands your code identifiers on every load, and anything your front end sends to your backend counts too.</p>
+
+    <h3>Viewer identifiers</h3>
+
+    <ul>
+      <li><strong>Opaque user ID.</strong> Every session gets an <code>opaque_user_id</code> in the Extension JWT. IDs starting with <code>U</code> belong to a logged-in viewer and stay stable "across sessions and channels". IDs starting with <code>A</code> are transient anonymous sessions that Twitch says should never be tied to persistent data. A stable <code>U</code> ID is a persistent identifier, which makes it personal data under GDPR even though it is not the viewer's real Twitch ID.</li>
+      <li><strong>Twitch user ID (with Identity Linking).</strong> If you enable Request Identity Link and the viewer agrees through <code>requestIdShare()</code>, the JWT also carries their real numeric <code>user_id</code>, and <code>viewer.id</code> stops being null. Viewers can revoke this at any time. The JWT then sets <code>is_unlinked</code> and the viewer gets a new opaque ID, so your policy should explain what happens to data you stored under the old one.</li>
+      <li><strong>Role and subscription status.</strong> The JWT's <code>role</code> marks the viewer as broadcaster, moderator, viewer, or external. With subscription support enabled and identity shared, <code>viewer.subscriptionStatus</code> exposes the viewer's sub tier for the channel.</li>
+    </ul>
+
+    <h3>Channel and broadcaster data</h3>
+
+    <ul>
+      <li><strong>Channel ID.</strong> Every token includes the numeric <code>channel_id</code> the Extension is running on. A broadcaster's own opaque ID is their Twitch user ID with a <code>U</code> prefix, so broadcaster data is always identifiable.</li>
+      <li><strong>Configuration Service.</strong> Broadcaster settings saved in the <code>broadcaster</code> configuration segment (up to 5 KB) are stored by Twitch, but you choose what goes in them. If you store anything personal there, such as a social handle or an email for alerts, disclose it.</li>
+      <li><strong>Context.</strong> <code>onContext</code> reports the game being played, the viewer's language, theme, and playback state. On its own this is low-risk, but once it is logged next to a stable opaque ID it becomes behavioral data.</li>
+    </ul>
+
+    <h3>EBS traffic</h3>
+
+    <p>Twitch serves your hosted front-end files from its own CDN, and Twitch does not hand Extensions a viewer's IP address directly. Your Extension Backend Service (EBS) is different. Every <code>fetch</code> from the front end to your EBS reaches your server with the viewer's IP address, user agent, and the JWT in the header. If your server or hosting provider keeps access logs, you are storing IPs tied to opaque IDs. This is the gap most Extension policies miss, and it is the main reason "we collect nothing" is rarely true for an Extension that has a backend.</p>
+
+    <h3>Bits, Helix, and OAuth scopes</h3>
+
+    <ul>
+      <li><strong>Bits transactions.</strong> <code>onTransactionComplete</code> gives you the purchaser's <code>userId</code>, <code>displayName</code>, the product SKU, a transaction ID, and a signed receipt. If you store these for leaderboards or fulfilment, disclose it and set a retention period.</li>
+      <li><strong>Twitch API (Helix) calls.</strong> <code>onAuthorized</code> also provides a <code>helixToken</code> for calling the Twitch API from the front end. Your EBS can call Helix with its own credentials. If a broadcaster authorizes your backend through Twitch OAuth, list the scopes you request and what each one lets you read. A reviewer, and a careful broadcaster, will compare the scope list with your policy.</li>
+      <li><strong>Third-party scripts.</strong> Twitch's content security policy allows only a narrow set of external sources, Google Analytics among them. If you use it, name it in the policy, because analytics is one of the explicit triggers in Twitch's privacy check.</li>
+    </ul>
+
+    <h2 id="where-url-goes">Where the URL Goes in the Extension Version Config</h2>
+
+    <p>The policy URL belongs to a <strong>version</strong>, not to the Extension as a whole, so check it every time you create a new version.</p>
+
+    <ol>
+      <li>Open the <strong>Twitch Developer Console</strong> and go to <strong>Extensions</strong>.</li>
+      <li>Select your Extension and choose the <strong>latest version</strong>.</li>
+      <li>Open the <strong>Version Details</strong> tab.</li>
+      <li>Paste your policy into the <strong>Privacy Policy URL</strong> field and your terms into <strong>EULA or Terms of Service URL</strong>.</li>
+      <li>Save. Then, on the Status tab, add the review channel, walkthrough guide, and change log, and submit.</li>
+    </ol>
+
+    <p>Twitch's API returns the URL publicly: the Get Extensions endpoint exposes <code>privacy_policy_url</code> and <code>eula_tos_url</code>. Broadcasters and their tools can see exactly what you linked, which is another reason a placeholder page or a broken link is a bad idea. If your Extension needs separate terms and privacy documents, use two URLs, or one page with clearly labelled sections and anchors.</p>
+
+    <h2 id="rejection-reasons">Common Review Rejection Reasons</h2>
+
+    <p>Twitch handles review failures in two ways. <strong>Pending Action</strong> means you get an email listing the required changes, fix them in a test state, and resubmit without creating a new version. <strong>Rejected</strong> is terminal: Twitch "will not accept" the Extension and permanently revokes its Client ID. Most privacy problems end up as Pending Action, but each one costs another review cycle. Here is what to check before you submit:</p>
+
+    <ul>
+      <li><strong>A placeholder or generic policy.</strong> Early on, Twitch accepted almost any page. Since the 2024 update, reviewers look for a "reasonable" policy if you collect data or use Identity Linking. A policy that never names the Extension, or describes a website instead of an Extension, does not meet that bar.</li>
+      <li><strong>Identity Linking with no disclosure.</strong> If Request Identity Link is set to Yes on the Capabilities tab, your policy has to say why you need the viewer's Twitch ID and what you do with it.</li>
+      <li><strong>Undisclosed analytics.</strong> Google Analytics, or any tracking through your EBS, has to appear in the policy.</li>
+      <li><strong>Undeclared fetch domains.</strong> Guideline 2.12 requires every URL the Extension fetches to be declared with each version submission. The domains in your URL Fetching allowlist should match the third parties named in your policy.</li>
+      <li><strong>A description that does not match the Extension.</strong> Guideline 4.2 requires accurate and complete descriptions. If your listing says "no data collected" but the Extension calls an EBS, the listing and the policy contradict each other.</li>
+      <li><strong>User-generated content with no Twitch ID.</strong> Guideline 7.1 bans letting viewers submit content unless they have granted the Extension access to their Twitch ID. That makes Identity Linking, and so the matching disclosure, mandatory for polls with free-text answers, chat-style features, and submissions.</li>
+      <li><strong>A dead or login-gated URL.</strong> The link must load over HTTPS for anyone. Notion pages, Google Docs, and private GitHub repos fail this check without warning when their sharing settings change.</li>
+    </ul>
+
+    <h2 id="sample-policy">Sample Twitch Extension Privacy Policy</h2>
+
+    <p>A starting template for an Extension called "[Your Extension Name]". Fill in the bracketed fields and delete any section that does not apply. Overlays with no backend can drop most of section 2. Extensions with Identity Linking, Bits, or an EBS should keep it all.</p>
+
+    <div class="copy-block">
+      <div class="copy-block-header">
+        <span class="copy-block-label">Sample Privacy Policy — ready to copy</span>
+      </div>
+      <div class="copy-block-body" id="sample-policy-text">
+<p><strong>Privacy Policy for [Your Extension Name] (Twitch Extension)</strong></p>
+<p><em>Last updated: [Date]</em></p>
+
+<p><strong>1. Who we are</strong></p>
+<p>[Your Name / Organization] ("we", "us") develops the [Your Extension Name] Extension for Twitch ("the Extension"). This policy covers data the Extension and its backend service receive. Twitch's own Privacy Notice covers data that Twitch itself collects.</p>
+
+<p><strong>2. Data we receive</strong></p>
+<p><em>Opaque user ID</em>: an identifier Twitch provides for each viewer session. We use it to [save your votes / remember your settings / show your progress]. Anonymous (logged-out) session IDs are not stored. <em>Channel ID and your role</em> (broadcaster, moderator, or viewer): used to show the right content and permissions. <em>Twitch user ID</em> [only if you choose to share your identity]: used to [show your name on the leaderboard / attribute your submissions]. You can revoke sharing at any time in your Twitch settings. <em>Broadcaster configuration</em>: settings the broadcaster saves to set up the Extension. <em>Bits transactions</em> [if applicable]: your user ID, display name, the item used, and a transaction ID, used to deliver the feature you used Bits on. <em>Technical data</em>: when the Extension contacts our server, our hosting provider receives your IP address and browser information. [Server logs are kept for (number) days.]</p>
+
+<p><strong>3. How we use data</strong></p>
+<p>Only to run the Extension's features, prevent abuse, and fix errors. We do not sell personal data, use it for advertising, or combine it with data from outside Twitch.</p>
+
+<p><strong>4. Third parties</strong></p>
+<p><strong>[Hosting provider]</strong> runs our backend service. <strong>[Analytics provider, if used]</strong> measures how the Extension is used. <strong>Twitch</strong> hosts the Extension front end and processes Bits. No other party receives Extension data.</p>
+
+<p><strong>5. Retention</strong></p>
+<p>[Votes / scores / settings] are kept while the Extension is installed on the channel and deleted within [number] days after the broadcaster removes it. If you stop sharing your identity, data linked to your Twitch user ID is deleted within [number] days. Server logs are deleted after [number] days.</p>
+
+<p><strong>6. Your rights</strong></p>
+<p>You can ask for a copy of your data, a correction, or deletion by contacting [your-email@example.com]. We respond within 30 days. Residents of the EU and UK have GDPR rights, including the right to complain to a data protection authority. California residents have CCPA rights to know and to delete.</p>
+
+<p><strong>7. Children</strong></p>
+<p>The Extension is intended for Twitch users who meet Twitch's minimum age requirement. We do not knowingly collect data from children under 13.</p>
+
+<p><strong>8. Changes and contact</strong></p>
+<p>We update the date above when this policy changes. Questions: [your-email@example.com].</p>
+      </div>
+      <button class="copy-btn" id="copy-policy-btn" type="button">Copy to clipboard</button>
+    </div>
+
+    <p>Templates work for simple Extensions. If yours combines an EBS, analytics, and third-party APIs, the free <a href="https://buildprivacypolicy.com/">privacy policy generator</a> asks what data leaves the viewer's device, who receives it, and how long you keep it, then writes a policy structured around GDPR, CCPA, and CalOPPA from those answers.</p>
+
+    <h2 id="hosting">Where to Host the URL for Free</h2>
+
+    <p>Twitch does not say where the policy has to live. It only needs a stable HTTPS page that anyone can open without logging in. Three options work:</p>
+
+    <ul>
+      <li><strong>A free hosted policy.</strong> The generator above gives you a free hosted URL you can paste straight into the Version Details tab. You can also download the policy as HTML or plain text if you would rather host it yourself.</li>
+      <li><strong>Your own site</strong>, at a path like <code>yourstudio.com/twitch-extension/privacy</code>. This makes sense if you already run a site for your game or studio, and it lets you keep a separate policy for each Extension.</li>
+      <li><strong>GitHub Pages</strong> from a public repository. This is common for open-source Extensions, as long as the page loads without a GitHub login.</li>
+    </ul>
+
+    <p>Do not use your Extension's own hosted assets for the policy. Those files belong to a version, and they change or disappear when you upload a new version. Keep the policy at an address that survives version bumps.</p>
+
+    <RelatedGuides currentSlug="resources/twitch-extension-privacy-policy" />
+    <h2 id="faq">Frequently Asked Questions</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>How do I set the privacy policy for my Twitch Extension?</h3>
+        <p>In the Twitch Developer Console, open your Extension, choose the latest version, and go to the Version Details tab. Paste your policy link into the Privacy Policy URL field, and your terms into the EULA or Terms of Service URL field. Both fields are required before the version can move from Hosted Test to Review.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How do I get a privacy policy URL for a Twitch Extension?</h3>
+        <p>Publish the policy on any stable HTTPS page that loads without a login: your own website, a public GitHub Pages site, or a free hosted policy from a generator. Avoid Google Docs, Notion, and the Extension's own versioned assets, which can change or disappear.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does Twitch's Privacy Notice cover my Extension?</h3>
+        <p>No. Twitch's Privacy Notice covers the data Twitch itself collects. Extensions are third-party software, so the developer is responsible for describing what the Extension and its backend receive, store, and share.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can a Twitch Extension see a viewer's IP address?</h3>
+        <p>Twitch does not give Extensions a viewer's IP address directly, and it serves hosted front-end files from its own CDN. But when the Extension's front end calls the developer's backend service (EBS), that server receives the viewer's IP address with the request. If those requests are logged, the privacy policy should say so.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does an Extension with no backend still need a privacy policy?</h3>
+        <p>Yes, to submit it. The Privacy Policy URL is a required field for review whatever the Extension does. A front-end-only Extension can use a short policy that says it stores no personal data and names any analytics it loads.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Do I need a Terms of Service URL as well?</h3>
+        <p>Yes. Twitch lists the EULA or Terms of Service URL as a separate required field next to the Privacy Policy URL. You can use two pages or one page with clearly labelled sections, as long as both links resolve.</p>
+      </div>
+
+    </div>
+
+  </div>
+</article>
+</main>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Twitch Extension Privacy Policy: What the Review Requires and How to Write One",
+  "description": description,
+  "datePublished": publishDate,
+  "dateModified": modifiedDate,
+  "author": {
+    "@type": "Organization",
+    "name": "BuildPrivacyPolicy",
+    "url": "https://buildprivacypolicy.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BuildPrivacyPolicy",
+    "url": "https://buildprivacypolicy.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://buildprivacypolicy.com/resources/twitch-extension-privacy-policy/"
+  }
+})} />
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I set the privacy policy for my Twitch Extension?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the Twitch Developer Console, open your Extension, choose the latest version, and go to the Version Details tab. Paste your policy link into the Privacy Policy URL field, and your terms into the EULA or Terms of Service URL field. Both fields are required before the version can move from Hosted Test to Review."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get a privacy policy URL for a Twitch Extension?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Publish the policy on any stable HTTPS page that loads without a login: your own website, a public GitHub Pages site, or a free hosted policy from a generator. Avoid Google Docs, Notion, and the Extension's own versioned assets, which can change or disappear."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Twitch's Privacy Notice cover my Extension?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Twitch's Privacy Notice covers the data Twitch itself collects. Extensions are third-party software, so the developer is responsible for describing what the Extension and its backend receive, store, and share."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a Twitch Extension see a viewer's IP address?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Twitch does not give Extensions a viewer's IP address directly, and it serves hosted front-end files from its own CDN. But when the Extension's front end calls the developer's backend service (EBS), that server receives the viewer's IP address with the request. If those requests are logged, the privacy policy should say so."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does an Extension with no backend still need a privacy policy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, to submit it. The Privacy Policy URL is a required field for review whatever the Extension does. A front-end-only Extension can use a short policy that says it stores no personal data and names any analytics it loads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a Terms of Service URL as well?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Twitch lists the EULA or Terms of Service URL as a separate required field next to the Privacy Policy URL. You can use two pages or one page with clearly labelled sections, as long as both links resolve."
+      }
+    }
+  ]
+})} />
+
+</Layout>
+
+<style>
+  .sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: white;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+  }
+  .logo-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-link:hover {
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.3px;
+  }
+  .page-container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+  }
+  .page-card {
+    background: white;
+    border-radius: 12px;
+    padding: 40px 36px;
+    border: 1px solid #E5E7EB;
+  }
+  .breadcrumb {
+    font-size: 13px;
+    color: #9CA3AF;
+    margin-bottom: 16px;
+  }
+  .breadcrumb a {
+    color: #6B7280;
+    text-decoration: underline;
+  }
+  .page-card h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .last-updated {
+    font-size: 13px;
+    color: #9CA3AF;
+    margin-bottom: 24px;
+  }
+  .page-card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    margin-top: 36px;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+  .page-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #111827;
+    margin-top: 24px;
+    margin-bottom: 8px;
+  }
+  .page-card p {
+    font-size: 15px;
+    color: #374151;
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+  .page-card ul, .page-card ol {
+    font-size: 15px;
+    color: #374151;
+    line-height: 1.75;
+    margin-bottom: 16px;
+    padding-left: 24px;
+  }
+  .page-card li {
+    margin-bottom: 8px;
+  }
+  .page-card a {
+    color: #2563EB;
+    text-decoration: underline;
+  }
+  .page-card strong {
+    font-weight: 600;
+  }
+  .page-card em {
+    font-style: italic;
+  }
+  .toc {
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 8px;
+  }
+  .toc-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .toc ol {
+    margin-bottom: 0;
+    padding-left: 20px;
+  }
+  .toc li {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .toc a {
+    color: #2563EB;
+  }
+  .faq-list {
+    margin-top: 8px;
+  }
+  .faq-item {
+    border-top: 1px solid #E5E7EB;
+    padding-top: 20px;
+    margin-bottom: 8px;
+  }
+  .faq-item h3 {
+    margin-top: 0;
+  }
+  .faq-item p {
+    margin-bottom: 8px;
+  }
+  .copy-block {
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    margin: 20px 0;
+    overflow: hidden;
+  }
+  .copy-block-header {
+    background: #F3F4F6;
+    padding: 10px 16px;
+    border-bottom: 1px solid #D1D5DB;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .copy-block-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4B5563;
+  }
+  .copy-block-body {
+    padding: 24px 28px;
+    background: #FAFAFA;
+    max-height: 480px;
+    overflow-y: auto;
+  }
+  .copy-block-body p {
+    font-size: 14px;
+    color: #374151;
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+  .copy-block-body ul {
+    font-size: 14px;
+    color: #374151;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    padding-left: 22px;
+  }
+  .copy-block-body li {
+    margin-bottom: 4px;
+  }
+  .copy-block-body code {
+    background: #E5E7EB;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 13px;
+  }
+  .copy-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #1E3A5F;
+    color: white;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .copy-btn:hover {
+    background: #2E5A8F;
+  }
+</style>
+
+<script>
+  document.getElementById('copy-policy-btn')?.addEventListener('click', function() {
+    const el = document.getElementById('sample-policy-text');
+    if (!el) return;
+    const text = el.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copy-policy-btn');
+      if (btn) {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy to clipboard'; }, 2000);
+      }
+    });
+  });
+</script>
