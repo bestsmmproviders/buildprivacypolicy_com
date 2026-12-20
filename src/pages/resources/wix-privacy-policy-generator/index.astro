@@ -2,10 +2,10 @@
 import Layout from '../../../layouts/Layout.astro';
 import RelatedGuides from '../../../components/RelatedGuides.astro';
 
-const title = "Wix Privacy Policy Generator - Free Generator for Wix Sites";
-const description = "Generate a free privacy policy for your Wix website. Learn what to include, why Wix sites need one, and how to add a privacy policy to your Wix site in minutes.";
+const title = "Wix Privacy Policy Generator: Free + Hosted Policy URL";
+const description = "Wix has no built-in privacy policy generator. Answer a few questions, then paste the policy into a Wix page or link a free hosted URL from your footer. No signup.";
 const publishDate = "2026-07-18";
-const modifiedDate = "2026-09-06";
+const modifiedDate = "2026-12-19";
 ---
 
 <Layout title={title} description={description}>
@@ -24,139 +24,198 @@ const modifiedDate = "2026-09-06";
   <div class="page-card">
     <p class="breadcrumb"><a href="/">Home</a> &rsaquo; Resources</p>
     <h1>Wix Privacy Policy Generator</h1>
-    <p class="last-updated">Published July 18, 2026 · Updated August 7, 2026</p>
+    <p class="last-updated">Published July 18, 2026 &middot; Updated December 19, 2026</p>
 
-    <p>Wix does not ship a built-in privacy policy generator. The platform gives you a cookie consent banner and some GDPR toggles in the dashboard, but those are not substitutes for a full privacy policy document. To get one, you need a third-party tool. A <a href="https://buildprivacypolicy.com/">free privacy policy generator for your Wix site</a> asks targeted questions about your site's data practices, the third-party services you use (Google Analytics, Mailchimp, Stripe, Facebook Pixel, and so on), and which privacy laws apply to your visitors, then outputs a ready-to-publish policy you can paste into a Wix page. No signup, no payment.</p>
+    <p>Wix does not generate privacy policies. Its own Help Center says so plainly: "Currently, Wix does not have an automatic privacy policy generator." A Wix privacy policy generator fills that gap. You answer questions about what your site collects and which tools receive the data, and you get a policy you can paste into a blank Wix page or link to as a free hosted URL from your site footer. <a href="https://buildprivacypolicy.com/">BuildPrivacyPolicy's free generator</a> works this way, with no signup and no payment.</p>
 
-    <p>This guide covers the full picture for Wix site owners: why you need a privacy policy even if Wix does not force one on you, what the document must include to satisfy the GDPR and CCPA, how to add it to your Wix site step by step, and how to generate one in minutes rather than drafting from scratch.</p>
+    <p>This guide covers what Wix gives you (and what it doesn't), the data a typical Wix site actually collects through Wix Forms, Ascend, Wix Stores, Bookings and App Market apps, what the policy needs to say, how to fill in the generator for a Wix site, and exactly where the policy goes in the Wix Editor, the Studio Editor, checkout, forms and the cookie banner. A sample policy you can copy is at the end.</p>
 
     <nav class="toc">
       <p class="toc-title">Contents</p>
       <ol>
-        <li><a href="#built-in">Does Wix Have a Built-in Privacy Policy Generator</a></li>
-        <li><a href="#comparison">Wix Built-in Privacy Options vs a Custom Generator</a></li>
-        <li><a href="#why-needed">Why Wix Sites Need a Privacy Policy</a></li>
+        <li><a href="#built-in">Does Wix Have a Privacy Policy Generator?</a></li>
+        <li><a href="#why-needed">Does Your Wix Site Need a Privacy Policy?</a></li>
+        <li><a href="#wix-data">What Data Your Wix Site Collects</a></li>
         <li><a href="#what-to-include">What to Include in a Wix Privacy Policy</a></li>
-        <li><a href="#how-to-add">How to Add a Privacy Policy to Your Wix Site</a></li>
-        <li><a href="#generator">Using BuildPrivacyPolicy's Generator for Wix</a></li>
-        <li><a href="#example-policy">Sample Wix Website Privacy Policy You Can Copy</a></li>
+        <li><a href="#generator">How to Generate a Wix Privacy Policy</a></li>
+        <li><a href="#how-to-add">How to Add the Privacy Policy to Your Wix Site</a></li>
+        <li><a href="#example-policy">Sample Wix Privacy Policy You Can Copy</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ol>
     </nav>
 
-    <h2 id="built-in">Does Wix Have a Built-in Privacy Policy Generator</h2>
+    <h2 id="built-in">Does Wix Have a Privacy Policy Generator?</h2>
 
-    <p>No. Wix gives you a drag-and-drop site builder, hosting, and templates, but it does not generate a privacy policy tailored to your specific data practices. Wix's own support articles say the same thing: create your own policy or install a third-party app from the Wix App Market.</p>
+    <p>No. Wix's Help Center lists an automatic privacy policy generator as a feature request, marked "We are collecting votes for this issue." Until that changes, Wix leaves the policy text to you. What Wix does provide is useful, but each piece covers only part of the job:</p>
 
-    <p>What Wix does offer is a cookie consent banner and a handful of GDPR toggles under Settings > Privacy & Cookies. These handle one narrow slice of compliance: informing visitors about cookies and collecting opt-in consent. They do not replace a full privacy policy, which needs to cover every type of personal data your site collects (not just cookies), explain why you collect it, name the third parties that receive it, and spell out the rights visitors have under the GDPR, CCPA, and other applicable laws.</p>
+    <div class="table-scroll" role="region" aria-label="Wix privacy options compared with a generated policy" tabindex="0">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">Option</th>
+            <th scope="col">What it gives you</th>
+            <th scope="col">What it leaves out</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Wix's "Creating a Privacy Policy" help article</th>
+            <td>A list of questions a policy should answer, with short example clauses</td>
+            <td>You still write the policy yourself, and the examples don't know which apps or payment providers your site uses</td>
+          </tr>
+          <tr>
+            <th scope="row">Privacy &amp; Cookies (Privacy Center) in the dashboard</th>
+            <td>A cookie consent banner from Usercentrics (basic version free), a consent log, a "Do Not Sell" link, and a way to submit visitor data requests</td>
+            <td>No written privacy policy. The banner asks for cookie consent; it does not explain what you collect or why</td>
+          </tr>
+          <tr>
+            <th scope="row">Wix App Market legal apps</th>
+            <td>Wix points to "Privacy Policy, Terms and more by Clawdia AI" and, for sites in Germany, "Legal Texts by Trusted Shops"</td>
+            <td>Third-party apps with their own plans and terms; check what's free before you rely on one</td>
+          </tr>
+          <tr>
+            <th scope="row">A standalone generator (BuildPrivacyPolicy)</th>
+            <td>A full policy built from your answers, free, with a hosted URL plus HTML and plain-text downloads</td>
+            <td>It only knows what you tell it, so list every Wix feature and app you use. It is not legal advice</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
-    <p>The Wix App Market does list privacy-related apps like Clawdia AI and FLAVOR's Privacy Policy, but most generate only a basic template or lock full regulatory coverage behind a monthly subscription. For Wix site owners who need a policy that covers the GDPR, CCPA, PIPEDA, and COPPA out of the box, a standalone generator that produces a complete document for free is the more practical path.</p>
+    <p>In practice most Wix owners combine two of these: a written policy from a generator, and the Wix cookie banner pointing at it.</p>
 
-    <h2 id="comparison">Wix Built-in Privacy Options vs a Custom Generator</h2>
+    <h2 id="why-needed">Does Your Wix Site Need a Privacy Policy?</h2>
 
-    <p>Wix gives you three privacy-related tools out of the box, but none of them produces a full privacy policy. Understanding what each one does — and where it falls short — helps explain why a standalone generator fills the gap.</p>
+    <p>Wix itself does not force you to publish one, but the laws that apply to your visitors almost always do. Wix's own compliance articles spell out the split of responsibility:</p>
 
-    <h3>Wix Cookie Consent Banner</h3>
-    <p>Found under Settings > Privacy & Cookies, this banner asks visitors to accept or decline cookies. It handles one piece of compliance: cookie consent under the GDPR and ePrivacy Directive. It does not generate or display a privacy policy document, disclose what personal data your site collects beyond cookies, or explain visitor rights under the CCPA, PIPEDA, or other laws. Sites that rely on the banner alone leave most of their legal exposure unaddressed.</p>
+    <ul>
+      <li><strong>GDPR (EU and UK visitors).</strong> Wix's GDPR guide says "As a site-owner, you are considered the <em>Controller</em>", with Wix acting as your processor. The controller is the one who must tell visitors what is collected and why.</li>
+      <li><strong>CCPA/CPRA (California visitors).</strong> Wix's CCPA guide treats you as the "Business" and Wix as a "Service Provider", and says "You must create a privacy policy that is suited to your business."</li>
+      <li><strong>Third-party tools.</strong> Wix states that "you are responsible for any third-party apps or services implemented on your site." If you connect Google Analytics, a Meta Pixel or Mailchimp, disclosing them is your job, not Wix's.</li>
+      <li><strong>Children.</strong> If your site is directed at children under 13 in the US, COPPA adds parental-consent rules on top.</li>
+    </ul>
 
-    <h3>Wix GDPR Dashboard Toggles</h3>
-    <p>Wix offers a set of GDPR-related toggles that let you enable or disable features like secure form submissions and data request handling. These are operational controls that affect how the platform processes data behind the scenes. They do not produce a written privacy policy that you can publish as a page on your site. They are useful, but they supplement a privacy policy rather than replace one.</p>
+    <p>The same logic applies on other builders. A <a href="/resources/squarespace-privacy-policy-generator/">Squarespace site</a> or <a href="/resources/shopify-privacy-policy-generator/">a Shopify store</a> faces the same disclosure duties through a different admin panel. If you are still unsure whether your site is covered, see <a href="/resources/do-i-need-a-privacy-policy-for-my-website/">when a website legally needs a privacy policy</a>.</p>
 
-    <h3>Wix App Market Privacy Apps</h3>
-    <p>The Wix App Market lists apps like Clawdia AI and FLAVOR's Privacy Policy that can generate or manage legal pages. Most of these apps either produce a basic template that lacks coverage for specific integrations (Google Analytics, Stripe, Facebook Pixel) or lock full multi-regulation compliance behind a monthly subscription starting around $5–15 per month. They can work, but the output often needs manual editing to reflect your site's actual data practices.</p>
+    <h2 id="wix-data">What Data Your Wix Site Collects</h2>
 
-    <h3>A Custom Privacy Policy Generator</h3>
-    <p>A standalone generator like <a href="https://buildprivacypolicy.com/">BuildPrivacyPolicy</a> takes a different approach. It asks targeted questions about your Wix site's data collection, the specific third-party services you use, and where your visitors are located. The output is a complete privacy policy covering the GDPR, CCPA, PIPEDA, COPPA, and other applicable laws, generated for free with no signup or subscription. You can host the policy on BuildPrivacyPolicy's servers at no cost, download it as HTML to paste into a Wix Embed Code element, or copy it as plain text for a Wix Text element. The result is a document tailored to your site, not a generic template.</p>
+    <p>This is where generic templates fall short. A Wix site often collects more than its owner realizes, because several Wix features store visitor data automatically. Go through this list and note every feature you use; each one becomes a line in your policy.</p>
 
-    <h2 id="why-needed">Why Wix Sites Need a Privacy Policy</h2>
+    <div class="table-scroll" role="region" aria-label="Wix features and the personal data they collect" tabindex="0">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">Wix feature</th>
+            <th scope="col">Personal data involved</th>
+            <th scope="col">What to disclose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Wix Forms</th>
+            <td>Whatever the form asks for: name, email, phone, message, uploaded files</td>
+            <td>Wix says "a contact is created in your Contact List" when someone submits a form. Say that submissions are stored in your Wix contacts and how long you keep them</td>
+          </tr>
+          <tr>
+            <th scope="row">Ascend by Wix (Contacts, Inbox and Chat, Email Marketing, Automations, Invoices)</th>
+            <td>Contact records, chat messages, email addresses, email engagement</td>
+            <td>Name email marketing and chat as purposes, explain unsubscribing, and say whether automations send follow-up emails</td>
+          </tr>
+          <tr>
+            <th scope="row">Wix Stores and Wix Payments</th>
+            <td>Name, email, billing and shipping address, phone, order history; card data goes to the payment provider</td>
+            <td>Order fulfillment, the payment providers you enabled, and how long you keep order records for tax purposes</td>
+          </tr>
+          <tr>
+            <th scope="row">Wix Bookings</th>
+            <td>Name, email, phone, booking form answers, appointment times</td>
+            <td>Scheduling and reminders, and any extra questions your booking form asks</td>
+          </tr>
+          <tr>
+            <th scope="row">Site Members</th>
+            <td>Login email, profile details, member activity</td>
+            <td>Account management and how members can delete their account</td>
+          </tr>
+          <tr>
+            <th scope="row">Wix platform cookies</th>
+            <td>Essential cookies such as <code>XSRF-TOKEN</code>, <code>svSession</code>, <code>bSession</code> and <code>_wixAB3</code></td>
+            <td>Wix lists these as essential (security, core site function, performance, site experiments). Mention them in your cookie section</td>
+          </tr>
+          <tr>
+            <th scope="row">App Market and marketing integrations</th>
+            <td>Browsing and conversion events, IP address, device data, email addresses</td>
+            <td>Name each one: Google Analytics, Google Tag Manager, Google Ads, Meta Pixel and Conversions API, TikTok Pixel, Mailchimp, and any other app you installed</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
-    <p>Wix does not enforce a privacy policy requirement itself, but four external forces make one effectively mandatory for nearly every Wix website.</p>
-
-    <p><strong>Privacy laws apply based on where your visitors are, not where you are.</strong> If a shopper in Berlin lands on your Wix store, the GDPR applies to that visit. A visitor from Los Angeles triggers the CCPA. Canadian traffic brings PIPEDA into scope. Each of these laws requires you to publish a clear, publicly accessible privacy policy explaining what data you collect and why. Penalties for non-compliance are not theoretical: GDPR fines have reached tens of millions of euros for transparency failures alone.</p>
-
-    <p><strong>Wix's own Terms of Use create an indirect requirement.</strong> Section 11 of the Wix Terms of Use states that users must comply with all applicable laws when operating their sites. If your site collects personal information from visitors in the EU, California, Canada, or Brazil, you need a privacy policy to satisfy those laws, and by extension, to stay within Wix's terms.</p>
-
-    <p><strong>Third-party services you plug into Wix demand disclosure.</strong> Google Analytics requires you to disclose its use in a privacy policy and explain how visitor data is processed. The same goes for Facebook Pixel, Mailchimp, Stripe, PayPal, and most advertising or email-marketing integrations. If you install any of these through the Wix dashboard or embed their code, your privacy policy needs to name them.</p>
-
-    <p><strong>Visitors check before they buy.</strong> For Wix stores selling products or services, a visible privacy policy in the footer and checkout flow signals that you handle payment data and personal information responsibly. Sites that skip it look amateurish at best and untrustworthy at worst, which directly affects conversion rates.</p>
-
-    <p>These obligations are not unique to Wix. A merchant running <a href="/resources/shopify-privacy-policy-generator/">a Shopify-hosted storefront</a> faces the same GDPR and CCPA disclosure duties, just through a different admin panel, and the same applies to <a href="/resources/squarespace-privacy-policy-generator/">Squarespace site owners</a>. Photographers who show client galleries or take shoot bookings through a Wix portfolio have a few more items to disclose, and a <a href="/resources/privacy-policy-for-photography-website/">photography privacy policy template</a> covers model releases, EXIF metadata, and gallery platforms.</p>
+    <p>Two Wix-specific details are easy to miss. First, Wix's GDPR guide says data is stored in "data centers located in the United States of America, Ireland, South Korea, Taiwan and Israel," so a policy for EU visitors should include an international transfers clause. Second, apps from the Wix App Market are built by third-party developers who must follow Wix's rule that apps "comply with site visitor's consent policies," but the app's data use still has to appear in <em>your</em> policy if it touches your visitors.</p>
 
     <h2 id="what-to-include">What to Include in a Wix Privacy Policy</h2>
 
-    <p>A compliant privacy policy for a Wix website needs to cover ten areas. For a deeper look at structuring each section, read our <a href="/resources/how-to-write-privacy-policy-for-app/">step-by-step guide to writing a privacy policy</a>.</p>
+    <p>Wix's help article frames a policy around a handful of questions: what you collect, how and why, how you store and share it, how you contact visitors, how you use cookies, how visitors withdraw consent, and how you handle updates. Turned into sections, a complete Wix privacy policy covers:</p>
 
-    <ul>
-      <li><strong>Types of data collected.</strong> Go beyond the obvious. Yes, your contact form captures names and email addresses. But Wix Analytics also logs IP addresses, browser type, referring URLs, pages visited, and session duration automatically. If you use Wix Stores, you collect shipping addresses, billing details, and purchase history. Wix Bookings captures appointment times tied to customer records. List every category, including data collected by the platform itself.</li>
-      <li><strong>Purpose of collection.</strong> Tie each data type to a specific reason: "We collect your email address to respond to contact form submissions" or "We use Google Analytics to measure which pages visitors view most often." Avoid blanket statements like "to improve our services."</li>
-      <li><strong>Third-party services.</strong> Name every external service that receives visitor data. A typical Wix site might use Wix Analytics (built in), Google Analytics (added via Wix's Marketing Integrations), Stripe or PayPal (for payments), Mailchimp or Wix Email Marketing (for newsletters), and Facebook Pixel or Google Ads (for retargeting). Each one processes visitor data and must be disclosed.</li>
-      <li><strong>Cookies and tracking.</strong> Wix sets its own first-party cookies for session management, login persistence, and analytics. If you have added Google Analytics, Facebook Pixel, or an advertising integration, those set third-party cookies as well. Your policy should list the cookie categories (essential, analytics, advertising) and explain how visitors can manage preferences through the Wix cookie banner or their browser settings.</li>
-      <li><strong>User rights.</strong> Under the GDPR, visitors can access, correct, delete, and port their data, and withdraw consent at any time. Under the CCPA, California residents can request disclosure of collected data and opt out of its sale. Your policy must list the applicable rights and explain how visitors can exercise them, typically by emailing you directly.</li>
-      <li><strong>Data retention.</strong> State how long you keep each type of data. Contact form submissions might be retained for 12 months; purchase records might be kept for 7 years for tax compliance. If you use Wix's CRM, note that contact records persist until you manually delete them.</li>
-      <li><strong>Security measures.</strong> Wix provides HTTPS/TLS encryption on all sites by default and holds PCI DSS certification for payment processing. Mention these alongside any additional measures you take, such as two-factor authentication on your Wix dashboard or restricted staff permissions.</li>
-      <li><strong>Children's privacy.</strong> If your site does not target children under 13, state that explicitly. If it might attract younger users (educational content, children's products), explain your COPPA compliance measures, including parental consent mechanisms.</li>
-      <li><strong>Contact information.</strong> Provide a dedicated email address for privacy inquiries. If the GDPR applies and your organization meets the threshold, name your Data Protection Officer as well.</li>
-      <li><strong>Policy updates.</strong> Explain how visitors will learn about changes: an updated "last modified" date at the top of the policy, an email to subscribers, or a banner on the site. The GDPR expects notification before material changes take effect.</li>
-    </ul>
-
-    <h2 id="how-to-add">How to Add a Privacy Policy to Your Wix Site</h2>
-
-    <p>Once you have your privacy policy text ready, getting it onto your Wix site takes about five minutes. The process has three parts: creating the policy page itself, linking it from your footer and forms, and adding it to Wix Stores or Bookings if you use those features.</p>
-
-    <h3>Step 1: Create the Privacy Policy Page</h3>
-
-    <ol class="steps-list">
-      <li><strong>Open the Wix Editor.</strong> From your Wix Dashboard, click Edit Site to launch the drag-and-drop editor.</li>
-      <li><strong>Add a new page.</strong> Click Menus and Pages in the left panel, then click + Add Page at the bottom. Name the page "Privacy Policy."</li>
-      <li><strong>Hide the page from navigation.</strong> Click the three-dot menu next to the new page name, select Settings, go to Page Info, and toggle "Hide from menu." This keeps the page accessible via direct link without adding it to your navigation bar.</li>
-      <li><strong>Choose your embed method.</strong> You have two options. For plain text, click + Add in the left panel and insert a Text element, then paste your privacy policy into it. For an HTML version with its own formatting, click + Add > Embed Code > Embed HTML, double-click the HTML box to open the settings pane, paste the HTML code, and click Update.</li>
-      <li><strong>Format for readability.</strong> Break the policy into sections with clear headings (H2 for main sections, H3 for subsections). Use bullet lists for data types and user rights. Keep paragraphs short. Visitors scan privacy policies; dense walls of text discourage reading and can frustrate regulators reviewing for transparency.</li>
+    <ol>
+      <li><strong>Who you are</strong> and how to contact you about privacy.</li>
+      <li><strong>Data collected</strong>, feature by feature, using the table above.</li>
+      <li><strong>Purposes and legal bases</strong>: order fulfillment, replying to messages, email marketing with consent, analytics, advertising.</li>
+      <li><strong>Who receives the data</strong>: Wix as your hosting provider, your payment providers, and every marketing or analytics integration.</li>
+      <li><strong>Cookies and tracking</strong>: Wix's essential cookies plus any analytics or advertising cookies, and how the cookie banner lets visitors choose.</li>
+      <li><strong>Retention</strong>: how long contacts, orders, bookings and subscriber records are kept.</li>
+      <li><strong>Visitor rights</strong> under the GDPR, CCPA/CPRA and other laws that apply, and how to exercise them.</li>
+      <li><strong>International transfers</strong>, given where Wix stores data.</li>
+      <li><strong>Security</strong>, children's privacy, and how you announce changes.</li>
     </ol>
 
-    <h3>Step 2: Link the Policy in Your Footer</h3>
+    <p>For help wording each section, see our <a href="/resources/how-to-write-privacy-policy-for-app/">step-by-step guide to writing a privacy policy</a>.</p>
+
+    <h2 id="generator">How to Generate a Wix Privacy Policy</h2>
+
+    <p>The <a href="https://buildprivacypolicy.com/">BuildPrivacyPolicy generator</a> was built for apps and websites alike, so a few answers need translating into Wix terms. Here is how to fill it in for a typical Wix site:</p>
 
     <ol class="steps-list">
-      <li><strong>Scroll to the footer.</strong> In the Wix Editor, scroll to the bottom of any page to reach the footer section.</li>
-      <li><strong>Add a text element.</strong> Click + Add > Text > Themed Text and select Paragraph. Drag the element into the footer area and click Move To Footer when prompted.</li>
-      <li><strong>Create the link.</strong> Double-click the text element, type "Privacy Policy," select the text, click the link icon in the text editor toolbar, choose Page, and select your Privacy Policy page. The footer appears on every page of your site, which satisfies the GDPR's requirement that the policy be continuously accessible.</li>
+      <li><strong>Platforms:</strong> select <em>Web App / PWA</em>. That is the right choice for any Wix website.</li>
+      <li><strong>App profile:</strong> pick the closest match, for example <em>E-commerce / subscription</em> for a Wix Store or <em>Basic utility</em> for a brochure site with a contact form.</li>
+      <li><strong>Regions:</strong> choose where your visitors are, not where you are. Options include EU / UK / Switzerland, United States, California, Canada and Brazil, or Worldwide.</li>
+      <li><strong>Data types:</strong> tick what your forms, store and bookings collect (Name, Email, Phone, Address, Payment info, Purchases) plus <em>Device IDs / IP</em> and <em>Web browsing</em> if you run analytics or ad pixels.</li>
+      <li><strong>Who receives the data:</strong> <em>Cloud hosting</em> covers Wix itself; add <em>Payment processor</em>, <em>Analytics</em>, <em>Ad network</em> or <em>Messaging</em> to match your setup.</li>
+      <li><strong>Third-party services:</strong> select <em>Stripe/PayPal</em> if you take payments with them, <em>Meta/Facebook SDK</em> for Meta tracking, and <em>Other</em> for the rest. Then check that the generated text names each tool from the table above.</li>
+      <li><strong>Ads and marketing:</strong> choose <em>Remarketing</em> or <em>Personalized ads</em> if you run a Meta Pixel or Google Ads tag, and <em>Email marketing</em> if you send Wix or Mailchimp campaigns.</li>
     </ol>
 
-    <h3>Step 3: Link Near Forms, Checkout, and Bookings</h3>
+    <p>When you click Generate, you get three ways to use the result: a free hosted policy URL, an HTML download, and a plain-text copy. The policy includes clauses for the GDPR, CCPA/CPRA, CalOPPA and COPPA, adapted to the regions and data practices you chose. No account or payment is needed. It is a structured starting point rather than legal advice, so have a lawyer review it if your site handles health, financial or children's data.</p>
 
-    <p>Place a privacy policy link next to the submit button on every contact form, email signup form, and newsletter opt-in. A short line like "By submitting, you agree to our Privacy Policy" with a link to the page is enough. This is the point of data collection, and the GDPR expects transparency at exactly this moment.</p>
+    <h2 id="how-to-add">How to Add the Privacy Policy to Your Wix Site</h2>
 
-    <p><strong>Wix Stores checkout:</strong> If you sell products through Wix Stores, go to Dashboard > Settings > eCommerce & Finance > Store policies and paste the policy text into the Privacy Policy field. This text appears at checkout step 4 ("Review and place order") where customers confirm their purchase. Shoppers see the policy before they finalize payment, which is when they submit their most sensitive data.</p>
+    <p>You have two routes. Paste the text into a page on your Wix site, or keep the policy on its free hosted URL and link to it. The hosted route is quicker to update: regenerate the policy and the link stays the same.</p>
 
-    <p><strong>Wix Stores product pages:</strong> For an additional layer of transparency, open Dashboard > Store Products > Products, select a product, scroll to Additional Info Sections, and click + Add an Info Section. Name it "Privacy Policy" and paste your policy text or add a link. This lets customers review your data practices without leaving the product page.</p>
+    <h3>Route A: paste the policy into a Wix page</h3>
 
-    <p><strong>Wix Bookings:</strong> If your site uses Wix Bookings, add the privacy policy link in the booking confirmation flow. Customers submit their name, email, and phone number when booking, so the privacy disclosure should appear before they click Confirm.</p>
+    <ol class="steps-list">
+      <li><strong>Create the page.</strong> In the Wix Editor, click <em>Pages &amp; Menu</em> on the left, then <em>+ Add Page</em> and <em>+ Blank Page</em>, name it "Privacy Policy" and click <em>Done</em>. In the Studio Editor, click <em>Pages</em>, then <em>+ Add New Page</em>, choose a blank page and name it.</li>
+      <li><strong>Add the text.</strong> Wix Editor: <em>Add</em> &gt; <em>Text</em>; Studio Editor: <em>Add Elements</em> &gt; <em>Text</em>. Drag the text box onto the page, click <em>Edit Text</em> and paste the plain-text version. You can hide the page from your site menu; it will still be reachable through the footer link.</li>
+      <li><strong>Link it from the footer.</strong> Add another text element and drag it into the footer (in the Studio Editor, into a global footer section) so it appears on every page. Type "Privacy Policy", highlight it, click the <em>Link</em> icon, choose <em>Page</em> and select your new page.</li>
+    </ol>
 
-    <h3>Step 4: Publish and Test</h3>
+    <h3>Route B: link the free hosted URL</h3>
 
-    <p>Click Publish, then open your site on both a desktop browser and a phone. Confirm the footer link resolves, the page renders cleanly on mobile, and the checkout or booking policy text displays correctly. Check that the privacy policy page loads without layout issues on smaller screens — Wix's mobile editor sometimes compresses text elements in ways that break readability.</p>
+    <p>Add the footer text element as in step 3, but in the link panel choose a web address instead of a page and paste your hosted policy URL. There is no separate page to maintain inside Wix.</p>
 
-    <h2 id="generator">Using BuildPrivacyPolicy's Generator for Wix</h2>
-
-    <p>Drafting a privacy policy from scratch means cross-referencing GDPR articles, CCPA disclosure requirements, COPPA rules, and Wix-specific data flows, then stitching them into a single coherent document. That is a lot of legal surface area for a Wix site owner who just wants to sell candles or book photography sessions.</p>
-
-    <p>A generator compresses that work into a guided form. You can <a href="https://buildprivacypolicy.com/">generate a privacy policy</a> for your Wix site by answering questions that cover:</p>
+    <h3>Show the policy at checkout, on forms and in the cookie banner</h3>
 
     <ul>
-      <li>Your website name and a contact email for privacy inquiries</li>
-      <li>Which platform your site runs on (select Web App / PWA for a Wix site)</li>
-      <li>The specific data types your site collects: names, email addresses, payment information, IP addresses, device identifiers, and so on</li>
-      <li>Which third-party services you use: Google Analytics, Facebook Pixel, Stripe, PayPal, Mailchimp, Wix Email Marketing, or others</li>
-      <li>How long you retain data and what security measures are in place</li>
-      <li>Where your visitors are located, which determines whether the GDPR, CCPA, PIPEDA, LGPD, or COPPA apply</li>
+      <li><strong>Wix Stores checkout:</strong> in your dashboard, open <em>Checkout settings</em>, scroll to <em>Policies</em> and select the policies to show. They appear as links in the checkout footer. Enable the <em>Policy agreement checkbox</em> toggle if you want buyers to tick that they agree.</li>
+      <li><strong>Wix Forms:</strong> click the form, then <em>Edit Form</em>, and under <em>Add form fields</em> choose <em>Checkbox</em>. Write a field message such as "I have read the Privacy Policy", use <em>Add a Link</em> to point it at your policy, and turn on <em>Required</em> if consent is mandatory (for example, newsletter signups).</li>
+      <li><strong>Cookie banner:</strong> go to <em>Privacy &amp; Cookies</em>, click <em>Open Privacy Center</em>, then <em>Add to Site</em> next to "Add a cookie consent banner". In the banner settings, <em>Text labels</em> &gt; <em>Links</em> lets you add your privacy policy link.</li>
+      <li><strong>California visitors:</strong> Wix lets you add a "Do Not Sell" data link to your footer from the App Market. Your policy should explain what it does.</li>
     </ul>
 
-    <p>The generator outputs a privacy policy you can host for free on BuildPrivacyPolicy's servers, download as HTML to paste into a Wix Embed Code element, or copy as plain text to drop into a Wix Text element. No signup, no account creation, no payment. The whole process takes a few minutes from start to published page.</p>
+    <p>Publish, then open the site on a phone and a laptop and click each link. For more placement ideas that work on any platform, see <a href="/resources/how-to-add-privacy-policy-to-website/">how to add a privacy policy to a website</a>.</p>
 
-    <p>The output covers each required section across the GDPR, CCPA, COPPA, PIPEDA, and other major regulations. It is not a substitute for a lawyer's review if your site handles sensitive health data or children's information, but for the vast majority of Wix site owners running portfolios, blogs, service businesses, and small e-commerce stores, it produces a document that is specific to your setup and far more accurate than copying a generic template from someone else's site.</p>
+    <h2 id="example-policy">Sample Wix Privacy Policy You Can Copy</h2>
 
-    <h2 id="example-policy">Sample Wix Website Privacy Policy You Can Copy</h2>
-
-    <p>Below is a complete privacy policy written for a fictional Wix website called "[Your Website Name]." It covers the data flows that Wix sites handle by default -- Wix Analytics logging, contact form submissions, Wix CRM storage, cookie behaviour, and common integrations like Google Analytics, Wix Stores, and Wix Bookings. Copy the entire block, replace the bracketed placeholders with your site's details, and remove any sections that do not apply.</p>
+    <p>The sample below is written for a Wix site that uses Wix Forms, Ascend email marketing, Wix Stores and Wix Bookings. Replace the bracketed placeholders, delete the sections for features you don't use, and add any app from the table above that you do use. If you'd rather not edit by hand, <a href="https://buildprivacypolicy.com/">generate a tailored version for free</a>.</p>
 
     <div class="copy-block">
       <div class="copy-block-header">
@@ -166,70 +225,66 @@ const modifiedDate = "2026-09-06";
 <p><strong>Privacy Policy for [Your Website Name]</strong></p>
 <p><em>Last updated: [Date]</em></p>
 
-<p><strong>1. Introduction</strong></p>
-<p>[Your Business Name] ("we," "us," or "our") operates [your-website.com], a website built on the Wix.com platform. This privacy policy explains what personal data we collect when you visit our site, interact with our content, or make a purchase, why we collect it, who receives it, how long we keep it, and what rights you have over it.</p>
+<p><strong>1. Who we are</strong></p>
+<p>[Your Business Name] ("we", "us") runs [your-website.com], a website built and hosted on the Wix.com platform. This policy explains what personal data we collect, why, who receives it, how long we keep it, and the rights you have. For privacy questions, email [your-email@example.com].</p>
 
-<p><strong>2. Data We Collect</strong></p>
-<p><em>Contact form and signup data.</em> When you fill out a contact form, subscribe to our newsletter, or register for an event on our site, we collect the information you submit -- typically your name, email address, phone number, and message content. This data is stored automatically in the Wix CRM (Contacts), where it remains until you request deletion or we remove it manually.</p>
-<p><em>E-commerce data (Wix Stores).</em> [If applicable:] When you place an order through our Wix Store, we collect your full name, email address, shipping address, billing address, phone number, and purchase details (items, quantities, order total). Payment card information is transmitted directly to Wix's integrated payment processor (Stripe) and is not stored on our site or in the Wix dashboard.</p>
-<p><em>Booking data (Wix Bookings).</em> [If applicable:] When you book an appointment or class, Wix Bookings collects your name, email address, phone number, selected service, and appointment date and time. This data is stored in the Wix CRM alongside your booking history.</p>
-<p><em>Automatically collected data (Wix Analytics).</em> Wix Analytics is enabled by default on every Wix site. It automatically logs your IP address, browser type and version, operating system, device type, screen resolution, referring URL, pages visited, time spent on each page, and session duration. This data is collected on every visit, whether or not you submit a form or make a purchase.</p>
-<p><em>Cookies.</em> Wix sets several first-party cookies required for site functionality. The <code>XSRF-TOKEN</code> cookie prevents cross-site request forgery. The <code>hs</code> cookie manages security settings. Session cookies (<code>svSession</code>) maintain your login state if you have a member account. Wix Analytics cookies (<code>_wixCIDX</code>, <code>_wix_browser_sess</code>) track unique visitors and sessions. These are essential or analytics cookies set by the Wix platform itself.</p>
-<p><em>Third-party analytics and advertising cookies.</em> [If applicable:] We use Google Analytics, which sets the <code>_ga</code> and <code>_ga_[container]</code> cookies to distinguish unique visitors and measure traffic patterns. [If applicable:] We use Facebook Pixel (Meta Pixel), which sets cookies to track page views, conversions, and browsing behaviour for advertising measurement and retargeting on Facebook and Instagram.</p>
-<p><em>Email marketing data.</em> [If applicable:] If you subscribe to our mailing list, we store your email address [and name] in [Wix Email Marketing / Mailchimp / Constant Contact]. [Mailchimp / the email service] tracks whether you open emails and which links you click to measure campaign performance.</p>
-<p><em>Member area data.</em> [If applicable:] If you create a member account on our site, we store your login credentials, profile information, and activity history within the Wix Members area.</p>
+<p><strong>2. Data we collect</strong></p>
+<p><em>Forms.</em> When you submit a form on our site, we receive the details you enter, such as your name, email address, phone number and message. Submissions are saved to our contact list in our Wix account.</p>
+<p><em>Email marketing.</em> [If applicable:] If you subscribe, we store your email address [and name] and send campaigns through [Wix Email Marketing / Mailchimp]. These tools record whether emails are opened and which links are clicked.</p>
+<p><em>Orders.</em> [If applicable:] When you buy from our store, we collect your name, email address, billing and shipping addresses, phone number and order details. Card payments are handled by [Wix Payments / PayPal / Stripe]; we do not see or store your full card number.</p>
+<p><em>Bookings.</em> [If applicable:] When you book a service, we collect your name, email address, phone number, the service and time you chose, and any answers you give in the booking form.</p>
+<p><em>Member accounts.</em> [If applicable:] If you create an account, we store your login email and profile details.</p>
+<p><em>Chat.</em> [If applicable:] If you message us through the chat on our site, we keep the conversation and the contact details you provide.</p>
+<p><em>Cookies and device data.</em> Wix sets essential cookies needed for security and core site functions, such as XSRF-TOKEN, svSession, bSession and _wixAB3. [If applicable:] We also use [Google Analytics / Meta Pixel / TikTok Pixel / Google Ads], which set their own cookies and receive information such as your IP address, device and browser type, and the pages you visit.</p>
 
-<p><strong>3. How We Use Your Data</strong></p>
+<p><strong>3. How we use your data</strong></p>
 <ul>
-<li>Respond to contact form inquiries and service requests</li>
-<li>Process and fulfill orders placed through Wix Stores, including sending order confirmation and shipping notification emails</li>
-<li>Confirm and manage appointments booked through Wix Bookings</li>
-<li>Send marketing emails and newsletters if you opted in through a signup form (you can unsubscribe at any time using the link in every email)</li>
-<li>Analyze site traffic and visitor behaviour through Wix Analytics to improve content and site layout</li>
-<li>Measure advertising effectiveness and serve targeted ads on Meta platforms (if Facebook Pixel is installed)</li>
-<li>Maintain member accounts and personalize the site experience for logged-in users</li>
+<li>To reply to your messages and requests (legitimate interests)</li>
+<li>To process orders and bookings and send related confirmations (contract)</li>
+<li>To send marketing emails if you opted in (consent; you can unsubscribe at any time using the link in each email)</li>
+<li>To understand how our site is used and improve it (consent where required by law)</li>
+<li>To measure and target advertising (consent)</li>
+<li>To keep our site secure and meet tax and legal obligations (legitimate interests and legal obligation)</li>
 </ul>
-<p>We do not sell your personal data to third parties or share it with data brokers.</p>
+<p>We do not sell your personal data.</p>
 
-<p><strong>4. Third Parties That Receive Your Data</strong></p>
+<p><strong>4. Who receives your data</strong></p>
 <ul>
-<li><strong>Wix.com Ltd.</strong> Hosts our website, stores form submissions and CRM data, runs Wix Analytics, processes Wix Stores orders, manages Wix Bookings, and handles email campaigns through Wix Email Marketing. Wix acts as a data processor on our behalf under its <a href="https://www.wix.com/about/privacy" rel="nofollow">Privacy Policy</a> and Data Processing Addendum.</li>
-<li><strong>Stripe (via Wix Payments).</strong> Processes credit and debit card payments for Wix Stores orders. Card data is transmitted directly to Stripe and handled under Stripe's PCI DSS certification.</li>
-<li><strong>[PayPal, if applicable].</strong> Processes payments when selected at checkout. PayPal receives your name, email, shipping address, and transaction amount.</li>
-<li><strong>[Google Analytics, if applicable].</strong> Receives anonymized browsing data (pages viewed, session duration, traffic source, device type) for site analytics. Connected through Wix's Marketing Integrations panel.</li>
-<li><strong>[Meta Platforms, Inc., if applicable].</strong> Receives browsing and conversion event data through Facebook Pixel for advertising measurement and retargeting.</li>
-<li><strong>[Mailchimp / Constant Contact, if applicable].</strong> Stores subscriber email addresses and sends marketing campaigns. Tracks email engagement (opens, clicks).</li>
+<li><strong>Wix.com</strong>, which hosts our website and stores form submissions, contacts, orders and bookings on our behalf as a data processor.</li>
+<li><strong>[Payment providers]</strong>, which process payments for orders and bookings.</li>
+<li><strong>[Analytics and advertising providers, e.g. Google, Meta, TikTok]</strong>, if you consent to those cookies.</li>
+<li><strong>[Email marketing provider, e.g. Mailchimp]</strong>, if you subscribe and we use a provider other than Wix.</li>
+<li><strong>[Any other app installed on our site that receives visitor data]</strong>.</li>
 </ul>
-<p>We do not share your personal data with any parties beyond those listed above.</p>
 
-<p><strong>5. Data Retention</strong></p>
-<p>Contact form submissions and CRM records are retained until you request deletion or we remove them manually from the Wix CRM. Order records from Wix Stores are retained for [7] years to comply with tax and accounting regulations. Booking records from Wix Bookings are retained for [2] years after the appointment date. Email marketing subscriber data is retained until you unsubscribe, at which point your email is removed from active lists within [7] days. Wix Analytics data is retained on the platform for as long as the site is active. Member account data is retained until the account is deleted.</p>
+<p><strong>5. International transfers</strong></p>
+<p>Wix stores data in data centers in several countries, including the United States, Ireland and Israel. Where your data is transferred outside your country, we rely on the safeguards our providers offer, such as standard contractual clauses.</p>
 
-<p><strong>6. Children's Privacy</strong></p>
-<p>Our website is not directed at children under the age of 13. We do not knowingly collect personal information from children under 13. If we learn that we have inadvertently collected such information, we will delete it promptly. If you believe a child under 13 has provided us with personal data, contact us at the email below.</p>
+<p><strong>6. How long we keep your data</strong></p>
+<p>Contacts and form submissions: [12 months after our last contact]. Order records: [7 years] for tax purposes. Booking records: [2 years]. Email subscribers: until you unsubscribe. Member accounts: until you delete your account or ask us to.</p>
 
-<p><strong>7. Your Rights Under GDPR</strong></p>
-<p>If you are located in the European Economic Area or the United Kingdom, you have the right to: access the personal data we hold about you; request correction of inaccurate data; request deletion of your data; object to or restrict processing; request data portability; and withdraw consent at any time. To exercise any of these rights, contact us at [your-email@example.com]. We will respond within 30 days.</p>
+<p><strong>7. Cookie choices</strong></p>
+<p>When you first visit, our cookie banner lets you accept or decline non-essential cookies. You can change your choice through the banner or your browser settings. Essential cookies cannot be switched off because the site needs them to work.</p>
 
-<p><strong>8. Your Rights Under CCPA</strong></p>
-<p>If you are a California resident, you have the right to: know what personal information we collect and how it is used; request deletion of your personal information; and opt out of the sale or sharing of your personal information. We do not sell personal information. To submit a request, contact us at [your-email@example.com].</p>
+<p><strong>8. Your rights</strong></p>
+<p>If you are in the EU, EEA or UK, you can ask to access, correct or delete your personal data, restrict or object to its use, receive a copy in a portable format, and withdraw consent at any time. You can also complain to your local data protection authority. If you live in California or another US state with a privacy law, you can ask to know what we collect, ask us to delete it, and opt out of any sale or sharing. To make a request, email [your-email@example.com]. We will reply within [30] days.</p>
 
-<p><strong>9. Cookie Management</strong></p>
-<p>Our site uses Wix's built-in cookie consent banner to let you accept or decline non-essential cookies when you first visit. You can change your cookie preferences at any time through your browser settings. Declining analytics and advertising cookies will not affect core site functionality, but it will limit our ability to measure traffic and serve relevant advertisements. Essential cookies (session management, security tokens) cannot be declined without breaking site features like the shopping cart and member login.</p>
+<p><strong>9. Children</strong></p>
+<p>Our site is not directed at children under 13, and we do not knowingly collect their personal data. If you believe a child has given us personal data, contact us and we will delete it.</p>
 
 <p><strong>10. Security</strong></p>
-<p>Our site is hosted on Wix's infrastructure, which provides HTTPS/TLS encryption on all pages by default. Wix is PCI DSS certified for payment processing through its integrated Stripe connection. We use two-factor authentication on our Wix account and restrict contributor permissions to the minimum required for each role. While no method of electronic transmission is completely secure, we implement industry-standard safeguards to protect your personal data.</p>
+<p>Our site is served over HTTPS, and we protect our Wix account with [two-step verification and limited team permissions]. No method of transmission or storage is completely secure, but we take reasonable steps to protect your data.</p>
 
-<p><strong>11. Changes to This Policy</strong></p>
-<p>We may update this privacy policy from time to time. When we make changes, we will update the "Last updated" date at the top of this page. If the changes are significant, we will notify you by email or through a notice on our site.</p>
+<p><strong>11. Changes</strong></p>
+<p>We may update this policy. We will change the "Last updated" date above and, for significant changes, notify subscribers by email or post a notice on our site.</p>
 
-<p><strong>12. Contact Us</strong></p>
-<p>If you have questions about this privacy policy or your data, contact us at:<br />[your-email@example.com]<br />[Your Business Name]<br />[Your Address (optional)]</p>
+<p><strong>12. Contact</strong></p>
+<p>[Your Business Name]<br />[your-email@example.com]<br />[Postal address, if required]</p>
       </div>
       <button class="copy-btn" id="copy-policy-btn" type="button">Copy to clipboard</button>
     </div>
 
-    <p>This sample covers the most common Wix site data flows. If your site handles additional data -- such as online course enrolments through Wix Pricing Plans, restaurant orders through Wix Restaurants, or hotel bookings through Wix Hotels -- add dedicated disclosure sections for those features. Need to generate a policy tailored to your exact setup instead of editing a template? You can <a href="https://buildprivacypolicy.com/">build one for free with the generator</a>.</p>
+    <p>Running a portfolio or client galleries on Wix? Our <a href="/resources/privacy-policy-for-photography-website/">photography website privacy policy template</a> covers model releases, image metadata and gallery tools.</p>
 
     <RelatedGuides currentSlug="resources/wix-privacy-policy-generator" />
 
@@ -238,57 +293,42 @@ const modifiedDate = "2026-09-06";
     <div class="faq-list">
       <div class="faq-item">
         <h3>Does Wix have a privacy policy generator?</h3>
-        <p>No. Wix provides a cookie consent banner and GDPR-related dashboard toggles, but it does not generate a full privacy policy tailored to your site's data practices. You need either a third-party generator or a manually drafted policy to cover the GDPR, CCPA, and other applicable laws.</p>
+        <p>No. Wix's Help Center states that Wix does not have an automatic privacy policy generator, and lists it as a feature request that is collecting votes. Wix offers a help article with example clauses, a cookie consent banner in Privacy &amp; Cookies, and third-party apps in the App Market. For a complete policy, use a generator such as BuildPrivacyPolicy, which is free and needs no signup.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How do I create a privacy policy for my Wix website?</h3>
+        <p>List every Wix feature and app that collects visitor data (forms, store, bookings, email marketing, analytics and ad pixels), answer the generator's questions to match, and generate the policy. Then either paste it into a new blank page in the Wix Editor or Studio Editor, or link the free hosted URL, and add a "Privacy Policy" link to your site footer.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What is the best privacy policy generator for Wix?</h3>
+        <p>Look for one that asks about your actual data practices rather than filling in a fixed template, covers the laws that apply to your visitors (GDPR, CCPA/CPRA, COPPA), gives you a hosted link as well as a copy you can paste into Wix, and doesn't lock the full policy behind a subscription. BuildPrivacyPolicy meets those criteria and is free; whichever tool you use, check that the output names your Wix apps and payment providers.</p>
       </div>
 
       <div class="faq-item">
         <h3>Do I need a privacy policy on my Wix website?</h3>
-        <p>In almost every case, yes. If your Wix site collects any personal data at all, through contact forms, Wix Analytics, Google Analytics, e-commerce transactions, email signups, or advertising pixels, the GDPR and CCPA require a published privacy policy. Wix's own Terms of Use also require you to comply with all applicable privacy laws, which creates an indirect mandate for the policy itself.</p>
+        <p>Almost certainly, if your site collects any personal data. Contact forms, store checkouts, bookings, newsletter signups, analytics and ad pixels all count. Wix treats you as the controller under the GDPR and the business under the CCPA, and its CCPA guide says you must create a privacy policy suited to your business.</p>
       </div>
 
       <div class="faq-item">
-        <h3>How do I add a privacy policy to my Wix site?</h3>
-        <p>Create a new page in the Wix Editor via Menus and Pages > Add Page, name it "Privacy Policy," paste your policy text into a Text or Embed HTML element, then link to that page from your site footer. For Wix Stores, also paste the policy text into Dashboard > Settings > eCommerce & Finance > Store policies so it appears during checkout.</p>
+        <h3>Does the Wix cookie banner replace a privacy policy?</h3>
+        <p>No. The cookie banner (provided through Usercentrics in Privacy &amp; Cookies) asks visitors to accept or decline cookie categories and logs their consent. It doesn't explain what personal data you collect, why, who receives it or how long you keep it. Use both, and add your privacy policy link to the banner under Text labels &gt; Links.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Is a privacy policy generator free?</h3>
-        <p>Some generators are free, others charge a monthly fee. BuildPrivacyPolicy is completely free: no signup, no payment, no word limits. You can generate a policy, host it at no cost, and download it as HTML or plain text to paste into your Wix page.</p>
+        <h3>Where should the privacy policy go on a Wix site?</h3>
+        <p>In the footer, so it is on every page; on the Wix Stores checkout through Checkout settings &gt; Policies; next to the submit button on forms, using a checkbox field with a link; and in the cookie banner. Wix recommends the footer as the minimum.</p>
       </div>
 
       <div class="faq-item">
-        <h3>What privacy laws apply to Wix websites?</h3>
-        <p>The applicable laws depend on where your visitors are, not where your business operates. If EU or UK residents visit your site, the GDPR applies. California visitors trigger the CCPA/CPRA. Canadian visitors bring PIPEDA into scope. Brazilian visitors are covered by the LGPD. If your site may be accessed by children under 13, COPPA applies regardless of where your business is based.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Do I need a separate cookie policy for my Wix site?</h3>
-        <p>Not necessarily, but detailed cookie disclosures are expected under the GDPR and ePrivacy Directive. At a minimum, your privacy policy should list the cookie categories your site uses (essential, analytics, advertising), name the services that set them (Wix, Google Analytics, Facebook Pixel), and explain how visitors can manage preferences. Wix's built-in cookie banner handles the consent mechanism, but the written disclosure belongs in your privacy policy document.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>What data does Wix collect automatically from visitors?</h3>
-        <p>Wix Analytics logs IP addresses, browser type, operating system, referring URLs, pages visited, and session duration for every visitor, even if you have not installed any additional tracking. If you use Wix Stores, the platform also processes payment data, shipping addresses, and purchase history through its built-in Stripe integration. Wix Bookings captures names, emails, phone numbers, and appointment times. All of this automatic data collection must be disclosed in your privacy policy, not just the data you explicitly ask visitors to provide through forms.</p>
+        <h3>Is Wix based in Israel, and does that matter for my policy?</h3>
+        <p>Wix.com Ltd. is headquartered in Israel, and Wix's GDPR guide lists data centers in the United States, Ireland, South Korea, Taiwan and Israel. For your policy, the practical point is that visitor data may be stored outside the visitor's country, so include an international transfers section, especially if you have EU or UK visitors.</p>
       </div>
 
       <div class="faq-item">
         <h3>Can I copy a privacy policy from another Wix website?</h3>
-        <p>No. A privacy policy must reflect your site's specific data practices, not someone else's. Another Wix site may use different third-party integrations, collect different data types, or serve visitors in different jurisdictions. Copying their policy means your document will be inaccurate about what you collect and how you use it, which creates a compliance gap rather than closing one. A generator that asks questions about your specific setup produces a far more accurate document than copy-pasting from another site.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How often should I update my Wix privacy policy?</h3>
-        <p>Review your privacy policy whenever you add a new integration (such as Google Analytics, a new email marketing tool, or a payment processor), start collecting a new type of data, or expand to visitors in a new jurisdiction. At a minimum, audit it once a year. The GDPR expects you to notify visitors before material changes take effect, so update the "last modified" date at the top of the policy and consider sending an email to subscribers when you make significant changes.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Does Wix's cookie consent banner replace a privacy policy?</h3>
-        <p>No. Wix's cookie consent banner handles one narrow piece of compliance: it asks visitors to accept or decline cookies. A privacy policy covers far more ground. It discloses every type of personal data your site collects (not just cookies), explains why you collect it, names the third parties that receive it, describes how long you keep it, and spells out the rights visitors have under the GDPR, CCPA, PIPEDA, and other laws. The banner and the privacy policy work together, but one does not substitute for the other.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Where should I display my privacy policy on a Wix site?</h3>
-        <p>At a minimum, link to the privacy policy from your site footer so it is accessible from every page. Beyond the footer, place a link next to the submit button on every form that collects personal data: contact forms, email signups, newsletter opt-ins, and account registration forms. If you use Wix Stores, add the policy to the checkout flow under Dashboard > Settings > eCommerce & Finance > Store policies. If you use Wix Bookings, include a link in the booking confirmation flow. The GDPR requires the policy to be available at the point of data collection, not just on a standalone page.</p>
+        <p>No. Another site's policy describes its own apps, payment providers and retention periods, so it will be wrong about yours, and copying it may also infringe its author's copyright. Generate one from your own answers instead.</p>
       </div>
     </div>
 
@@ -326,90 +366,42 @@ const modifiedDate = "2026-09-06";
     {
       "@type": "Question",
       "name": "Does Wix have a privacy policy generator?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Wix provides a cookie consent banner and GDPR-related dashboard toggles, but it does not generate a full privacy policy tailored to your site's data practices. You need either a third-party generator or a manually drafted policy to cover the GDPR, CCPA, and other applicable laws."
-      }
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Wix's Help Center states that Wix does not have an automatic privacy policy generator, and lists it as a feature request that is collecting votes. Wix offers a help article with example clauses, a cookie consent banner in Privacy & Cookies, and third-party apps in the App Market. For a complete policy, use a generator such as BuildPrivacyPolicy, which is free and needs no signup." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I create a privacy policy for my Wix website?",
+      "acceptedAnswer": { "@type": "Answer", "text": "List every Wix feature and app that collects visitor data (forms, store, bookings, email marketing, analytics and ad pixels), answer the generator's questions to match, and generate the policy. Then either paste it into a new blank page in the Wix Editor or Studio Editor, or link the free hosted URL, and add a Privacy Policy link to your site footer." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the best privacy policy generator for Wix?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Look for one that asks about your actual data practices rather than filling in a fixed template, covers the laws that apply to your visitors (GDPR, CCPA/CPRA, COPPA), gives you a hosted link as well as a copy you can paste into Wix, and doesn't lock the full policy behind a subscription. BuildPrivacyPolicy meets those criteria and is free; whichever tool you use, check that the output names your Wix apps and payment providers." }
     },
     {
       "@type": "Question",
       "name": "Do I need a privacy policy on my Wix website?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "In almost every case, yes. If your Wix site collects any personal data at all through contact forms, analytics, e-commerce transactions, email signups, or advertising pixels, the GDPR and CCPA require a published privacy policy. Wix's own Terms of Use also require you to comply with all applicable privacy laws."
-      }
+      "acceptedAnswer": { "@type": "Answer", "text": "Almost certainly, if your site collects any personal data. Contact forms, store checkouts, bookings, newsletter signups, analytics and ad pixels all count. Wix treats you as the controller under the GDPR and the business under the CCPA, and its CCPA guide says you must create a privacy policy suited to your business." }
     },
     {
       "@type": "Question",
-      "name": "How do I add a privacy policy to my Wix site?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Create a new page in the Wix Editor via Menus and Pages, name it Privacy Policy, paste your policy text into a Text or Embed HTML element, then link to that page from your site footer. For Wix Stores, also paste the policy text into Dashboard > Settings > eCommerce and Finance > Store policies so it appears during checkout."
-      }
+      "name": "Does the Wix cookie banner replace a privacy policy?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The cookie banner (provided through Usercentrics in Privacy & Cookies) asks visitors to accept or decline cookie categories and logs their consent. It doesn't explain what personal data you collect, why, who receives it or how long you keep it. Use both, and add your privacy policy link to the banner under Text labels > Links." }
     },
     {
       "@type": "Question",
-      "name": "Is a privacy policy generator free?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Some generators are free, others charge a monthly fee. BuildPrivacyPolicy is completely free with no signup, no payment, and no word limits. You can generate a policy, host it at no cost, and download it as HTML or plain text."
-      }
+      "name": "Where should the privacy policy go on a Wix site?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In the footer, so it is on every page; on the Wix Stores checkout through Checkout settings > Policies; next to the submit button on forms, using a checkbox field with a link; and in the cookie banner. Wix recommends the footer as the minimum." }
     },
     {
       "@type": "Question",
-      "name": "What privacy laws apply to Wix websites?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The applicable laws depend on where your visitors are, not where your business operates. If EU or UK residents visit your site, the GDPR applies. California visitors trigger the CCPA/CPRA. Canadian visitors bring PIPEDA into scope. Brazilian visitors are covered by the LGPD. If your site may be accessed by children under 13, COPPA applies regardless of where your business is based."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need a separate cookie policy for my Wix site?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Not necessarily, but detailed cookie disclosures are expected under the GDPR and ePrivacy Directive. At a minimum, your privacy policy should list the cookie categories your site uses, name the services that set them, and explain how visitors can manage preferences. Wix's built-in cookie banner handles consent, but the written disclosure belongs in your privacy policy."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What data does Wix collect automatically from visitors?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Wix Analytics logs IP addresses, browser type, operating system, referring URLs, pages visited, and session duration for every visitor. If you use Wix Stores, it also processes payment data, shipping addresses, and purchase history. Wix Bookings captures names, emails, phone numbers, and appointment times. All of this must be disclosed in your privacy policy."
-      }
+      "name": "Is Wix based in Israel, and does that matter for my policy?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Wix.com Ltd. is headquartered in Israel, and Wix's GDPR guide lists data centers in the United States, Ireland, South Korea, Taiwan and Israel. For your policy, the practical point is that visitor data may be stored outside the visitor's country, so include an international transfers section, especially if you have EU or UK visitors." }
     },
     {
       "@type": "Question",
       "name": "Can I copy a privacy policy from another Wix website?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. A privacy policy must reflect your site's specific data practices. Another Wix site may use different integrations, collect different data types, or serve visitors in different jurisdictions. A generator that asks questions about your specific setup produces a far more accurate document than copying from another site."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How often should I update my Wix privacy policy?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Review your privacy policy whenever you add a new integration, start collecting a new type of data, or expand to visitors in a new jurisdiction. At a minimum, audit it once a year. Update the last modified date and consider notifying subscribers when you make significant changes."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does Wix's cookie consent banner replace a privacy policy?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. The cookie consent banner handles one piece of compliance: asking visitors to accept or decline cookies. A privacy policy covers every type of personal data your site collects, explains why you collect it, names third parties that receive it, and spells out visitor rights under the GDPR, CCPA, PIPEDA, and other laws. The banner and the policy work together but one does not substitute for the other."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Where should I display my privacy policy on a Wix site?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Link to the privacy policy from your site footer so it is accessible from every page. Also place a link next to the submit button on every form that collects personal data. If you use Wix Stores, add the policy to the checkout flow. If you use Wix Bookings, include a link in the booking confirmation flow. The GDPR requires the policy to be available at the point of data collection."
-      }
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Another site's policy describes its own apps, payment providers and retention periods, so it will be wrong about yours, and copying it may also infringe its author's copyright. Generate one from your own answers instead." }
     }
   ]
 })} />
@@ -646,4 +638,53 @@ const modifiedDate = "2026-09-06";
   .copy-btn:hover {
     background: #2E5A8F;
   }
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 16px 0 20px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+  }
+  .table-scroll:focus {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+  }
+  .compare-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .compare-table thead th {
+    background: #F3F4F6;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 1px solid #E5E7EB;
+    border-right: 1px solid #E5E7EB;
+    vertical-align: bottom;
+  }
+  .compare-table tbody th {
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+    color: #111827;
+    background: #F9FAFB;
+    border-top: 1px solid #E5E7EB;
+    border-right: 1px solid #E5E7EB;
+    vertical-align: top;
+    width: 190px;
+  }
+  .compare-table td {
+    padding: 10px 12px;
+    border-top: 1px solid #E5E7EB;
+    border-right: 1px solid #E5E7EB;
+    color: #374151;
+    vertical-align: top;
+  }
+  .compare-table th:last-child,
+  .compare-table td:last-child {
+    border-right: none;
 </style>
