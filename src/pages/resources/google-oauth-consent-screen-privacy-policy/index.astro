@@ -2,10 +2,10 @@
 import Layout from '../../../layouts/Layout.astro';
 import RelatedGuides from '../../../components/RelatedGuides.astro';
 
-const title = "Google OAuth Consent Screen Privacy Policy Requirements";
-const description = "What Google's OAuth verification requires your privacy policy to say and where to host it, plus the Limited Use disclosure for sensitive and restricted scopes.";
+const title = "Google OAuth Consent Screen Privacy Policy: Field Guide";
+const description = "Every Google OAuth consent screen field in order, where the privacy policy URL goes, what Google checks about it, and the disclosures verification requires.";
 const publishDate = "2026-11-01";
-const modifiedDate = "2026-12-10";
+const modifiedDate = "2026-12-25";
 ---
 
 <Layout title={title} description={description}>
@@ -23,25 +23,63 @@ const modifiedDate = "2026-12-10";
 <article class="page-container">
   <div class="page-card">
     <p class="breadcrumb"><a href="/">Home</a> &rsaquo; Resources</p>
-    <h1>Google OAuth Consent Screen Privacy Policy: What Verification Requires</h1>
-    <p class="last-updated">Published November 1, 2026 &middot; Checked against Google's OAuth App Verification Help Center and API Services User Data Policy on that date</p>
+    <h1>Google OAuth Consent Screen Privacy Policy: Every Field and What Google Checks</h1>
+    <p class="last-updated">Published November 1, 2026 &middot; Updated December 25, 2026 &middot; Checked against Google's Manage OAuth App Branding help page, App Privacy Policy guide and API Services User Data Policy</p>
 
-    <p>Every public app that asks for Google user data through OAuth must list a privacy policy URL in its <strong>OAuth consent screen</strong> configuration in the Google Cloud Console. To pass verification, that policy must disclose how your app <strong>accesses, uses, stores and shares Google user data</strong>, be hosted on the same verified domain as your homepage, be linked from that homepage with the identical URL, and, for sensitive or restricted scopes, show that your use of the data meets Google's <strong>Limited Use</strong> requirements.</p>
+    <p>On the Google OAuth consent screen, the privacy policy URL goes in the <strong>Application privacy policy link</strong> field, under <strong>App domain</strong> on the <strong>Branding</strong> page of Google Auth Platform in the Google Cloud Console. Google requires it for every external app in production. To pass review, the policy must sit on the same verified domain as your <strong>Application home page</strong>, that homepage must link to the identical URL, and the page must say how your app <strong>accesses, uses, stores and shares Google user data</strong>. Apps with sensitive or restricted scopes must also show they follow Google's <strong>Limited Use</strong> requirements.</p>
 
-    <p>Below: the Google document behind each rule, the findings reviewers send back, and a disclosure block to adapt. Not legal advice.</p>
+    <p>Below: each consent screen field in the order the console shows it, the checks Google runs on the privacy policy URL, what the policy itself must say, and a sample to adapt. Not legal advice.</p>
 
     <nav class="toc">
       <p class="toc-title">Contents</p>
       <ol>
+        <li><a href="#fields">Every OAuth Consent Screen Field, in Order</a></li>
+        <li><a href="#privacy-url">Where the Privacy Policy URL Goes and What Google Checks</a></li>
         <li><a href="#when-required">When Verification Is Required and Which Scopes Trigger It</a></li>
         <li><a href="#what-to-state">What the Privacy Policy Must State</a></li>
-        <li><a href="#hosting-rules">Hosting Rules and Why Submissions Fail Them</a></li>
         <li><a href="#limited-use">The Limited Use Disclosure</a></li>
         <li><a href="#sample-policy">Sample Privacy Policy for Google OAuth Verification You Can Copy</a></li>
         <li><a href="#how-to-generate">How to Generate a Privacy Policy for OAuth Verification</a></li>
         <li><a href="#faq">Frequently Asked Questions</a></li>
       </ol>
     </nav>
+
+    <h2 id="fields">Every OAuth Consent Screen Field, in Order</h2>
+
+    <p>The first time you open Google Auth Platform, a <strong>Get started</strong> wizard asks for four things: <strong>App Information</strong> (app name and user support email), <strong>Audience</strong>, <strong>Contact Information</strong>, and <strong>Finish</strong>, where you agree to the Google API Services User Data Policy. Google notes that you can enter placeholder details before release, but you cannot delete a consent screen once it exists. After the wizard, the fields you fill in for review live on the <strong>Branding</strong> page, in this order:</p>
+
+    <ol class="field-list">
+      <li><strong>App name.</strong> The name users see when your app asks for access. Google wants a name that "distinctively represents your business" and rejects names that use Google's or another company's brand, or generic words like "app". Use the exact name that appears on your homepage and in your privacy policy, because a mismatch triggers the "not associated with your application/brand" finding. The name is shown on the consent screen only after your brand is verified.</li>
+      <li><strong>User support email.</strong> Required, and shown to users on the consent screen. It must be your own Google account email or a Google Group you manage. Put a monitored address here, not a personal inbox you will leave behind.</li>
+      <li><strong>App logo.</strong> Optional. Google asks for a square image that represents the app, no larger than 1&nbsp;MB, in JPG, PNG or BMP, with 120&nbsp;&times;&nbsp;120&nbsp;px giving the best display. For an external app in production, uploading a new logo sends the brand through verification again, so add it before you submit rather than after approval.</li>
+      <li><strong>App domain: Application home page.</strong> A public page on a domain you own and have verified, describing what the app does. Google says it "can not be only a login page", and it must link to your privacy policy.</li>
+      <li><strong>App domain: Application privacy policy link.</strong> The full URL of your privacy policy, on the same domain as the home page. <a href="#privacy-url">The next section</a> lists every check Google runs on it.</li>
+      <li><strong>App domain: Application terms of service link.</strong> Optional on the form, but Google's homepage rules expect a link to terms, so publish a terms page on the same domain if you have one.</li>
+      <li><strong>Authorized domains.</strong> Every domain used in the three links above, and in your OAuth clients' redirect URIs and JavaScript origins, must be added here first. Add the top private domain, such as <code>yourapp.com</code>, and verify it in Google Search Console with an account that is an owner or editor on the Cloud project.</li>
+      <li><strong>Developer contact information.</strong> One or more email addresses where Google sends notices about your project, including verification requests and policy warnings. Users do not see them. Keep them current: a dead address is how teams miss a review deadline.</li>
+    </ol>
+
+    <p>Three more pages complete the setup. <strong>Audience</strong> holds the user type (Internal for Google Workspace organizations, External for everyone else), the publishing status (Testing or In production) and, while you are testing, the list of test users. <strong>Data Access</strong> is where you add every scope your app requests. <strong>Verification Center</strong> shows review status and is where you submit for brand or app verification.</p>
+
+    <p>Google publishes your branding only after review. A <strong>compliant</strong> verification result stays valid for 7 days; if you do not click <strong>Publish branding</strong> in that window, the status changes to Need to re-verify. Branding cannot be edited while a verification is in progress, and changing the app name, logo or any of the application URLs on a verified brand creates a new draft that may need verification again.</p>
+
+    <h2 id="privacy-url">Where the Privacy Policy URL Goes and What Google Checks</h2>
+
+    <p>Paste the URL into <strong>Branding</strong> &rsaquo; <strong>App domain</strong> &rsaquo; <strong>Application privacy policy link</strong>, then save. (Older console layouts kept the same field under APIs &amp; Services &rsaquo; OAuth consent screen.) Google's branding requirements and its App Privacy Policy guide then check the URL against these rules:</p>
+
+    <ol>
+      <li><strong>It is on an authorized, verified domain.</strong> The domain appears under Authorized domains and is verified in Search Console. Google's preferred setup is the same domain as your homepage; a policy on another domain you have verified, or a parent organization's policy that names your app or its developer, are the accepted alternatives.</li>
+      <li><strong>Your homepage links to it, and the link matches.</strong> The link on the homepage must point to the same URL you entered, character for character, including <code>https://</code> and any trailing slash.</li>
+      <li><strong>It is not your homepage.</strong> Entering the homepage URL in both fields returns "The privacy policy URL you gave us is the same as your homepage URL". Give the policy its own page, such as <code>/privacy</code>.</li>
+      <li><strong>It loads for anyone.</strong> A timeout, error page or sign-in redirect returns "The provided privacy policy URL is unresponsive". Open it in a private browser window to test. The Cloud Console warning "Make sure your home page includes a link to your privacy policy" is often traced, in Stack Overflow and r/googlecloud threads, to a homepage link that only renders after sign-in.</li>
+      <li><strong>It is an HTML page.</strong> Google wants the policy in the body of a dedicated web page; PDFs, documents and other embedded files return "Your privacy policy is improperly formatted".</li>
+      <li><strong>It names your app or organization.</strong> A policy that never mentions the app, or uses a different name from the consent screen, returns "Your privacy policy does not appear to be associated with your application/brand". Google also says not to submit a template, example or sample policy.</li>
+      <li><strong>It covers the data your scopes reach.</strong> Reviewers read the policy against the scopes on your Data Access page, which is where the five content findings in <a href="#what-to-state">the checklist below</a> come from.</li>
+    </ol>
+
+    <p>Rule 1 is the one third-party hosted policies fail. A policy on a generator's domain, including the free hosted URL from <a href="https://buildprivacypolicy.com/">our privacy policy generator</a>, works for app store listings but sits outside your verified domain. For Google OAuth, use the generator's <strong>Download HTML</strong> option and publish the policy on your own site.</p>
+
+    <p>Keep the URL stable once it is approved. Because changing an application URL on a verified brand can send it back through verification, update the text at the same address when you add scopes or features. If you must move the policy, change the homepage link and the Branding field in the same release, then use <strong>Prepare for verification</strong> and <strong>Submit for verification</strong> as Google's guide describes.</p>
 
     <h2 id="when-required">When Verification Is Required and Which Scopes Trigger It</h2>
 
@@ -90,30 +128,6 @@ const modifiedDate = "2026-12-10";
 
     <p>The <strong>Google API Services User Data Policy</strong> adds that a secondary purpose must be disclosed alongside the primary one, and that before accessing new data types or using data in undisclosed ways you must <strong>update the policy and prompt users to consent</strong>. And the policy must be clearly your own: "Do not submit a template, example, or sample privacy policy."</p>
 
-    <h2 id="hosting-rules">Hosting Rules and Why Submissions Fail Them</h2>
-
-    <p>Google's brand verification requirements set where the policy lives:</p>
-
-    <ul>
-      <li>The policy must be <strong>hosted within the domain that hosts your homepage</strong>, and that domain must be <strong>verified in Google Search Console</strong> by an account listed as an owner or editor on the Cloud project. Every domain under <strong>Authorized domains</strong> needs this verification.</li>
-      <li>Your <strong>homepage must link to the policy</strong>, and that link must match the URL entered on the consent screen.</li>
-      <li>The homepage must describe what your app does; it <strong>cannot be only a login page</strong>.</li>
-      <li>The policy must be current and load for a reviewer with no account in your app: a public page with no sign-in wall.</li>
-    </ul>
-
-    <p>The named findings show how submissions fail these rules:</p>
-
-    <ul>
-      <li><strong>"The provided privacy policy URL is unresponsive"</strong>: the page times out, returns an error, or redirects to a sign-in screen.</li>
-      <li><strong>"The privacy policy URL you gave us is the same as your homepage URL"</strong>: the policy needs its own page, such as <code>/privacy</code>.</li>
-      <li><strong>"Your privacy policy does not appear to be associated with your application/brand"</strong>: the policy never names the app, or carries a different name from the consent screen.</li>
-      <li><strong>"Your privacy policy is improperly formatted"</strong>: the policy cannot be read as a normal page, for example a file download or an image of text.</li>
-    </ul>
-
-    <p>The Cloud Console's warning "Make sure your home page includes a link to your privacy policy" is usually traced, in Stack Overflow and r/googlecloud threads, to a link that renders only after sign-in or a policy on a different domain.</p>
-
-    <p>That second cause catches third-party hosted policies. A policy hosted on a generator's domain, including the free hosted URL from <a href="https://buildprivacypolicy.com/">our privacy policy generator</a>, works for app store listings but sits outside your verified domain. For Google OAuth, use the generator's <strong>Download HTML</strong> option and publish the policy on your own site.</p>
-
     <h2 id="limited-use">The Limited Use Disclosure</h2>
 
     <p>Apps granted sensitive or restricted scopes must follow the Limited Use requirements of the User Data Policy. They apply to raw data from those scopes and to anything aggregated, anonymized or derived from it:</p>
@@ -125,46 +139,7 @@ const modifiedDate = "2026-12-10";
       <li>Never transfer or sell it to <strong>advertising platforms, data brokers or information resellers</strong>, use it to <strong>serve ads</strong> (including retargeting and interest-based ads), or use it to determine <strong>creditworthiness</strong> or for lending.</li>
     </ul>
 
-    <p>Google also wants an explicit statement that you comply. The <strong>Google Workspace user data and developer policy</strong> asks for "an affirmative or other similar statement" in your app or on your website, for example a homepage link to a dedicated page or to your privacy policy, and gives this wording: "The use of information received from Google Workspace scopes will adhere to the Google User Data Policy, including the Limited Use requirements." For scopes outside Workspace, developers commonly write "Google APIs" in place of "Google Workspace scopes", as in the block below.</p>
-
-    <p>The block combines that statement with the five disclosures from the earlier sections. Replace the bracketed items, list only the scopes you request, and delete any line that does not apply.</p>
-
-    <div class="disclosure-block">
-      <p class="disclosure-label">Google user data section (copy and edit)</p>
-<pre>Google User Data
-
-When you connect your Google Account to [App name], we request
-access to the following Google user data:
-- [e.g. Read-only access to your Google Calendar events
-  (https://www.googleapis.com/auth/calendar.readonly)]
-- [Your name, email address and profile picture (openid, email,
-  profile)]
-
-How we use it. We use this data only to [show your schedule on
-the Planner screen and sync changes you make back to Google
-Calendar]. We do not use Google user data for advertising
-[, and we do not use it to train generalized AI models].
-
-Sharing. We do not sell Google user data. We share it only with
-[cloud hosting provider], which processes it on our behalf to run
-[App name], or where required by law. [Name any other recipient
-and why.]
-
-Protection. Google user data is encrypted in transit (TLS) and at
-rest. Access is limited to [roles] who need it to operate the
-service.
-
-Retention and deletion. We keep Google user data for [period /
-as long as your account is connected]. You can remove [App name]'s
-access at any time at https://myaccount.google.com/permissions and
-request deletion of stored data by [emailing privacy@yourapp.com
-/ using Settings &gt; Delete account]. We delete it within [N]
-days of your request.
-
-Limited Use. [App name]'s use and transfer of information
-received from Google APIs will adhere to the Google API Services
-User Data Policy, including the Limited Use requirements.</pre>
-    </div>
+    <p>Google also wants an explicit statement that you comply. The <strong>Google Workspace user data and developer policy</strong> asks for "an affirmative or other similar statement" in your app or on your website, for example a homepage link to a dedicated page or to your privacy policy, and gives this wording: "The use of information received from Google Workspace scopes will adhere to the Google User Data Policy, including the Limited Use requirements." For scopes outside Workspace, developers commonly write "Google APIs" in place of "Google Workspace scopes", as in section 10 of the sample below.</p>
 
     <p>The rest of the policy still needs your other data, cookies and user rights; <a href="/resources/how-to-write-privacy-policy-for-app/">the full structure of an app privacy policy</a> covers those. If the site also runs Google Ads tags, put the <a href="/resources/google-ads-remarketing-privacy-policy/">advertising cookie and opt-out wording Google's ad products require</a> in a separate section, since Limited Use forbids using OAuth data for ads. To compare Google's review with Apple, Chrome and Slack, see <a href="/resources/platform-privacy-policy-requirements/">which developer platforms require a privacy policy URL</a>.</p>
 
@@ -315,17 +290,13 @@ User Data Policy, including the Limited Use requirements.
     <p>If you would rather not rewrite a sample by hand, <a href="/">the free generator</a> builds the general policy from your answers, and you add the Google user data section on top. Google wants the policy on your own verified domain, so the path below ends with the downloaded HTML file, not the free hosted URL.</p>
 
     <ol>
-      <li><strong>Fill in App Basics.</strong> Enter the same app name your consent screen shows, since a mismatch is what triggers the "not associated with your application/brand" finding. Under Platforms select <strong>Web App / PWA</strong>, plus Android or iOS if those clients also sign in with Google, and choose <strong>Login / account-based</strong> as the app profile.</li>
+      <li><strong>Fill in App Basics.</strong> Enter the same app name your consent screen shows. Under Platforms select <strong>Web App / PWA</strong>, plus Android or iOS if those clients also sign in with Google, and choose <strong>Login / account-based</strong> as the app profile.</li>
       <li><strong>Describe accounts and data.</strong> Under Audience &amp; Accounts, pick <strong>Third-party login only</strong> if Google sign-in is the only way in. Under Data Collection, select the data types your scopes expose, such as Name, Email, Calendar or Files/docs, and add <strong>Auth provider</strong> and <strong>Cloud hosting</strong> as recipients.</li>
       <li><strong>Answer SDKs, ads and AI accurately.</strong> Select <strong>Social Login</strong> or <strong>Firebase Auth</strong> if your sign-in runs through them. If the app shows personalized ads or remarketing, say so here, and make sure the Google section you add later states that Google user data is excluded. For AI features, choose the option that matches whether a provider may train on the data.</li>
       <li><strong>Finish Security &amp; Retention and generate.</strong> Choose the retention option that matches what you do with tokens and cached Google data, tick the four confirmations, and click <strong>Generate Privacy Policy</strong>.</li>
-      <li><strong>Download HTML and add the Google section.</strong> On the results screen, click <strong>Download HTML</strong>. The form has no field for OAuth scopes, so paste in the Google user data and Limited Use wording from the <a href="#sample-policy">sample above</a> or the <a href="#limited-use">shorter block in the Limited Use section</a>, edited to list your scopes.</li>
-      <li><strong>Publish it on your verified domain.</strong> Upload the page to its own path, such as <code>https://yourapp.com/privacy</code>, on the domain verified in Google Search Console. Link it from your homepage and from inside the app, then open it in a private browser window to confirm it loads without signing in.</li>
-      <li><strong>Paste the URL into the consent screen configuration.</strong> In the Google Cloud Console, open <strong>Google Auth Platform</strong> &rsaquo; <strong>Branding</strong>. In the <strong>App domain</strong> section, paste the policy URL into <strong>Application privacy policy link</strong> and the homepage that links to it into <strong>Application home page</strong>. Confirm the domain appears under <strong>Authorized domains</strong>, then save. Older console layouts kept the same fields under APIs &amp; Services &rsaquo; OAuth consent screen.</li>
-      <li><strong>Submit for review.</strong> Declare every scope on the <strong>Data Access</strong> page, then track the review in the <strong>Verification Center</strong>. Sensitive and restricted scopes also need the scope justifications and demonstration video covered in <a href="#when-required">the scope table above</a>.</li>
+      <li><strong>Download HTML and add the Google section.</strong> On the results screen, click <strong>Download HTML</strong>. The form has no field for OAuth scopes, so paste in sections 1 to 6 and 10 of the <a href="#sample-policy">sample above</a> where they cover Google user data, edited to list your scopes.</li>
+      <li><strong>Publish, link and paste the URL.</strong> Upload the page to its own path on your verified domain, link it from your homepage, then enter it in the consent screen's privacy policy field and run through <a href="#privacy-url">the seven checks</a> before you submit from the Verification Center.</li>
     </ol>
-
-    <p>The URL you paste must match the homepage link character for character, including <code>https://</code> and any trailing slash. If you later move the policy, update the Branding page in the same release so the two never disagree.</p>
 
     <RelatedGuides currentSlug="resources/google-oauth-consent-screen-privacy-policy" />
 
@@ -334,21 +305,31 @@ User Data Policy, including the Limited Use requirements.
     <div class="faq-list">
       <div class="faq-item">
         <h3>What is the Google OAuth consent screen?</h3>
-        <p>It is the page Google shows when your app asks a user for access to data in their Google Account. It displays your app's name, the access you are requesting, and links to your privacy policy and terms of service, and the user approves or denies the request there. You set it up in the Google Cloud Console, which is where the privacy policy URL field lives.</p>
+        <p>It is the page Google shows when your app asks a user for access to data in their Google Account. It displays your app's name, the access you are requesting, and links to your privacy policy and terms of service, and the user approves or denies the request there. You set it up on the Branding, Audience and Data Access pages of Google Auth Platform in the Google Cloud Console.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How do I get a privacy policy URL for the OAuth consent screen?</h3>
+        <p>Write or generate a policy that covers the Google user data your scopes access, publish it as an HTML page at its own address on your own verified domain, such as https://yourapp.com/privacy, and link to it from your homepage. That page's address is the URL you paste into the Application privacy policy link field. A URL hosted on another company's domain will not pass Google's same-domain check.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How do I comply with Google's OAuth 2.0 policies?</h3>
+        <p>Give accurate branding on the consent screen, request only the scopes your features need, publish a homepage and privacy policy on a verified domain you own, follow the API Services User Data Policy and its Limited Use rules, and submit for verification when your scopes or audience require it. Google can restrict or suspend apps that break these policies.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Is OAuth obsolete?</h3>
+        <p>No. OAuth 2.0 is the protocol Google's APIs use for authorization today, and Google's sign-in builds on it with OpenID Connect. What has been retired are older flows, such as OAuth 1.0 and Google's out-of-band copy-and-paste flow, so new apps should use the redirect or loopback flows Google documents.</p>
       </div>
 
       <div class="faq-item">
         <h3>Is Google OAuth safe?</h3>
         <p>For users, OAuth means your app never sees their Google password: it receives a token limited to the scopes they approved, and they can revoke it at any time from their Google Account's permissions page. For developers, safety depends on requesting the narrowest scopes, storing tokens securely and, for restricted scopes, passing Google's annual security assessment.</p>
       </div>
-
-      <div class="faq-item">
-        <h3>Why is it a bad idea to use OAuth 2.0 for authentication?</h3>
-        <p>OAuth 2.0 on its own is an authorization protocol: an access token proves permission to call an API, not who the user is, so signing users in with an access token alone invites token-substitution mistakes. Google's sign-in uses OpenID Connect, which adds a signed ID token your app can verify. Requesting only openid, email and profile also keeps you in non-sensitive scopes.</p>
-      </div>
     </div>
 
-    <p class="disclaimer-note">This page summarizes Google's policies as of the date above; it is not legal advice. Sources: <a href="https://support.google.com/cloud/answer/13463073" rel="nofollow">OAuth App Verification Help Center</a>, <a href="https://support.google.com/cloud/answer/13464321" rel="nofollow">Verification requirements</a>, <a href="https://support.google.com/cloud/answer/13464323" rel="nofollow">When is verification not needed</a>, <a href="https://support.google.com/cloud/answer/13464325" rel="nofollow">Restricted scopes</a>, <a href="https://support.google.com/cloud/answer/13806988" rel="nofollow">App Privacy Policy quick reference guide</a>, <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="nofollow">Google API Services User Data Policy</a>, <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy" rel="nofollow">Google Workspace user data and developer policy</a>.</p>
+    <p class="disclaimer-note">This page summarizes Google's policies as of the date above; it is not legal advice. Sources: <a href="https://support.google.com/cloud/answer/15549049" rel="nofollow">Manage OAuth App Branding</a>, <a href="https://developers.google.com/workspace/guides/configure-oauth-consent" rel="nofollow">Configure the OAuth consent screen</a>, <a href="https://developers.google.com/identity/protocols/oauth2/policies" rel="nofollow">OAuth 2.0 Policies</a>, <a href="https://support.google.com/cloud/answer/13463073" rel="nofollow">OAuth App Verification Help Center</a>, <a href="https://support.google.com/cloud/answer/13464323" rel="nofollow">When is verification not needed</a>, <a href="https://support.google.com/cloud/answer/13464325" rel="nofollow">Restricted scopes</a>, <a href="https://support.google.com/cloud/answer/13806988" rel="nofollow">App Privacy Policy quick reference guide</a>, <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="nofollow">Google API Services User Data Policy</a>, <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy" rel="nofollow">Google Workspace user data and developer policy</a>.</p>
 
   </div>
 </article>
@@ -357,7 +338,7 @@ User Data Policy, including the Limited Use requirements.
 <script type="application/ld+json" set:html={JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Google OAuth Consent Screen Privacy Policy: What Verification Requires",
+  "headline": "Google OAuth Consent Screen Privacy Policy: Every Field and What Google Checks",
   "description": description,
   "datePublished": publishDate,
   "dateModified": modifiedDate,
@@ -386,7 +367,31 @@ User Data Policy, including the Limited Use requirements.
       "name": "What is the Google OAuth consent screen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It is the page Google shows when your app asks a user for access to data in their Google Account. It displays your app's name, the access you are requesting, and links to your privacy policy and terms of service, and the user approves or denies the request there. You set it up in the Google Cloud Console, which is where the privacy policy URL field lives."
+        "text": "It is the page Google shows when your app asks a user for access to data in their Google Account. It displays your app's name, the access you are requesting, and links to your privacy policy and terms of service, and the user approves or denies the request there. You set it up on the Branding, Audience and Data Access pages of Google Auth Platform in the Google Cloud Console."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get a privacy policy URL for the OAuth consent screen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Write or generate a policy that covers the Google user data your scopes access, publish it as an HTML page at its own address on your own verified domain, such as https://yourapp.com/privacy, and link to it from your homepage. That page's address is the URL you paste into the Application privacy policy link field. A URL hosted on another company's domain will not pass Google's same-domain check."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I comply with Google's OAuth 2.0 policies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Give accurate branding on the consent screen, request only the scopes your features need, publish a homepage and privacy policy on a verified domain you own, follow the API Services User Data Policy and its Limited Use rules, and submit for verification when your scopes or audience require it. Google can restrict or suspend apps that break these policies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is OAuth obsolete?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. OAuth 2.0 is the protocol Google's APIs use for authorization today, and Google's sign-in builds on it with OpenID Connect. What has been retired are older flows, such as OAuth 1.0 and Google's out-of-band copy-and-paste flow, so new apps should use the redirect or loopback flows Google documents."
       }
     },
     {
@@ -395,14 +400,6 @@ User Data Policy, including the Limited Use requirements.
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "For users, OAuth means your app never sees their Google password: it receives a token limited to the scopes they approved, and they can revoke it at any time from their Google Account's permissions page. For developers, safety depends on requesting the narrowest scopes, storing tokens securely and, for restricted scopes, passing Google's annual security assessment."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why is it a bad idea to use OAuth 2.0 for authentication?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "OAuth 2.0 on its own is an authorization protocol: an access token proves permission to call an API, not who the user is, so signing users in with an access token alone invites token-substitution mistakes. Google's sign-in uses OpenID Connect, which adds a signed ID token your app can verify. Requesting only openid, email and profile also keeps you in non-sensitive scopes."
       }
     }
   ]
@@ -653,6 +650,9 @@ User Data Policy, including the Limited Use requirements.
     padding: 1px 4px;
     border-radius: 3px;
     font-size: 13px;
+  }
+  .field-list li {
+    margin-bottom: 12px;
   }
   .disclaimer-note {
     font-size: 13px !important;
