@@ -1,0 +1,509 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import RelatedGuides from '../../../components/RelatedGuides.astro';
+
+const title = "Discord Bot Terms of Service: Free Template & What to Include";
+const description = "How to write a Terms of Service for your Discord bot: where Discord asks for the URL, the sections to cover, a copy-ready template, and free hosting options.";
+const publishDate = "2026-12-29";
+const modifiedDate = "2026-12-29";
+---
+
+<Layout title={title} description={description}>
+
+<div class="sticky-header">
+  <div class="header-left">
+    <a href="/" class="logo-link">
+      <svg class="logo-icon" width="28" height="28" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="28" fill="#1E3A5F"/><path d="M64 24C64 24 40 34 32 38V62C32 82 46 98 64 104C82 98 96 82 96 62V38C88 34 64 24 64 24Z" fill="#2E5A8F" stroke="#5B9BD5" stroke-width="2.5"/><path d="M52 64L60 72L78 54" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="logo-text">BuildPrivacyPolicy</span>
+    </a>
+  </div>
+</div>
+
+<main>
+<article class="page-container">
+  <div class="page-card">
+    <p class="breadcrumb"><a href="/">Home</a> &rsaquo; Resources</p>
+    <h1>Discord Bot Terms of Service: What to Include and a Free Template</h1>
+    <p class="last-updated">Published December 29, 2026</p>
+
+    <p>A Discord bot Terms of Service is the agreement between you and the people who use your bot: what they may and may not do with it, what you promise (and don't promise) about uptime, how you can cut off abusers, and where your liability stops. To make one, describe what the bot does, set acceptable-use rules, add availability and liability disclaimers, point to your privacy policy for anything about data, explain termination, and give a contact. Then host it at a public HTTPS URL and paste that link into the <strong>Terms of Service URL</strong> field under <strong>General Information</strong> in the Discord Developer Portal.</p>
+
+    <p>One note up front: BuildPrivacyPolicy generates privacy policies, not terms of service. The sample below is a template you edit yourself.</p>
+
+    <nav class="toc">
+      <p class="toc-title">Contents</p>
+      <ol>
+        <li><a href="#where-discord-asks">Where Discord Asks for Your Terms of Service URL</a></li>
+        <li><a href="#why-discord-requires">Why Discord Expects a Terms of Service From Every App</a></li>
+        <li><a href="#what-to-cover">What a Discord Bot Terms of Service Must Cover</a></li>
+        <li><a href="#tos-vs-privacy-policy">Terms of Service vs. Privacy Policy: Why Discord Wants Both</a></li>
+        <li><a href="#sample-tos">Sample Discord Bot Terms of Service You Can Copy</a></li>
+        <li><a href="#hosting">Where to Host Both URLs for Free</a></li>
+        <li><a href="#faq">Frequently Asked Questions</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="where-discord-asks">Where Discord Asks for Your Terms of Service URL</h2>
+
+    <p>There are three places the URL matters, and all of them read from the same field.</p>
+
+    <ul>
+      <li><strong>Developer Portal app settings.</strong> Open <a href="https://discord.com/developers/applications" rel="nofollow">discord.com/developers/applications</a>, pick your application, and stay on the <strong>General Information</strong> tab. Below the name and description you will find two link fields side by side: <strong>Terms of Service URL</strong> and <strong>Privacy Policy URL</strong>. Discord stores them on your application as <code>terms_of_service_url</code> and <code>privacy_policy_url</code>.</li>
+      <li><strong>Bot verification.</strong> Once your bot reaches 100 servers it has to be verified to keep joining new ones, and the reviewer checks both links together. A Terms of Service URL that is blank, returns an error, or redirects to your homepage holds the application up just as a broken privacy policy link would.</li>
+      <li><strong>App Directory listing.</strong> Discovery is only open to verified apps, and the listing settings ask for both documents. Discord describes the Terms of Service there as an agreement "between you and users governing the use of your app" and warns against harmful language in it, so reviewers do read it.</li>
+    </ul>
+
+    <p>Whatever URL you enter, test it in a private browser window with no saved logins. It should load the terms directly over HTTPS, not a login wall, a file download, or a page with a "Terms" link somewhere in the footer.</p>
+
+    <h2 id="why-discord-requires">Why Discord Expects a Terms of Service From Every App</h2>
+
+    <p>Discord's <a href="https://support-dev.discord.com/hc/articles/8562894815383" rel="nofollow">Developer Terms of Service</a> are blunt about privacy: you must provide and follow a privacy policy for your application and keep a public, up-to-date link to it in the Developer Portal. The wording on your own terms is different. It says that <em>if</em> you have a separate terms of service for your users, that agreement is solely between you and them, Discord carries no responsibility under it, and it cannot override or contradict Discord's own Terms.</p>
+
+    <p>So the written rule makes the privacy policy mandatory, and the ToS is something you add. In practice, every app ends up needing one anyway:</p>
+
+    <ul>
+      <li><strong>Discord's terms don't protect you.</strong> Discord's terms govern Discord. The Developer Terms state that Discord is not bound by any terms attached to your app, and nothing in them limits what a user can claim against you as the bot's operator. Your own terms are the only document that does that.</li>
+      <li><strong>The review process asks for it.</strong> The ToS field sits right next to the privacy policy field, and verification and the App Directory check both links. Developers who leave it blank find that out at exactly the wrong moment: when the bot hits the server cap.</li>
+    </ul>
+
+    <h2 id="what-to-cover">What a Discord Bot Terms of Service Must Cover</h2>
+
+    <p>Each of these sections should be present, even if it's only a sentence or two.</p>
+
+    <ul>
+      <li><strong>Acceptance and scope.</strong> Name the bot and say that adding it to a server or using its commands means agreeing to the terms. Server owners accept them on behalf of the server when they invite it.</li>
+      <li><strong>Eligibility and Discord's rules.</strong> Users must meet Discord's minimum age (13, or older where local law requires) and must follow <a href="https://discord.com/terms" rel="nofollow">Discord's Terms of Service</a> and Community Guidelines while using the bot.</li>
+      <li><strong>Acceptable use.</strong> No spamming commands, deliberately triggering errors, exploiting bugs, automating the bot from another bot, getting around rate limits, or using it to harass people or spread illegal content. Server admins are responsible for how they configure it in their server.</li>
+      <li><strong>Uptime and availability.</strong> The bot is provided "as is". It may go offline, slow down, lose features, or lose stored data without notice.</li>
+      <li><strong>Data handling, by reference.</strong> Don't describe data collection in the ToS. One sentence pointing to your privacy policy keeps the two documents from contradicting each other.</li>
+      <li><strong>Paid features, if any.</strong> If you sell premium features, state what buyers get, how renewals and cancellation work, and your refund rules.</li>
+      <li><strong>Termination.</strong> You can block any user or server from the bot at any time, for breaking the terms or for no stated reason. Users can stop at any time by removing the bot or no longer using it.</li>
+      <li><strong>Disclaimers and limitation of liability.</strong> No warranties, and no liability for indirect damages, lost data, or anything other users do with the bot in a server.</li>
+      <li><strong>Relationship to Discord.</strong> Say the bot is not affiliated with or endorsed by Discord, and that Discord's Terms come first if anything conflicts. Discord's Developer Terms require that your terms not contradict theirs.</li>
+      <li><strong>Changes and contact.</strong> How you'll announce updates (a support server channel works), the "last updated" date, and an email or support server where people can reach you.</li>
+    </ul>
+
+    <h2 id="tos-vs-privacy-policy">Terms of Service vs. Privacy Policy: Why Discord Wants Both</h2>
+
+    <p>The two documents answer different questions, which is why the Developer Portal has a separate field for each.</p>
+
+    <ul>
+      <li><strong>Terms of Service: the rules.</strong> What users may do with the bot, what you guarantee, and how disputes and bans work. It mostly protects you.</li>
+      <li><strong>Privacy policy: the data.</strong> Which user IDs, server IDs, message content, and other data the bot receives or stores, why, who else gets it, how long you keep it, and how users can ask for deletion. It mostly protects users, and it's the one Discord's Developer Terms and laws like GDPR and CCPA actually require.</li>
+    </ul>
+
+    <p>Many GitHub bot templates put both in one file, with a "Terms of Service" heading followed by a "Privacy Policy" heading. Discord doesn't forbid that, but two separate URLs are cleaner. Each portal field then points to the right document, and you can update your data practices without touching the rules. For what Discord expects inside the privacy half, including privileged intents and what verification checks, see our <a href="/resources/discord-bot-privacy-policy/">guide to Discord bot privacy policies</a>.</p>
+
+    <p>The same split applies on other chat platforms. Telegram bots also handle message data and are better served by a dedicated policy, covered in our <a href="/resources/telegram-bot-privacy-policy/">Telegram bot privacy guide</a>. For a side-by-side view of what each developer platform demands, see the <a href="/resources/platform-privacy-policy-requirements/">platform requirements comparison</a>.</p>
+
+    <h2 id="sample-tos">Sample Discord Bot Terms of Service You Can Copy</h2>
+
+    <p>This template is for a free, general-purpose bot. Replace everything in brackets, delete clauses that don't apply, and add a paid-features section if you sell anything. It's a starting point, not legal advice. If your bot handles payments or sensitive data, have a lawyer review the final version.</p>
+
+    <div class="copy-block">
+      <div class="copy-block-header">
+        <span class="copy-block-label">Sample Terms of Service — ready to copy</span>
+      </div>
+      <div class="copy-block-body" id="sample-policy-text">
+<p><strong>Terms of Service for [Your Bot Name]</strong></p>
+<p><em>Last updated: [Date]</em></p>
+
+<p><strong>1. Acceptance of These Terms</strong></p>
+<p>These Terms govern your use of the [Your Bot Name] Discord bot ("the Bot"), operated by [Your Name / Organization] ("we," "us"). By adding the Bot to a server or using any of its commands, you agree to these Terms. If you add the Bot to a server, you accept these Terms on behalf of that server.</p>
+
+<p><strong>2. Eligibility and Discord's Rules</strong></p>
+<p>You must meet Discord's minimum age requirement in your country and must follow Discord's Terms of Service and Community Guidelines while using the Bot. Discord's Terms take priority over these Terms if the two conflict.</p>
+
+<p><strong>3. Acceptable Use</strong></p>
+<p>You agree not to: spam commands or deliberately overload the Bot; exploit bugs or try to get around rate limits or permission checks; control the Bot through another bot or automated script; use the Bot to harass others, or to share illegal or harmful content; or attempt to access data the Bot holds about other users or servers. Server administrators are responsible for how the Bot is configured and used in their server.</p>
+
+<p><strong>4. Availability</strong></p>
+<p>The Bot is provided free of charge, "as is" and "as available." We do not guarantee uptime, and we may change, suspend, or discontinue any feature, or the Bot entirely, at any time without notice. Stored settings or data may be lost.</p>
+
+<p><strong>5. Privacy</strong></p>
+<p>How the Bot collects, uses, and stores data is described in our Privacy Policy at [privacy policy URL], which forms part of these Terms.</p>
+
+<p><strong>6. Termination</strong></p>
+<p>We may block any user or server from using the Bot at any time, with or without notice, including for breaking these Terms. You may stop using the Bot at any time by removing it from your server or no longer running its commands.</p>
+
+<p><strong>7. Disclaimer and Limitation of Liability</strong></p>
+<p>To the fullest extent permitted by law, we make no warranties about the Bot, and we are not liable for any indirect, incidental, or consequential damages, loss of data, or loss arising from the actions of other users, arising out of your use of the Bot.</p>
+
+<p><strong>8. No Affiliation with Discord</strong></p>
+<p>The Bot is an independent project and is not affiliated with, endorsed by, or sponsored by Discord Inc.</p>
+
+<p><strong>9. Changes to These Terms</strong></p>
+<p>We may update these Terms. We will change the "Last updated" date above and announce significant changes in [support server / announcement channel]. Continuing to use the Bot after an update means you accept the revised Terms.</p>
+
+<p><strong>10. Governing Law</strong></p>
+<p>These Terms are governed by the laws of [country / state], without regard to conflict-of-law rules.</p>
+
+<p><strong>11. Contact</strong></p>
+<p>[your-email@example.com]<br />[Support server invite link]</p>
+      </div>
+      <button class="copy-btn" id="copy-policy-btn" type="button">Copy to clipboard</button>
+    </div>
+
+    <p>Section 5 depends on a separate privacy policy existing at a real URL. If you don't have one yet, the <a href="https://buildprivacypolicy.com/">free privacy policy generator</a> creates one from a short questionnaire about your bot's data practices.</p>
+
+    <h2 id="hosting">Where to Host Both URLs for Free</h2>
+
+    <p>Both links need to load reliably, for years, without anyone signing in. GitHub Gists and exported Google Docs are common but weak: a gist can be edited or deleted, and a Doc can go private by accident or turn into a PDF download. Better choices:</p>
+
+    <ul>
+      <li><strong>GitHub Pages.</strong> Put <code>terms.md</code> and <code>privacy.md</code> in a public repo, turn on Pages, and you get stable HTTPS URLs that load without a GitHub login. Version history is built in.</li>
+      <li><strong>Your bot's website or docs site.</strong> If the bot already has a site or a docs page, <code>/terms</code> and <code>/privacy</code> paths there are the most professional option.</li>
+      <li><strong>A hosted privacy policy.</strong> For the privacy half, you can <a href="https://buildprivacypolicy.com/">create a privacy policy and get a free hosted URL</a> with no signup or payment, then paste that link into the Privacy Policy URL field. You can also download it as HTML or plain text and publish it next to your terms on GitHub Pages.</li>
+    </ul>
+
+    <p>Once both pages are live, paste them into <strong>Terms of Service URL</strong> and <strong>Privacy Policy URL</strong> on the General Information tab, save, and open each link from a logged-out browser to confirm. When you change either document, update its "last updated" date before your next verification or App Directory review, not after.</p>
+
+    <RelatedGuides currentSlug="resources/discord-bot-terms-of-service" />
+
+    <h2 id="faq">Frequently Asked Questions</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>How do I make a terms of service for a Discord bot?</h3>
+        <p>Write down what the bot does, then add sections on acceptance, eligibility, acceptable use, uptime disclaimers, a link to your privacy policy, termination, limitation of liability, non-affiliation with Discord, changes, and contact. Starting from a template like the one above is fine. Host it at a public HTTPS URL and add it under General Information in the Developer Portal.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does my Discord bot need a terms of service?</h3>
+        <p>Discord's Developer Terms make a privacy policy mandatory and treat your own terms as optional. But verification and the App Directory check the Terms of Service URL, and without one nothing limits your liability to users. In practice every public bot should have one.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Where do I put my bot's terms of service link?</h3>
+        <p>In the Discord Developer Portal, open your application, go to General Information, and paste the full https:// link into the Terms of Service URL field, next to the Privacy Policy URL field.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can my terms of service and privacy policy be the same document?</h3>
+        <p>Yes, and many GitHub bot templates combine them. Two separate pages are cleaner, though: each Developer Portal field points to the right document, and you can update data practices without editing your usage rules.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can I host my bot's terms on a GitHub Gist or Google Doc?</h3>
+        <p>It works, but it's fragile. Gists can be edited or deleted, and Google Docs can go private or turn into downloads. GitHub Pages or your own site gives you a stable URL that loads without a login.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does my bot's terms of service have to mention Discord's terms?</h3>
+        <p>Your terms can't contradict Discord's Terms, and Discord's take priority if they conflict. Stating that users must follow Discord's Terms and Community Guidelines, and that the bot is not affiliated with Discord, makes that relationship clear.</p>
+      </div>
+    </div>
+
+  </div>
+</article>
+</main>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Discord Bot Terms of Service: What to Include and a Free Template",
+  "description": description,
+  "datePublished": publishDate,
+  "dateModified": modifiedDate,
+  "author": {
+    "@type": "Organization",
+    "name": "BuildPrivacyPolicy",
+    "url": "https://buildprivacypolicy.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BuildPrivacyPolicy",
+    "url": "https://buildprivacypolicy.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://buildprivacypolicy.com/resources/discord-bot-terms-of-service/"
+  }
+})} />
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I make a terms of service for a Discord bot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Write down what the bot does, then add sections on acceptance, eligibility, acceptable use, uptime disclaimers, a link to your privacy policy, termination, limitation of liability, non-affiliation with Discord, changes, and contact. Host it at a public HTTPS URL and add it under General Information in the Discord Developer Portal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does my Discord bot need a terms of service?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Discord's Developer Terms make a privacy policy mandatory and treat your own terms as optional. But verification and the App Directory check the Terms of Service URL, and without one nothing limits your liability to users, so in practice every public bot should have one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I put my bot's terms of service link?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the Discord Developer Portal, open your application, go to General Information, and paste the full https:// link into the Terms of Service URL field, next to the Privacy Policy URL field."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my terms of service and privacy policy be the same document?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and many GitHub bot templates combine them. Two separate pages are cleaner, though: each Developer Portal field points to the right document, and you can update data practices without editing your usage rules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I host my bot's terms on a GitHub Gist or Google Doc?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It works, but it's fragile. Gists can be edited or deleted, and Google Docs can go private or turn into downloads. GitHub Pages or your own site gives you a stable URL that loads without a login."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does my bot's terms of service have to mention Discord's terms?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your terms can't contradict Discord's Terms, and Discord's take priority if they conflict. Stating that users must follow Discord's Terms and Community Guidelines, and that the bot is not affiliated with Discord, makes that relationship clear."
+      }
+    }
+  ]
+})} />
+
+</Layout>
+
+<style>
+  .sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: white;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+  }
+  .logo-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-link:hover {
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.3px;
+  }
+  .page-container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+  }
+  .page-card {
+    background: white;
+    border-radius: 12px;
+    padding: 40px 36px;
+    border: 1px solid #E5E7EB;
+  }
+  .breadcrumb {
+    font-size: 13px;
+    color: #9CA3AF;
+    margin-bottom: 16px;
+  }
+  .breadcrumb a {
+    color: #6B7280;
+    text-decoration: underline;
+  }
+  .page-card h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .last-updated {
+    font-size: 13px;
+    color: #9CA3AF;
+    margin-bottom: 24px;
+  }
+  .page-card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    margin-top: 36px;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+  .page-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #111827;
+    margin-top: 24px;
+    margin-bottom: 8px;
+  }
+  .page-card p {
+    font-size: 15px;
+    color: #374151;
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+  .page-card ul, .page-card ol {
+    font-size: 15px;
+    color: #374151;
+    line-height: 1.75;
+    margin-bottom: 16px;
+    padding-left: 24px;
+  }
+  .page-card li {
+    margin-bottom: 8px;
+  }
+  .page-card a {
+    color: #2563EB;
+    text-decoration: underline;
+  }
+  .page-card strong {
+    font-weight: 600;
+  }
+  .page-card em {
+    font-style: italic;
+  }
+  .toc {
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 8px;
+  }
+  .toc-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .toc ol {
+    margin-bottom: 0;
+    padding-left: 20px;
+  }
+  .toc li {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .toc a {
+    color: #2563EB;
+  }
+  .faq-list {
+    margin-top: 8px;
+  }
+  .faq-item {
+    border-top: 1px solid #E5E7EB;
+    padding-top: 20px;
+    margin-bottom: 8px;
+  }
+  .faq-item h3 {
+    margin-top: 0;
+  }
+  .faq-item p {
+    margin-bottom: 8px;
+  }
+  .copy-block {
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    margin: 20px 0;
+    overflow: hidden;
+  }
+  .copy-block-header {
+    background: #F3F4F6;
+    padding: 10px 16px;
+    border-bottom: 1px solid #D1D5DB;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .copy-block-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4B5563;
+  }
+  .copy-block-body {
+    padding: 24px 28px;
+    background: #FAFAFA;
+    max-height: 480px;
+    overflow-y: auto;
+  }
+  .copy-block-body p {
+    font-size: 14px;
+    color: #374151;
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+  .copy-block-body ul {
+    font-size: 14px;
+    color: #374151;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    padding-left: 22px;
+  }
+  .copy-block-body li {
+    margin-bottom: 4px;
+  }
+  .copy-block-body code {
+    background: #E5E7EB;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 13px;
+  }
+  .copy-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #1E3A5F;
+    color: white;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .copy-btn:hover {
+    background: #2E5A8F;
+  }
+</style>
+
+<script>
+  document.getElementById('copy-policy-btn')?.addEventListener('click', function() {
+    const el = document.getElementById('sample-policy-text');
+    if (!el) return;
+    const text = el.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copy-policy-btn');
+      if (btn) {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy to clipboard'; }, 2000);
+      }
+    });
+  });
+</script>

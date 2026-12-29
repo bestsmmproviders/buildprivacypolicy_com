@@ -171,6 +171,10 @@
     "resources/ai-privacy-policy-generator": {
       "title": "AI App Privacy Policy Generator",
       "href": "/resources/ai-privacy-policy-generator/"
+    },
+    "resources/discord-bot-terms-of-service": {
+      "title": "Discord Bot Terms of Service",
+      "href": "/resources/discord-bot-terms-of-service/"
     }
   },
   "related": {
@@ -197,7 +201,13 @@
       { "slug": "resources/facebook-app-privacy-policy", "reason": "Facebook's App Review process mirrors Discord's verification flow for bots that access user data." },
       { "slug": "resources/alexa-skill-privacy-policy", "reason": "Amazon's Alexa skill certification requires a privacy policy link, similar to Discord's bot verification." },
       { "slug": "resources/telegram-bot-privacy-policy", "reason": "Telegram bots read the same kind of chat data as Discord bots and need their own policy, set in BotFather or covered by Telegram's standard one." },
-      { "slug": "resources/twitch-extension-privacy-policy", "reason": "Building for streamers too? Twitch Extensions need a privacy policy URL in Version Details before they can enter review." }
+      { "slug": "resources/twitch-extension-privacy-policy", "reason": "Building for streamers too? Twitch Extensions need a privacy policy URL in Version Details before they can enter review." },
+      { "slug": "resources/discord-bot-terms-of-service", "reason": "Discord also checks your Terms of Service URL: what a bot ToS must cover, plus a template to adapt." }
+    ],
+    "resources/discord-bot-terms-of-service": [
+      { "slug": "resources/discord-bot-privacy-policy", "reason": "The other half of your Developer Portal links: what Discord's verification expects in your bot's privacy policy." },
+      { "slug": "resources/telegram-bot-privacy-policy", "reason": "Running the same bot on Telegram? See what its privacy policy needs to disclose about chat data." },
+      { "slug": "resources/platform-privacy-policy-requirements", "reason": "Compare Discord's policy requirements side by side with seven other developer platforms." }
     ],
     "resources/coppa-privacy-policy": [
       { "slug": "resources/alexa-skill-certification-privacy-review", "reason": "Amazon's eight gates for child-directed Alexa skills, including the bans on personal information collection and account linking." },
@@ -269,7 +279,8 @@
       { "slug": "resources/chrome-extension-privacy-policy", "reason": "Covers the Chrome Web Store Privacy tab, permission justifications and the Data usage certification in depth." },
       { "slug": "resources/slack-app-privacy-policy", "reason": "Full walkthrough of the Slack App Directory review, the OAuth scopes that map to disclosures, and a sample Slack app policy." },
       { "slug": "resources/firefox-addon-privacy-policy", "reason": "How Mozilla reviews Firefox add-ons: data_collection_permissions, opt-in and opt-out consent, and when a policy is still needed." },
-      { "slug": "resources/twitch-extension-privacy-policy", "reason": "Twitch's Extension review: the required Privacy Policy URL field, Identity Linking disclosures and a sample policy." }
+      { "slug": "resources/twitch-extension-privacy-policy", "reason": "Twitch's Extension review: the required Privacy Policy URL field, Identity Linking disclosures and a sample policy." },
+      { "slug": "resources/discord-bot-terms-of-service", "reason": "Discord asks for a Terms of Service URL next to the privacy policy: what a bot's terms should include." }
     ],
     "resources/privacy-policy-for-clothing-website": [
       { "slug": "resources/etsy-privacy-policy-generator", "reason": "Selling handmade or vintage clothing on Etsy? Your shop's policy has to work alongside Etsy's own marketplace privacy terms." },
@@ -328,7 +339,8 @@
       { "slug": "resources/discord-bot-privacy-policy", "reason": "Discord's bot verification process mirrors Telegram's privacy disclosure requirements." },
       { "slug": "resources/platform-privacy-policy-requirements", "reason": "Compares Telegram's privacy policy requirement side by side with seven other developer platforms." },
       { "slug": "resources/slack-app-privacy-policy", "reason": "Slack apps, like Telegram bots, receive message content from the conversations they join — see what the Slack App Directory review requires." },
-      { "slug": "resources/twitch-extension-privacy-policy", "reason": "Twitch Extensions also hand your code persistent viewer IDs, and their review checks for a policy before release." }
+      { "slug": "resources/twitch-extension-privacy-policy", "reason": "Twitch Extensions also hand your code persistent viewer IDs, and their review checks for a policy before release." },
+      { "slug": "resources/discord-bot-terms-of-service", "reason": "Also shipping a Discord bot? What its Terms of Service should cover and where the URL goes in the Developer Portal." }
     ],
     "resources/wix-privacy-policy-generator": [
       { "slug": "resources/squarespace-privacy-policy-generator", "reason": "Squarespace is the most similar platform — see how its privacy setup compares." },
