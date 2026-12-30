@@ -6,6 +6,7 @@ const title = "Alexa Skill Review Privacy Checks: Why Skills Get Rejected";
 const description = "Alexa skill review privacy checks explained: what reviewers test on your policy URL, account linking and Privacy & Compliance answers, and what gets rejected.";
 const publishDate = "2026-10-31";
 const modifiedDate = "2026-12-06";
+const formatDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 ---
 
 <Layout title={title} description={description}>
@@ -24,7 +25,7 @@ const modifiedDate = "2026-12-06";
   <div class="page-card">
     <p class="breadcrumb"><a href="/">Home</a> &rsaquo; Resources</p>
     <h1>Alexa Skill Certification Privacy Review: What Amazon Checks Before Your Skill Goes Live</h1>
-    <p class="last-updated">Published October 31, 2026 &middot; Checked against Amazon's Alexa developer documentation on that date</p>
+    <p class="last-updated">Published <time datetime={publishDate}>{formatDate(publishDate)}</time> &middot; Updated <time datetime={modifiedDate}>{formatDate(modifiedDate)}</time> &middot; Checked against Amazon's Alexa developer documentation on that date</p>
 
     <p>Amazon's Alexa skill privacy review happens during certification, and reviewers look in four places. They test the privacy policy link you submitted against Amazon's three privacy-URL tests. They check the <strong>Privacy requirements</strong> and <strong>Skills that use account linking</strong> sections of the Security Requirements. They compare your answers on the <strong>Privacy &amp; Compliance</strong> page with what the skill actually does in testing. And if the skill targets children, they apply section 2 of the Policy Requirements, <strong>Child-directed Alexa skills</strong>. A skill that uses account linking or collects personal information, whether through voice or through skill permissions, fails this review without a privacy policy.</p>
 
