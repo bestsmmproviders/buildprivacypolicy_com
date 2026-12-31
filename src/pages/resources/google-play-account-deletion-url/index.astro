@@ -1,0 +1,384 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import RelatedGuides from '../../../components/RelatedGuides.astro';
+
+const title = "Google Play Account Deletion Requirement & URL Explained";
+const description = "Which apps need Google Play's account deletion URL, where it goes in the Data safety form, what the page must show, and why reviewers reject it.";
+const publishDate = "2026-12-31";
+const modifiedDate = "2026-12-31";
+---
+
+<Layout title={title} description={description}>
+
+<div class="sticky-header">
+  <div class="header-left">
+    <a href="/" class="logo-link">
+      <svg class="logo-icon" width="28" height="28" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="28" fill="#1E3A5F"/><path d="M64 24C64 24 40 34 32 38V62C32 82 46 98 64 104C82 98 96 82 96 62V38C88 34 64 24 64 24Z" fill="#2E5A8F" stroke="#5B9BD5" stroke-width="2.5"/><path d="M52 64L60 72L78 54" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="logo-text">BuildPrivacyPolicy</span>
+    </a>
+  </div>
+</div>
+
+<main>
+<article class="page-container">
+  <div class="page-card">
+    <p class="breadcrumb"><a href="/">Home</a> &rsaquo; Resources</p>
+    <h1>Google Play's Account Deletion Requirement: What the URL Must Do</h1>
+    <p class="last-updated">Published December 31, 2026</p>
+
+    <p>If your Android app lets people create an account, Google Play requires two things: a way to delete the account from inside the app, and a public web page where users can request deletion of their account and its data without reinstalling the app. You give Google the link to that page in the Data deletion section of the <strong>Data safety</strong> form, under <strong>App content</strong> in Play Console. The page has to load without errors, name your app or developer exactly as your store listing does, make the deletion steps easy to find, and explain which data is deleted and which is kept. If those Data deletion answers are missing or wrong, Play Console rejects new submissions and app updates.</p>
+
+    <p>This guide explains what Google asks for and why. If you already know the rules and just need the page, the <a href="/account-deletion-page-generator/">account deletion page builder</a> creates and hosts one for you.</p>
+
+    <nav class="toc">
+      <p class="toc-title">Contents</p>
+      <ol>
+        <li><a href="#which-apps">Which Apps the Requirement Applies To</a></li>
+        <li><a href="#where-declared">Where the URL Is Declared in Play Console</a></li>
+        <li><a href="#what-page-must-do">What the Deletion Page Must Show and Do</a></li>
+        <li><a href="#review-rejections">What Reviewers Check, and Common Rejection Reasons</a></li>
+        <li><a href="#privacy-policy">How Account Deletion Relates to Your Privacy Policy</a></li>
+        <li><a href="#hosting">Where to Host the URL for Free</a></li>
+        <li><a href="#faq">Frequently Asked Questions</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="which-apps">Which Apps the Requirement Applies To</h2>
+
+    <p>The rule is part of Google Play's <a href="https://support.google.com/googleplay/android-developer/answer/10144311" rel="nofollow">User Data policy</a>. It applies to any app that allows users to create an account from within the app. Google enforced it from December 2023, with extensions that ran to May 2024, so every app with accounts now has to comply before it can ship an update.</p>
+
+    <ul>
+      <li><strong>Covered:</strong> email-and-password sign-up, phone-number sign-up, and accounts created through single sign-on (Sign in with Google and similar) when signing in creates an account record on your side. It also covers apps that send users to an account creation flow outside the app, such as a sign-up page on your website.</li>
+      <li><strong>Still covered if accounts are optional.</strong> An app where most features work without logging in still has to comply if users <em>can</em> create an account.</li>
+      <li><strong>Exempt:</strong> permanently private apps and enterprise device management apps.</li>
+      <li><strong>Out of scope:</strong> accounts created and run entirely offline, such as a membership set up at a physical shop desk, are not app accounts under the policy.</li>
+      <li><strong>Non-mobile apps</strong> (Android TV, Wear OS and similar) don't need an in-app deletion option, but they still need the web page and must enter its link in Play Console.</li>
+    </ul>
+
+    <h2 id="where-declared">Where the URL Is Declared in Play Console and the Data Safety Form</h2>
+
+    <p>The link doesn't go in your store listing or your privacy policy field. It goes in the Data safety form:</p>
+
+    <ol>
+      <li>In Play Console, open your app and go to <strong>Policy and programs &rsaquo; App content</strong>.</li>
+      <li>Open the <strong>Data safety</strong> declaration and move to the Data deletion questions.</li>
+      <li>Confirm that your app allows users to create an account, then paste your web page into the <strong>Delete account URL</strong> field.</li>
+      <li>If you also let users delete some or all of their data <em>without</em> closing their account, you can declare that too. Google treats this as an optional extra, not a requirement.</li>
+      <li>Save and submit. The answers count as part of your next review.</li>
+    </ol>
+
+    <p>Your deletion answers should agree with the form's security practices question about whether users can request data deletion. The <a href="/tools/play-data-safety-answers/">Data safety form helper</a> walks through the rest of the form, data type by data type, so the whole declaration matches what your app actually does.</p>
+
+    <h2 id="what-page-must-do">What the Deletion Page Itself Must Show and Do</h2>
+
+    <p>Google's <a href="https://support.google.com/googleplay/android-developer/answer/13327111" rel="nofollow">account deletion help article</a> sets out the requirements for the web page. In practice it has to:</p>
+
+    <ul>
+      <li><strong>Load, publicly, without errors.</strong> No login wall, no file download, no expired link. Test it in a private browser window.</li>
+      <li><strong>Be about your app.</strong> It must reference the app name or developer name exactly as it appears on your Google Play store listing. A generic company page that never mentions the app doesn't count.</li>
+      <li><strong>Make deletion prominent.</strong> The steps to request deletion should be the obvious thing on the page, not buried in a long document.</li>
+      <li><strong>Work without the app.</strong> Users must be able to start the request from the web. Telling them to reinstall the app and delete from its settings defeats the purpose.</li>
+      <li><strong>Spell out the steps.</strong> Say how to make the request (a form, an email address, or a signed-in web flow) and outline any extra steps, such as cancelling a subscription first.</li>
+      <li><strong>Explain what happens to the data.</strong> Say which data is deleted, which data you keep, why, and for how long, and how quickly you complete a request.</li>
+    </ul>
+
+    <p>Deleting the account must also delete the user data tied to it. Google's policy states that temporarily deactivating, disabling or "freezing" an account does not count as deletion. You may keep some data for legitimate reasons such as security, fraud prevention or regulatory compliance, but you have to tell users about it.</p>
+
+    <p>Google's <a href="https://android-developers.googleblog.com/2024/03/designing-your-account-deletion-experience-google-play.html" rel="nofollow">account deletion design guidance</a> adds good practice: keep the in-app path short, automate deletion where you can, and confirm to users when it's done.</p>
+
+    <h2 id="review-rejections">What Google's Reviewers Check and the Common Rejection Reasons</h2>
+
+    <p>Google's help article says that if there are issues with your Data deletion answers, new submissions and app updates will be rejected in Play Console. Non-compliant apps may also face further enforcement. Measured against the requirements above, most rejections come down to one of these:</p>
+
+    <ul>
+      <li><strong>The URL doesn't load,</strong> redirects to a homepage, or asks the user to log in before showing anything.</li>
+      <li><strong>The page doesn't name the app</strong> or developer as it appears on the store listing, so a reviewer can't tie it to your app.</li>
+      <li><strong>Deletion is buried,</strong> for example the URL points to the top of a full privacy policy with the deletion paragraph halfway down.</li>
+      <li><strong>The only route is in the app,</strong> so a user who has uninstalled it can't request deletion.</li>
+      <li><strong>"Deletion" is really deactivation:</strong> the page offers to suspend or hide the account but keeps the data.</li>
+      <li><strong>The answers contradict each other:</strong> the form says users can request deletion, but the page, the app or the privacy policy says otherwise.</li>
+      <li><strong>No in-app option exists,</strong> even though the app lets users create an account. The web page alone doesn't satisfy the rule for mobile apps. A link inside the app that opens your deletion page is acceptable.</li>
+    </ul>
+
+    <p>If a rejection over deletion answers is blocking an unrelated urgent update, Google's help article notes you can temporarily clear those answers to get the other update through. You still have to complete them properly afterwards.</p>
+
+    <h2 id="privacy-policy">How Account Deletion Relates to What the Privacy Policy Must Say</h2>
+
+    <p>The deletion page and the privacy policy are separate requirements, but Google checks them against each other. The User Data policy lists "the developer's data retention and deletion policy" as one of the things every Play app's privacy policy must contain, and Google points to the privacy policy as the place to disclose any data you keep after an account is deleted.</p>
+
+    <p>So your privacy policy should cover:</p>
+
+    <ul>
+      <li>How users can delete their account, in the app and on the web, with a link to the deletion page.</li>
+      <li>What data is deleted, and how long deletion takes.</li>
+      <li>What data you keep after deletion (payment records for tax law, for example), the reason, and the retention period.</li>
+    </ul>
+
+    <p>Keep the wording identical across the three places: Data safety form, deletion page and privacy policy. A retention period stated as 30 days on one and 90 on another is precisely the kind of mismatch a reviewer flags. Our guide to <a href="/resources/google-play-privacy-policy-generator/">what Google Play expects in your privacy policy</a> covers the rest of the policy and includes sample retention and deletion wording. If you don't have a policy yet, the <a href="https://buildprivacypolicy.com/">free privacy policy generator</a> asks for an account deletion URL when you select Google Play and your app has accounts, so the two documents link to each other from the start.</p>
+
+    <h2 id="hosting">Where to Host the Account Deletion URL for Free</h2>
+
+    <p>The page has to stay reachable for as long as your app is on Google Play, so pick hosting that won't quietly break:</p>
+
+    <ul>
+      <li><strong>Your own website.</strong> A <code>/delete-account</code> path on the app's website is the most professional option if you already have one.</li>
+      <li><strong>GitHub Pages.</strong> A Markdown file in a public repository gives you a stable HTTPS URL with no login and built-in version history.</li>
+      <li><strong>A hosted deletion page.</strong> If your app has no website, the <a href="/account-deletion-page-generator/">free account deletion page builder</a> asks for your app and developer name, the email that receives deletion requests, your deletion steps, and what data is deleted and kept. It then hosts the page for you with no signup.</li>
+    </ul>
+
+    <p>Avoid Google Docs or Notion pages that need permission to open, and PDF downloads: each can fail the "loads without error" check without you noticing. After saving the link, open it once from a logged-out phone browser, as a user who has uninstalled your app would.</p>
+
+    <RelatedGuides currentSlug="resources/google-play-account-deletion-url" />
+
+    <h2 id="faq">Frequently Asked Questions</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>Do I need an account deletion URL if my app has no accounts?</h3>
+        <p>No. The requirement only applies to apps that let users create an account. You still answer the Data deletion questions in the Data safety form, stating that the app doesn't allow account creation.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does Sign in with Google count as creating an account?</h3>
+        <p>If signing in creates a user record in your app or backend, treat it as an account. Google's definition of an app account includes accounts authenticated through single sign-on, so you need both the in-app deletion path and the web page.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Is deactivating or freezing an account enough?</h3>
+        <p>No. Google's User Data policy says temporary deactivation, disabling or freezing does not qualify as account deletion. The account and its associated data have to be deleted, apart from data you disclose keeping for reasons like fraud prevention or legal compliance.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can I keep some data after a user deletes their account?</h3>
+        <p>Yes, for legitimate reasons such as security, fraud prevention or regulatory compliance. You must tell users what you keep and why, on the deletion page and in your privacy policy.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can I use my privacy policy page as the deletion URL?</h3>
+        <p>Google allows it if the data deletion section is highlighted and reasonably prominent, and it still has to name your app and explain how to request deletion. A dedicated page is clearer for users and harder for a reviewer to miss.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Is a web page enough, or do I also need deletion inside the app?</h3>
+        <p>Mobile apps need both. The in-app option can be as simple as a link that opens your deletion web page, but it has to be easy to find in the app.</p>
+      </div>
+    </div>
+
+  </div>
+</article>
+</main>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Google Play's Account Deletion Requirement: What the URL Must Do",
+  "description": description,
+  "datePublished": publishDate,
+  "dateModified": modifiedDate,
+  "author": {
+    "@type": "Organization",
+    "name": "BuildPrivacyPolicy",
+    "url": "https://buildprivacypolicy.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BuildPrivacyPolicy",
+    "url": "https://buildprivacypolicy.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://buildprivacypolicy.com/resources/google-play-account-deletion-url/"
+  }
+})} />
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need an account deletion URL if my app has no accounts?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The requirement only applies to apps that let users create an account. You still answer the Data deletion questions in the Data safety form, stating that the app doesn't allow account creation." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Sign in with Google count as creating an account?",
+      "acceptedAnswer": { "@type": "Answer", "text": "If signing in creates a user record in your app or backend, treat it as an account. Google's definition of an app account includes accounts authenticated through single sign-on, so you need both the in-app deletion path and the web page." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is deactivating or freezing an account enough?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Google's User Data policy says temporary deactivation, disabling or freezing does not qualify as account deletion. The account and its associated data have to be deleted, apart from data you disclose keeping for reasons like fraud prevention or legal compliance." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I keep some data after a user deletes their account?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, for legitimate reasons such as security, fraud prevention or regulatory compliance. You must tell users what you keep and why, on the deletion page and in your privacy policy." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use my privacy policy page as the deletion URL?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Google allows it if the data deletion section is highlighted and reasonably prominent, and it still has to name your app and explain how to request deletion. A dedicated page is clearer for users and harder for a reviewer to miss." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a web page enough, or do I also need deletion inside the app?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Mobile apps need both. The in-app option can be as simple as a link that opens your deletion web page, but it has to be easy to find in the app." }
+    }
+  ]
+})} />
+
+</Layout>
+
+<style>
+  .sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: white;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+  }
+  .logo-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-link:hover {
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.3px;
+  }
+  .page-container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+  }
+  .page-card {
+    background: white;
+    border-radius: 12px;
+    padding: 40px 36px;
+    border: 1px solid #E5E7EB;
+  }
+  .breadcrumb {
+    font-size: 13px;
+    color: #9CA3AF;
+    margin-bottom: 16px;
+  }
+  .breadcrumb a {
+    color: #6B7280;
+    text-decoration: underline;
+  }
+  .page-card h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .last-updated {
+    font-size: 13px;
+    color: #9CA3AF;
+    margin-bottom: 24px;
+  }
+  .page-card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    margin-top: 36px;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+  .page-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #111827;
+    margin-top: 24px;
+    margin-bottom: 8px;
+  }
+  .page-card p {
+    font-size: 15px;
+    color: #374151;
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+  .page-card ul, .page-card ol {
+    font-size: 15px;
+    color: #374151;
+    line-height: 1.75;
+    margin-bottom: 16px;
+    padding-left: 24px;
+  }
+  .page-card li {
+    margin-bottom: 8px;
+  }
+  .page-card a {
+    color: #2563EB;
+    text-decoration: underline;
+  }
+  .page-card strong {
+    font-weight: 600;
+  }
+  .page-card em {
+    font-style: italic;
+  }
+  .toc {
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 8px;
+  }
+  .toc-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .toc ol {
+    margin-bottom: 0;
+    padding-left: 20px;
+  }
+  .toc li {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .toc a {
+    color: #2563EB;
+  }
+  .faq-list {
+    margin-top: 8px;
+  }
+  .faq-item {
+    border-top: 1px solid #E5E7EB;
+    padding-top: 20px;
+    margin-bottom: 8px;
+  }
+  .faq-item h3 {
+    margin-top: 0;
+  }
+  .faq-item p {
+    margin-bottom: 8px;
+  }
+</style>

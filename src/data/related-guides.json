@@ -172,12 +172,21 @@
       "title": "AI App Privacy Policy Generator",
       "href": "/resources/ai-privacy-policy-generator/"
     },
+    "resources/google-play-account-deletion-url": {
+      "title": "Google Play Account Deletion Requirement",
+      "href": "/resources/google-play-account-deletion-url/"
+    },
     "resources/discord-bot-terms-of-service": {
       "title": "Discord Bot Terms of Service",
       "href": "/resources/discord-bot-terms-of-service/"
     }
   },
   "related": {
+    "resources/google-play-account-deletion-url": [
+      { "slug": "account-deletion-page-generator", "reason": "Ready to publish? Build the deletion page from your answers and get a free hosted Delete account URL." },
+      { "slug": "tools/play-data-safety-answers", "reason": "Fill in the rest of the Data safety form so your deletion answers match every other declaration." },
+      { "slug": "resources/google-play-privacy-policy-generator", "reason": "Your privacy policy must state your retention and deletion practices. See what Play Console checks in it." }
+    ],
     "resources/alexa-skill-privacy-policy": [
       { "slug": "resources/alexa-skill-certification-privacy-review", "reason": "Walks through each Amazon review check (URL tests, account linking, voice codes, Privacy & Compliance answers) before you submit." },
       { "slug": "resources/chrome-extension-privacy-policy", "reason": "Same pattern: platform-specific policy for a developer tool distributed through a review process." },
@@ -382,6 +391,7 @@
       { "slug": "resources/ai-privacy-policy-generator", "reason": "Calling a hosted AI model too? How to disclose the provider, training use and prompt retention." }
     ],
     "tools/play-data-safety-answers": [
+      { "slug": "resources/google-play-account-deletion-url", "reason": "App has accounts? The Data deletion questions need a Delete account URL. Here is what that page must do." },
       { "slug": "tools/app-store-privacy-requirements", "reason": "Covers Apple's App Store privacy requirements alongside Google Play's Data Safety form." },
       { "slug": "resources/coppa-privacy-policy", "reason": "Apps in Google Play's Families program need a COPPA-compliant children's privacy policy on top of the Data Safety form." },
       { "slug": "resources/how-to-write-privacy-policy-for-app", "reason": "Your Data safety answers must match the privacy policy linked from your Play listing — this guide covers writing that policy." },
@@ -418,6 +428,7 @@
       { "slug": "resources/google-play-privacy-policy-generator", "reason": "Shipping on Android too? Google Play checks your policy against the Data safety form and Play's permission rules instead of Apple's privacy labels." }
     ],
     "resources/google-play-privacy-policy-generator": [
+      { "slug": "resources/google-play-account-deletion-url", "reason": "How Google's account deletion rule works, what the web page must show and how it ties to your policy." },
       { "slug": "tools/play-data-safety-answers", "reason": "Build the Data safety answers your Google Play privacy policy has to match, category by category." },
       { "slug": "account-deletion-page-generator", "reason": "Apps with accounts need a Delete account URL in the Data safety form. Generate and host that page for free." },
       { "slug": "tools/sdk-disclosure-generator", "reason": "Turn the SDKs in your Gradle build into ready-to-paste disclosure paragraphs." },
@@ -431,6 +442,7 @@
       { "slug": "resources/coppa-privacy-policy", "reason": "Children in your audience? COPPA's parental consent rules apply on top of AdMob's child-directed ad settings." }
     ],
     "account-deletion-page-generator": [
+      { "slug": "resources/google-play-account-deletion-url", "reason": "Who must have a deletion URL, where Play Console asks for it and the reasons reviewers reject it." },
       { "slug": "resources/google-play-privacy-policy-generator", "reason": "Google Play also requires a privacy policy URL that discloses your retention and deletion practices. See what Play Console checks." },
       { "slug": "tools/play-data-safety-answers", "reason": "Answer the rest of the Data safety form, including whether users can request data deletion." },
       { "slug": "resources/how-to-write-privacy-policy-for-app", "reason": "Write the full app privacy policy your deletion page links to." }
