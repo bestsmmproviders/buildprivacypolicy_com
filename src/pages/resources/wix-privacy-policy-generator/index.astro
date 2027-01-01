@@ -5,7 +5,7 @@ import RelatedGuides from '../../../components/RelatedGuides.astro';
 const title = "Wix Privacy Policy Generator: Free + Hosted Policy URL";
 const description = "Free Wix privacy policy generator. Wix has no built-in one, so answer a few questions, then paste the policy into a page or link a free hosted URL. No signup.";
 const publishDate = "2026-07-18";
-const modifiedDate = "2026-12-19";
+const modifiedDate = "2027-01-01";
 ---
 
 <Layout title={title} description={description}>
@@ -24,11 +24,11 @@ const modifiedDate = "2026-12-19";
   <div class="page-card">
     <p class="breadcrumb"><a href="/">Home</a> &rsaquo; Resources</p>
     <h1>Wix Privacy Policy Generator</h1>
-    <p class="last-updated">Published July 18, 2026 &middot; Updated December 19, 2026</p>
+    <p class="last-updated">Published July 18, 2026 &middot; Updated January 1, 2027</p>
 
     <p>Wix does not generate privacy policies. Its own Help Center says so plainly: "Currently, Wix does not have an automatic privacy policy generator." A Wix privacy policy generator fills that gap. You answer questions about what your site collects and which tools receive the data, and you get a policy you can paste into a blank Wix page or link to as a free hosted URL from your site footer. <a href="https://buildprivacypolicy.com/">BuildPrivacyPolicy's free generator</a> works this way, with no signup and no payment.</p>
 
-    <p>This guide covers what Wix gives you (and what it doesn't), the data a typical Wix site actually collects through Wix Forms, Ascend, Wix Stores, Bookings and App Market apps, what the policy needs to say, how to fill in the generator for a Wix site, and exactly where the policy goes in the Wix Editor, the Studio Editor, checkout, forms and the cookie banner. A sample policy you can copy is at the end.</p>
+    <p>This guide covers what Wix gives you (and what it doesn't), a side-by-side look at what Wix's own tools handle versus what payment, analytics, shipping and marketing apps leave for your policy, the data a typical Wix site actually collects through Wix Forms, Ascend, Wix Stores, Bookings and App Market apps, what the policy needs to say, how to fill in the generator for a Wix site, and exactly where the policy goes in the Wix Editor, the Studio Editor, checkout, forms and the cookie banner. A sample policy you can copy is at the end.</p>
 
     <nav class="toc">
       <p class="toc-title">Contents</p>
@@ -65,7 +65,7 @@ const modifiedDate = "2026-12-19";
           </tr>
           <tr>
             <th scope="row">Privacy &amp; Cookies (Privacy Center) in the dashboard</th>
-            <td>A cookie consent banner from Usercentrics (basic version free), a consent log, a "Do Not Sell" link, and a way to submit visitor data requests</td>
+            <td>A cookie consent banner from Usercentrics (the basic version is free; premium features need a paid Usercentrics plan), a consent log, a "Do Not Sell My Personal Information" link, and a way to submit visitors' data access or deletion requests on their behalf</td>
             <td>No written privacy policy. The banner asks for cookie consent; it does not explain what you collect or why</td>
           </tr>
           <tr>
@@ -84,6 +84,61 @@ const modifiedDate = "2026-12-19";
 
     <p>In practice most Wix owners combine two of these: a written policy from a generator, and the Wix cookie banner pointing at it.</p>
 
+    <h3>What Wix's own tools cover, and what your policy still has to explain</h3>
+
+    <p>Wix's privacy tools handle consent and requests well, but none of them writes a sentence about the apps and providers you have connected. Most of a real Wix policy is about those add-ons, not about Wix itself:</p>
+
+    <div class="table-scroll" role="region" aria-label="What Wix tools cover compared with what a Wix privacy policy must disclose" tabindex="0">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">Area</th>
+            <th scope="col">What Wix handles</th>
+            <th scope="col">What your policy still has to say</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Cookie consent</th>
+            <td>The Usercentrics banner asks visitors to accept or decline non-essential cookies and logs their choice. Wix publishes the list of essential cookies it sets on every site</td>
+            <td>Which analytics and advertising cookies your site adds, what they are for, and how visitors change their choice</td>
+          </tr>
+          <tr>
+            <th scope="row">Privacy requests</th>
+            <td>Privacy &amp; Cookies lets you submit a visitor's data access or deletion request and add a "Do Not Sell My Personal Information" link</td>
+            <td>Which rights apply to your visitors, how they contact you, and how quickly you respond</td>
+          </tr>
+          <tr>
+            <th scope="row">Payments</th>
+            <td>Checkout runs through Wix Payments or the providers you connect, such as PayPal or Stripe, so card numbers stay with the provider</td>
+            <td>Each payment provider you enabled, the billing details it receives, and how long you keep order records</td>
+          </tr>
+          <tr>
+            <th scope="row">Analytics and ad pixels</th>
+            <td>Marketing integrations in the dashboard connect tools like Google Analytics, Google Tag Manager and the Meta Pixel</td>
+            <td>Every tool by name, the browsing and device data it receives, and that it runs only with consent where the law requires</td>
+          </tr>
+          <tr>
+            <th scope="row">Shipping and fulfillment</th>
+            <td>Wix Stores records shipping addresses; label, print-on-demand and dropshipping apps come from the App Market</td>
+            <td>That names, addresses and phone numbers go to carriers and fulfillment partners, and which ones</td>
+          </tr>
+          <tr>
+            <th scope="row">Email marketing and CRM</th>
+            <td>Ascend stores contacts, sends campaigns and runs automations</td>
+            <td>How people opt in, how they unsubscribe, and any outside tool such as Mailchimp that receives their address</td>
+          </tr>
+          <tr>
+            <th scope="row">The policy itself</th>
+            <td>A help article with example clauses, plus places to link a policy: footer, checkout, forms and the cookie banner</td>
+            <td>Everything. Wix does not generate the text, so the written policy is yours to supply</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Work through the right-hand column before you generate. Each row you use maps to an answer in the generator and a paragraph in the finished policy.</p>
+
     <h2 id="why-needed">Does Your Wix Site Need a Privacy Policy?</h2>
 
     <p>Wix itself does not force you to publish one, but the laws that apply to your visitors almost always do. Wix's own compliance articles spell out the split of responsibility:</p>
@@ -91,7 +146,7 @@ const modifiedDate = "2026-12-19";
     <ul>
       <li><strong>GDPR (EU and UK visitors).</strong> Wix's GDPR guide says "As a site-owner, you are considered the <em>Controller</em>", with Wix acting as your processor. The controller is the one who must tell visitors what is collected and why.</li>
       <li><strong>CCPA/CPRA (California visitors).</strong> Wix's CCPA guide treats you as the "Business" and Wix as a "Service Provider", and says "You must create a privacy policy that is suited to your business."</li>
-      <li><strong>Third-party tools.</strong> Wix states that "you are responsible for any third-party apps or services implemented on your site." If you connect Google Analytics, a Meta Pixel or Mailchimp, disclosing them is your job, not Wix's.</li>
+      <li><strong>Third-party tools.</strong> The same CCPA guide says "Compliance with the CCPA is the responsibility of each site owner," and Wix's cookie article warns that apps and integrations can place their own cookies. If you connect Google Analytics, a Meta Pixel or Mailchimp, disclosing them is your job, not Wix's.</li>
       <li><strong>Children.</strong> If your site is directed at children under 13 in the US, COPPA adds parental-consent rules on top.</li>
     </ul>
 
@@ -114,7 +169,7 @@ const modifiedDate = "2026-12-19";
           <tr>
             <th scope="row">Wix Forms</th>
             <td>Whatever the form asks for: name, email, phone, message, uploaded files</td>
-            <td>Wix says "a contact is created in your Contact List" when someone submits a form. Say that submissions are stored in your Wix contacts and how long you keep them</td>
+            <td>Submissions are saved to your site's Contacts in the Wix dashboard. Say that submissions are stored in your Wix contacts and how long you keep them</td>
           </tr>
           <tr>
             <th scope="row">Ascend by Wix (Contacts, Inbox and Chat, Email Marketing, Automations, Invoices)</th>
@@ -150,7 +205,7 @@ const modifiedDate = "2026-12-19";
       </table>
     </div>
 
-    <p>Two Wix-specific details are easy to miss. First, Wix's GDPR guide says data is stored in "data centers located in the United States of America, Ireland, South Korea, Taiwan and Israel," so a policy for EU visitors should include an international transfers clause. Second, apps from the Wix App Market are built by third-party developers who must follow Wix's rule that apps "comply with site visitor's consent policies," but the app's data use still has to appear in <em>your</em> policy if it touches your visitors.</p>
+    <p>Two Wix-specific details are easy to miss. First, Wix's GDPR guide says data is stored in "data centers located in the United States of America, Ireland, South Korea, Taiwan and Israel," so a policy for EU visitors should include an international transfers clause. (Wix's Privacy &amp; Security Hub FAQ names only the United States and Ireland, so the broader GDPR-guide list is the safer one to disclose.) Second, apps from the Wix App Market are built by third-party developers, and Wix's cookie article notes that apps and integrations can set cookies of their own. Whatever an app does with visitor data still has to appear in <em>your</em> policy.</p>
 
     <h2 id="what-to-include">What to Include in a Wix Privacy Policy</h2>
 
@@ -205,10 +260,10 @@ const modifiedDate = "2026-12-19";
     <h3>Show the policy at checkout, on forms and in the cookie banner</h3>
 
     <ul>
-      <li><strong>Wix Stores checkout:</strong> in your dashboard, open <em>Checkout settings</em>, scroll to <em>Policies</em> and select the policies to show. They appear as links in the checkout footer. Enable the <em>Policy agreement checkbox</em> toggle if you want buyers to tick that they agree.</li>
+      <li><strong>Wix Stores checkout:</strong> in your dashboard, open <em>Checkout settings</em>, scroll to <em>Policies</em> and enter your policy text. Policies appear as links in the checkout footer. Turn on the <em>Policy agreement checkbox</em> toggle if you want buyers to tick that they agree. The same settings apply to Wix Bookings checkouts.</li>
       <li><strong>Wix Forms:</strong> click the form, then <em>Edit Form</em>, and under <em>Add form fields</em> choose <em>Checkbox</em>. Write a field message such as "I have read the Privacy Policy", use <em>Add a Link</em> to point it at your policy, and turn on <em>Required</em> if consent is mandatory (for example, newsletter signups).</li>
-      <li><strong>Cookie banner:</strong> go to <em>Privacy &amp; Cookies</em>, click <em>Open Privacy Center</em>, then <em>Add to Site</em> next to "Add a cookie consent banner". In the banner settings, <em>Text labels</em> &gt; <em>Links</em> lets you add your privacy policy link.</li>
-      <li><strong>California visitors:</strong> Wix lets you add a "Do Not Sell" data link to your footer from the App Market. Your policy should explain what it does.</li>
+      <li><strong>Cookie banner:</strong> go to <em>Privacy &amp; Cookies</em> in your dashboard, click <em>Add to Site</em> next to "Add a cookie consent banner", then <em>Agree &amp; Add</em>. In the banner settings, <em>Text labels</em> &gt; <em>Links</em> lets you add your privacy policy link, including on the free version.</li>
+      <li><strong>California visitors:</strong> in <em>Privacy &amp; Cookies</em>, scroll to "Add a 'Do Not Sell Data' Link", click <em>Add Link in Editor</em>, then <em>Add to Site</em> and drag the link into your footer. Your policy should explain what it does.</li>
     </ul>
 
     <p>Publish, then open the site on a phone and a laptop and click each link. For more placement ideas that work on any platform, see <a href="/resources/how-to-add-privacy-policy-to-website/">how to add a privacy policy to a website</a>.</p>
@@ -318,7 +373,7 @@ const modifiedDate = "2026-12-19";
 
       <div class="faq-item">
         <h3>Where should the privacy policy go on a Wix site?</h3>
-        <p>In the footer, so it is on every page; on the Wix Stores checkout through Checkout settings &gt; Policies; next to the submit button on forms, using a checkbox field with a link; and in the cookie banner. Wix recommends the footer as the minimum.</p>
+        <p>In the footer, so it is on every page; on the Wix Stores checkout through Checkout settings &gt; Policies; next to the submit button on forms, using a checkbox field with a link; and in the cookie banner. Wix's own guide recommends adding it to your footer.</p>
       </div>
 
       <div class="faq-item">
@@ -391,7 +446,7 @@ const modifiedDate = "2026-12-19";
     {
       "@type": "Question",
       "name": "Where should the privacy policy go on a Wix site?",
-      "acceptedAnswer": { "@type": "Answer", "text": "In the footer, so it is on every page; on the Wix Stores checkout through Checkout settings > Policies; next to the submit button on forms, using a checkbox field with a link; and in the cookie banner. Wix recommends the footer as the minimum." }
+      "acceptedAnswer": { "@type": "Answer", "text": "In the footer, so it is on every page; on the Wix Stores checkout through Checkout settings > Policies; next to the submit button on forms, using a checkbox field with a link; and in the cookie banner. Wix's own guide recommends adding it to your footer." }
     },
     {
       "@type": "Question",
@@ -687,4 +742,5 @@ const modifiedDate = "2026-12-19";
   .compare-table th:last-child,
   .compare-table td:last-child {
     border-right: none;
+  }
 </style>
